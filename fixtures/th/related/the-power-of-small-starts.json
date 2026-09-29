@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "post",
+    "slug": "the-future-is-human",
+    "format": "article",
+    "title": "The Future Is Human: Why Empathy Drives Better Innovation",
+    "preview": "ในโลกที่เทคโนโลยีพัฒนาเร็วขึ้นทุกวัน ความเข้าใจมนุษย์คือหัวใจสำคัญของนวัตกรรม เพราะทุกการออกแบบเริ่มต้นจากคนจริง ๆ",
+    "interviewee": null,
+    "label": "AI",
+    "publishAt": "2026-08-08T01:50:00.000Z",
+    "cover": {
+      "id": "fd31816b-0f50-c30d-bc90-c6599e920d5a",
+      "url": "/media/sample/knowledge-6.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "หุ่นยนต์ใส่แว่น VR"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/the-future-is-human"
+  },
+  {
+    "kind": "post",
+    "slug": "ai-adventurist-2026",
+    "format": "article",
+    "title": "AI Adventurist 2026",
+    "preview": "AI Adventurist ran from January to July 2026 — a 9-day AI & Design Thinking journey structured as Learn → Build → Test → Pitch. It engaged 40 participants across 3 business functions (28 departments) in cross-functional teams.",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-07-03T03:00:00.000Z",
+    "cover": {
+      "id": "5c3c575b-765d-e6fe-e504-2002c8833c3c",
+      "url": "/media/sample/ai-adventurist-cover.jpg",
+      "width": 1920,
+      "height": 1280,
+      "alt": "ผู้เข้าร่วม AI Adventurist 2026 ถ่ายภาพหมู่"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/ai-adventurist-2026"
+  },
+  {
+    "kind": "post",
+    "slug": "how-curiosity-shapes-better-ideas",
+    "format": "article",
+    "title": "How Curiosity Shapes Better Ideas",
+    "preview": "แรงบันดาลใจที่ดีที่สุด มักเริ่มจากคำถามง่าย ๆ ที่ยังไม่มีคำตอบ ความสงสัยจึงเป็นพลังที่ผลักให้เราเดินไปสู่สิ่งใหม่",
+    "interviewee": null,
+    "label": "Innovation Culture",
+    "publishAt": "2026-08-08T01:55:00.000Z",
+    "cover": {
+      "id": "edb2a44e-a721-063f-6e10-1c3450c4b721",
+      "url": "/media/sample/knowledge-1.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "คนยืนมองอวกาศผ่านประตู"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/how-curiosity-shapes-better-ideas"
+  }
+]

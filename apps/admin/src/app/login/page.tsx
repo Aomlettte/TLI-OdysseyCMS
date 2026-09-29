@@ -1,0 +1,54 @@
+import { redirect } from "next/navigation";
+import { currentUser, logIn } from "@/server/auth";
+import { Alert } from "@/components/Alert";
+
+export const dynamic = "force-dynamic";
+
+async function submit(formData: FormData) {
+  "use server";
+  const email = String(formData.get("email") ?? "");
+  const password = String(formData.get("password") ?? "");
+  const error = await logIn(email, password);
+  // Redirect out of the action on success; on failure bounce back with the
+  // reason in the query string (server actions cannot return through a <form>
+  // without a client component, and this form does not need one).
+  redirect(error ? `/login?error=${encodeURIComponent(error)}` : "/posts");
+}
+
+export default async function LoginPage({
+  searchParams,
+}: PageProps<"/login">) {
+  if (await currentUser()) redirect("/posts");
+  const { error } = await searchParams;
+
+  return (
+    <main className="login">
+      <div className="login-glow" aria-hidden />
+      <form action={submit} className="login-card">
+        <div className="brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-mark.svg" alt="" width={46} height={36} className="brand-mark" />
+          <span className="brand-word dark" role="img" aria-label="odyssey" />
+        </div>
+        <div>
+          <h1>Back Office</h1>
+          <p className="muted" style={{ margin: 0 }}>เข้าสู่ระบบเพื่อจัดการเนื้อหาของ Odyssey</p>
+        </div>
+        <div>
+          <label htmlFor="email">อีเมล</label>
+          <input id="email" name="email" type="email" required autoComplete="username" />
+        </div>
+        <div>
+          <label htmlFor="password">รหัสผ่าน</label>
+          <input id="password" name="password" type="password" required autoComplete="current-password" />
+        </div>
+        {error && (
+          <Alert type="error" title="เข้าสู่ระบบไม่สำเร็จ" closable={false}>
+            {error}
+          </Alert>
+        )}
+        <button className="primary" type="submit">เข้าสู่ระบบ</button>
+      </form>
+    </main>
+  );
+}

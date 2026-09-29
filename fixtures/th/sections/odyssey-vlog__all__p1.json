@@ -1,0 +1,81 @@
+{
+  "section": {
+    "slug": "odyssey-vlog",
+    "name": "Odyssey Vlog",
+    "description": "Explore highlights from Odyssey activities and discover moments that inspire learning and connection."
+  },
+  "chips": [],
+  "activeChip": null,
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "vlog-5",
+      "format": "vlog",
+      "title": "5 สิ่งที่พนักงานออฟฟิศมีแล้วคุ้มแน่นอน สิ่งสำคัญคือ ประกันสุขภาพ ไทยประกันชีวิต Health Fit DD",
+      "preview": null,
+      "interviewee": null,
+      "label": "Odyssey Vlog",
+      "publishAt": "2026-08-06T05:00:00.000Z",
+      "cover": {
+        "id": "481ae697-6a74-cdf6-ca8c-916e7cd1bce6",
+        "url": "/media/sample/vlog-5.jpg",
+        "width": 720,
+        "height": 1280,
+        "alt": "Vlog คำนี้ได้ยินบ่อย"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": "https://www.tiktok.com/@thailifeinsurance/video/7688275536145042708",
+      "likeCount": 123,
+      "isNew": false,
+      "href": "https://www.tiktok.com/@thailifeinsurance/video/7688275536145042708"
+    },
+    {
+      "kind": "post",
+      "slug": "vlog-4",
+      "format": "vlog",
+      "title": "ทำตามหัวหน้าแล้วจะดีเอง ชีวิตดี แฮปปี้ด้วย ไทยประกันชีวิต แฮปปี้มีเงินใช้",
+      "preview": null,
+      "interviewee": null,
+      "label": "Odyssey Vlog",
+      "publishAt": "2026-08-05T05:00:00.000Z",
+      "cover": {
+        "id": "a9cf3539-182a-a177-f5f8-75439cd5a168",
+        "url": "/media/sample/vlog-4.jpg",
+        "width": 720,
+        "height": 1280,
+        "alt": "Vlog Boot Camp Introvert Extrovert"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": "https://www.tiktok.com/@thailifeinsurance/video/7687927674609683733",
+      "likeCount": 123,
+      "isNew": false,
+      "href": "https://www.tiktok.com/@thailifeinsurance/video/7687927674609683733"
+    },
+    {
+      "kind": "post",
+      "slug": "vlog-3",
+      "format": "vlog",
+      "title": "วางแผนใช้ชีวิต อยู่ครบสัญญารับเงินก้อน เพื่อใช้ชีวิตได้ตามใจไหวต่อไป",
+      "preview": null,
+      "interviewee": null,
+      "label": "Odyssey Vlog",
+      "publishAt": "2026-08-04T05:00:00.000Z",
+      "cover": {
+        "id": "ac1d0cc2-8da6-201f-93cd-366125fd0abe",
+        "url": "/media/sample/vlog-3.jpg",
+        "width": 720,
+        "height": 1280,
+        "alt": "Vlog Sip & Share"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": "https://www.tiktok.com/@thailifeinsurance/video/7680773837201591572",
+      "likeCount": 123,
+      "isNew": false,
+      "href": "https://www.tiktok.com/@thailifeinsurance/video/7680773837201591572"
+    }
+  ],
+  "page": 1,
+  "pageSize": 9,
+  "total": 3,
+  "totalPages": 1
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "how-curiosity-shapes-better-ideas",
+  "format": "article",
+  "section": {
+    "slug": "knowledge",
+    "name": "Knowledge"
+  },
+  "label": "Innovation Culture",
+  "publishAt": "2026-08-08T01:55:00.000Z",
+  "title": "How Curiosity Shapes Better Ideas",
+  "preview": "แรงบันดาลใจที่ดีที่สุด มักเริ่มจากคำถามง่าย ๆ ที่ยังไม่มีคำตอบ ความสงสัยจึงเป็นพลังที่ผลักให้เราเดินไปสู่สิ่งใหม่",
+  "body": [],
+  "cover": {
+    "id": "edb2a44e-a721-063f-6e10-1c3450c4b721",
+    "url": "/media/sample/knowledge-1.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "คนยืนมองอวกาศผ่านประตู"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": {
+    "name": "Odyssey Team",
+    "avatar": {
+      "id": "b07dea11-1560-385b-0eef-c22ed7cb044a",
+      "url": "/media/sample/author-odyssey-team.jpg",
+      "width": 400,
+      "height": 400,
+      "alt": "Odyssey Team"
+    }
+  },
+  "tags": [
+    {
+      "slug": "innovation-culture",
+      "name": "Innovation Culture"
+    }
+  ],
+  "gallery": [],
+  "seo": {
+    "title": "How Curiosity Shapes Better Ideas",
+    "description": "แรงบันดาลใจที่ดีที่สุด มักเริ่มจากคำถามง่าย ๆ ที่ยังไม่มีคำตอบ ความสงสัยจึงเป็นพลังที่ผลักให้เราเดินไปสู่สิ่งใหม่"
+  },
+  "href": "/discover/knowledge/how-curiosity-shapes-better-ideas"
+}

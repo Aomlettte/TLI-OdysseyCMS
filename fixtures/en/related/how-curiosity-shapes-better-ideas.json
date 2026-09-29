@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "post",
+    "slug": "how-failing-fast-leads-to-growth",
+    "format": "article",
+    "title": "How Failing Fast Leads to Growth",
+    "preview": "ความผิดพลาดไม่ใช่จุดจบ แต่คือข้อมูลสำคัญที่ช่วยให้เราพัฒนาเร็วขึ้น ยิ่งกล้าลอง ยิ่งเร็วขึ้นหนึ่งก้าวเสมอ",
+    "interviewee": null,
+    "label": "Innovation Culture",
+    "publishAt": "2026-08-08T01:52:00.000Z",
+    "cover": {
+      "id": "03872987-9f95-a883-5d25-7af452d02a13",
+      "url": "/media/sample/knowledge-4.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "ประตูแสงหลายบาน"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/how-failing-fast-leads-to-growth"
+  },
+  {
+    "kind": "post",
+    "slug": "why-collaboration-beats-lone-genius",
+    "format": "article",
+    "title": "Why Collaboration Beats Lone Genius",
+    "preview": "นวัตกรรมไม่ได้เกิดจากคนเก่งเพียงคนเดียว แต่เกิดจากทีมที่เปิดใจ แลกเปลี่ยน และเสริมพลังกันจนเกิดไอเดียที่ใหญ่กว่าเดิม",
+    "interviewee": null,
+    "label": "Career & Skill Growth",
+    "publishAt": "2026-08-08T01:54:00.000Z",
+    "cover": {
+      "id": "8adc3113-edc4-2c0c-84ca-4680e3754ef1",
+      "url": "/media/sample/knowledge-2.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "มือสัมผัสวงแสง"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/why-collaboration-beats-lone-genius"
+  },
+  {
+    "kind": "post",
+    "slug": "start-before-youre-ready",
+    "format": "article",
+    "title": "Start Before You're Ready: The Future Belongs to Action Takers Blog",
+    "preview": "ไม่จำเป็นต้องพร้อม 100% ก่อนจะเริ่ม เพราะความสำเร็จมักมาจากการลงมือก่อนเรียนรู้ทีหลัง และปรับปรุงระหว่างทาง",
+    "interviewee": null,
+    "label": "Experiences",
+    "publishAt": "2026-08-08T01:53:00.000Z",
+    "cover": {
+      "id": "c73ba92f-e948-5023-cf56-589b403343d9",
+      "url": "/media/sample/knowledge-3.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "แผ่นกระจกสะท้อนแสง"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/start-before-youre-ready"
+  }
+]

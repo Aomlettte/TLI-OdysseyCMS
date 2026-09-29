@@ -1,0 +1,46 @@
+{
+  "slug": "start-before-youre-ready",
+  "format": "article",
+  "section": {
+    "slug": "knowledge",
+    "name": "Knowledge"
+  },
+  "label": "Experiences",
+  "publishAt": "2026-08-08T01:53:00.000Z",
+  "title": "Start Before You're Ready: The Future Belongs to Action Takers Blog",
+  "preview": "ไม่จำเป็นต้องพร้อม 100% ก่อนจะเริ่ม เพราะความสำเร็จมักมาจากการลงมือก่อนเรียนรู้ทีหลัง และปรับปรุงระหว่างทาง",
+  "body": [],
+  "cover": {
+    "id": "c73ba92f-e948-5023-cf56-589b403343d9",
+    "url": "/media/sample/knowledge-3.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "แผ่นกระจกสะท้อนแสง"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": {
+    "name": "Odyssey Team",
+    "avatar": {
+      "id": "b07dea11-1560-385b-0eef-c22ed7cb044a",
+      "url": "/media/sample/author-odyssey-team.jpg",
+      "width": 400,
+      "height": 400,
+      "alt": "Odyssey Team"
+    }
+  },
+  "tags": [
+    {
+      "slug": "experiences",
+      "name": "Experiences"
+    }
+  ],
+  "gallery": [],
+  "seo": {
+    "title": "Start Before You're Ready: The Future Belongs to Action Takers Blog",
+    "description": "ไม่จำเป็นต้องพร้อม 100% ก่อนจะเริ่ม เพราะความสำเร็จมักมาจากการลงมือก่อนเรียนรู้ทีหลัง และปรับปรุงระหว่างทาง"
+  },
+  "href": "/discover/knowledge/start-before-youre-ready"
+}

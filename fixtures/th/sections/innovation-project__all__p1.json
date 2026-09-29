@@ -1,0 +1,81 @@
+{
+  "section": {
+    "slug": "innovation-project",
+    "name": "Innovation Projects",
+    "description": null
+  },
+  "chips": [],
+  "activeChip": null,
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "cleara",
+      "format": "article",
+      "title": "Cleara",
+      "preview": "Build an AI-powered pipeline that standardizes customer medical data into a unified medical database.",
+      "interviewee": null,
+      "label": "Innovation Projects",
+      "publishAt": "2026-07-10T02:00:00.000Z",
+      "cover": {
+        "id": "ec8df420-1076-fa14-e365-703ba0c50fae",
+        "url": "/media/sample/innov-cleara.jpg",
+        "width": 900,
+        "height": 1200,
+        "alt": "ทีม Cleara"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/innovation-project/cleara"
+    },
+    {
+      "kind": "post",
+      "slug": "ai-platform",
+      "format": "article",
+      "title": "AI Platform",
+      "preview": "A hands-on space to experiment with AI tools, discover new possibilities, and build practical solutions.",
+      "interviewee": null,
+      "label": "Innovation Projects",
+      "publishAt": "2026-07-09T02:00:00.000Z",
+      "cover": {
+        "id": "5ac43eae-3cf0-8029-7d46-e57f6398fe4c",
+        "url": "/media/sample/innov-ai-platform.jpg",
+        "width": 900,
+        "height": 1200,
+        "alt": "AI Platform"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/innovation-project/ai-platform"
+    },
+    {
+      "kind": "post",
+      "slug": "athena",
+      "format": "article",
+      "title": "Athena",
+      "preview": "Adaptive Twin-based Hypothetical Engine for Navigation & Analysis",
+      "interviewee": null,
+      "label": "Innovation Projects",
+      "publishAt": "2026-07-08T02:00:00.000Z",
+      "cover": {
+        "id": "86bb29ac-581c-d086-4592-b9f26fa0bacf",
+        "url": "/media/sample/innov-athena.jpg",
+        "width": 900,
+        "height": 1200,
+        "alt": "Athena"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/innovation-project/athena"
+    }
+  ],
+  "page": 1,
+  "pageSize": 9,
+  "total": 3,
+  "totalPages": 1
+}

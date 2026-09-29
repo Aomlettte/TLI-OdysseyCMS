@@ -1,0 +1,32 @@
+{
+  "slug": "ai-claims-assistant",
+  "format": "article",
+  "section": {
+    "slug": "portfolio",
+    "name": "Portfolios"
+  },
+  "label": "Portfolios",
+  "publishAt": "2026-08-08T02:02:00.000Z",
+  "title": "AI Claims Assistant",
+  "preview": "An AI-powered assistant designed to streamline the claims process, enabling faster responses, reducing manual tasks, and improving customer experience.",
+  "body": [],
+  "cover": {
+    "id": "be4acf1d-e68b-3c33-ef05-2b2a9629e270",
+    "url": "/media/sample/portfolio-4.jpg",
+    "width": 1000,
+    "height": 500,
+    "alt": "Robotic hand and a medical cross"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "AI Claims Assistant",
+    "description": "An AI-powered assistant designed to streamline the claims process, enabling faster responses, reducing manual tasks, and improving customer experience."
+  },
+  "href": "/discover/portfolio/ai-claims-assistant"
+}

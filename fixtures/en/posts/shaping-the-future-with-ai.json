@@ -1,0 +1,35 @@
+{
+  "slug": "shaping-the-future-with-ai",
+  "format": "video_interview",
+  "section": {
+    "slug": "story",
+    "name": "Story in Thai Life Insurance"
+  },
+  "label": "Executive interview",
+  "publishAt": "2026-08-08T03:00:00.000Z",
+  "title": "Shaping the Future with AI",
+  "preview": "How our vision for AI empowers people, transforms work, and creates lasting value.",
+  "body": [],
+  "cover": {
+    "id": "8faa1969-422a-e397-c154-2cf3b234e96e",
+    "url": "/media/sample/story-chor-ee-tan.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "Mr.Chor Ee Tan"
+  },
+  "coverVideo": null,
+  "videoUrl": "https://m.youtube.com/watch?v=oL1HDABbhc0",
+  "interviewee": {
+    "name": "Mr.Chor Ee Tan",
+    "title": "Senior Executive Vice President and Chief Strategy and Innovation Officer"
+  },
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Shaping the Future with AI",
+    "description": "How our vision for AI empowers people, transforms work, and creates lasting value."
+  },
+  "href": "/discover/story/shaping-the-future-with-ai"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "vlog-4",
+  "format": "vlog",
+  "section": {
+    "slug": "odyssey-vlog",
+    "name": "Odyssey Vlog"
+  },
+  "label": "Odyssey Vlog",
+  "publishAt": "2026-08-05T05:00:00.000Z",
+  "title": "ทำตามหัวหน้าแล้วจะดีเอง ชีวิตดี แฮปปี้ด้วย ไทยประกันชีวิต แฮปปี้มีเงินใช้",
+  "preview": null,
+  "body": [],
+  "cover": {
+    "id": "a9cf3539-182a-a177-f5f8-75439cd5a168",
+    "url": "/media/sample/vlog-4.jpg",
+    "width": 720,
+    "height": 1280,
+    "alt": "Vlog Boot Camp Introvert Extrovert"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "ทำตามหัวหน้าแล้วจะดีเอง ชีวิตดี แฮปปี้ด้วย ไทยประกันชีวิต แฮปปี้มีเงินใช้",
+    "description": null
+  },
+  "href": "/discover/odyssey-vlog/vlog-4"
+}

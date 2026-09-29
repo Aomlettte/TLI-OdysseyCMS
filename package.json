@@ -1,0 +1,34 @@
+{
+  "name": "odyssey",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "test:db": "./scripts/test-db.sh",
+    "test:contract": "vitest run --root packages/content-source",
+    "fixtures:generate": "tsx scripts/generate-fixtures.ts",
+    "dev:bff": "pnpm --filter @odyssey/bff dev",
+    "dev:web": "concurrently -n bff,web -c cyan,magenta \"pnpm --filter @odyssey/bff dev\" \"pnpm --filter @odyssey/web dev\"",
+    "dev:admin": "pnpm --filter @odyssey/admin dev",
+    "dev:all": "concurrently -n bff,web,admin -c cyan,magenta,yellow \"pnpm --filter @odyssey/bff dev\" \"pnpm --filter @odyssey/web dev\" \"pnpm --filter @odyssey/admin dev\"",
+    "test:admin": "pnpm --filter @odyssey/admin test",
+    "media:import": "tsx scripts/import-mock-media.ts",
+    "tokens:build": "tsx scripts/build-design-tokens.ts"
+  },
+  "devDependencies": {
+    "@odyssey/content-source": "workspace:*",
+    "@odyssey/contract": "workspace:*",
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.2",
+    "postgres": "^3.4.9",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "image-size": "^1.2.0"
+  }
+}

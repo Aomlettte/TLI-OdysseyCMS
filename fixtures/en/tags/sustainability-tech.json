@@ -1,0 +1,30 @@
+{
+  "tag": {
+    "slug": "sustainability-tech",
+    "name": "Sustainability & Tech"
+  },
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "ai-adventurist-2026",
+      "format": "article",
+      "title": "AI Adventurist 2026",
+      "preview": "AI Adventurist ran from January to July 2026 — a 9-day AI & Design Thinking journey structured as Learn → Build → Test → Pitch. It engaged 40 participants across 3 business functions (28 departments) in cross-functional teams.",
+      "interviewee": null,
+      "label": "News & Update",
+      "publishAt": "2026-07-03T03:00:00.000Z",
+      "cover": {
+        "id": "5c3c575b-765d-e6fe-e504-2002c8833c3c",
+        "url": "/media/sample/ai-adventurist-cover.jpg",
+        "width": 1920,
+        "height": 1280,
+        "alt": "ผู้เข้าร่วม AI Adventurist 2026 ถ่ายภาพหมู่"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/news-update/ai-adventurist-2026"
+    }
+  ]
+}

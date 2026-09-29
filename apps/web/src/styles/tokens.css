@@ -1,0 +1,228 @@
+/*
+ * Odyssey design tokens — single source of truth for color, type, spacing
+ * and component sizing. Names mirror the Figma variable collections
+ * (file "Odyssey Website") so a designer and a developer can talk about the
+ * same token: Figma `brand/primary/ocean_depths_s950` → `--brand-primary-ocean-depths-s950`.
+ *
+ * The design system itself lives in src/styles/ds/ (generated from
+ * design-tokens/*.tokens.json by `pnpm tokens:build`; never edit it). The
+ * tokens below point at it wherever the DS value is the one Odyssey renders,
+ * and keep a literal where the Odyssey page differs — design-tokens/README.md
+ * lists those.
+ *
+ * Layers:
+ *   1. Primitives   raw brand values. Only referenced by semantic tokens.
+ *   2. Semantic     what components use (text, surface, accent...).
+ *   3. Component    per-component sizing (buttons, carousel...).
+ *
+ * Rule: components never use raw hex / px. Change a value here and it
+ * propagates everywhere. Tailwind utilities are generated from these in
+ * src/app/globals.css (@theme). Figma variable → token map: docs/DESIGN-TOKENS.md
+ */
+
+:root {
+  /* ---------------------------------------------------------------- */
+  /* 1. Primitives                                                     */
+  /* ---------------------------------------------------------------- */
+  --odyssey-primary: var(--ds-color-odyssey-based-nebula);
+  --odyssey-primary-deep: #081ee8;
+  --odyssey-primary-fade: #0a24eb;
+  --odyssey-secondary: var(--ds-color-odyssey-based-aurora);
+
+  --brand-primary-ocean-depths-s950: var(--ds-brand-primary-ocean-depths-s950);
+  --brand-primary-ocean-depths-t600: var(--ds-brand-primary-ocean-depths-t600);
+  --brand-primary-skyline-blue-000: var(--ds-brand-primary-skyline-blue-000);
+  --brand-primary-skyline-blue-t700: var(--ds-brand-primary-skyline-blue-t700);
+  --brand-primary-midnight-blue-t600: var(--ds-brand-primary-midnight-blue-t600);
+
+  --brand-secondary-crystal-white: var(--ds-brand-secondary-crystal-white);
+  --brand-secondary-innovation-mist-t900: var(--ds-brand-secondary-innovation-mist-t900);
+  --brand-secondary-vintage-blossom-t600: var(--ds-brand-secondary-vintage-blossom-t600);
+  --brand-secondary-radiant-green-t600: var(--ds-brand-secondary-radiant-green-t600);
+  --brand-secondary-odyssey-blue-t600: var(--ds-brand-secondary-odyssey-blue-t600);
+  --brand-secondary-gentle-iris-t500: var(--ds-brand-secondary-gentle-iris-t500);
+  --brand-secondary-sandy-beige-t600: var(--ds-brand-secondary-sandy-beige-t600);
+  --brand-secondary-minty-fresh-t600: var(--ds-brand-secondary-minty-fresh-t600);
+
+  --neutral-900: #1e1e1e; /* Figma "Simple Design System" text, not in the Odyssey DS */
+  --neutral-700: var(--ds-color-neutral-text-primary);
+  --neutral-500: var(--ds-brand-secondary-innovation-mist-s400);
+  --neutral-400: var(--ds-brand-secondary-innovation-mist-s200);
+
+  /* ---------------------------------------------------------------- */
+  /* 2. Semantic                                                       */
+  /*    Semantic colors + radii live in src/app/globals.css (@theme) so */
+  /*    Tailwind generates utilities for them (text-fg, bg-accent ...). */
+  /* ---------------------------------------------------------------- */
+
+  /* Hero / CTA gradients (Figma: Hero_banner fill, Content journey section fill) */
+  --gradient-hero: linear-gradient(228.8deg, var(--odyssey-primary) 14.24%, var(--odyssey-primary-deep) 101.09%);
+  --gradient-hero-fade: linear-gradient(
+    to bottom,
+    rgb(30 82 255 / 0) 15.8%,
+    rgb(16 49 240 / 0.8) 64.7%,
+    var(--odyssey-primary-fade) 80%
+  );
+  --gradient-journey: linear-gradient(173.45deg, #a6cdff 3.27%, #c6e1fd 10.29%, #e5f5fc 39.83%);
+  --gradient-card-scrim: linear-gradient(to bottom, rgb(30 82 255 / 0) 49.6%, #000 100%);
+
+  /* Spacing scale (Figma number variables: 2, 16, 24, 32, 48) */
+  --space-2: var(--ds-sizing-2);
+  --space-4: var(--ds-sizing-4);
+  --space-8: var(--ds-sizing-8);
+  --space-12: var(--ds-sizing-12);
+  --space-16: var(--ds-sizing-16);
+  --space-24: var(--ds-sizing-24);
+  --space-32: var(--ds-sizing-32);
+  --space-42: 42px;
+  --space-48: var(--ds-sizing-48);
+  --space-72: var(--ds-sizing-72);
+  --space-96: var(--ds-sizing-96);
+
+  /* Layout (Figma: layout/container/fixed/*) */
+  --layout-container-width: 1276px;
+  --layout-gutter: var(--ds-layout-gutter-32);
+  --layout-page-padding: 16px;
+  --layout-section-padding-y: 48px;
+  --layout-nav-height: 64px;
+
+  /* Typography — families */
+  --font-family-display: var(--font-db-ozone-x), var(--font-sarabun), system-ui, sans-serif;
+  --font-family-body: var(--font-sarabun), system-ui, sans-serif;
+
+  /*
+   * Typography — styles (Figma text styles). Each style = size / line-height /
+   * weight / family. Mobile values here; desktop overrides below.
+   */
+  --heading-2xl-size: 40px;
+  --heading-2xl-line: 48px;
+  --heading-xl-size: 34px;
+  --heading-xl-line: 42px;
+  --heading-l-size: 30px;
+  --heading-l-line: 36px;
+  --heading-m-size: 24px;
+  --heading-m-line: 30px;
+  --heading-s-size: 20px;
+  --heading-s-line: 26px;
+  --heading-2xs-size: 22px;
+  --heading-2xs-line: 26px;
+  --description-strong-size: 20px;
+  --description-strong-line: 26px;
+  --description-s-size: 16px;
+  --description-s-line: 20px;
+  --label-xl-size: 28px;
+  --label-xl-line: 36px;
+  --label-l-size: 22px;
+  --label-l-line: 28px;
+  --label-m-size: 18px;
+  --label-m-line: 26px;
+  --label-m-strong-size: 20px;
+  --label-m-strong-line: 26px;
+  --label-s-size: 20px;
+  --label-s-line: 18px;
+  --metadata-m-size: 18px;
+  --metadata-m-line: 22px;
+  --body-l-size: 18px;
+  --body-l-line: 32px;
+  --body-m-size: 16px;
+  --body-m-line: 28px;
+  --body-s-size: 14px;
+  --body-s-line: 24px;
+  --body-xs-size: 14px;
+  --body-xs-line: 24px;
+  --statement-size: 28px;
+  --statement-line: 36px;
+  --statement-sm-size: 26px;
+  --statement-sm-line: 34px;
+
+  /* ---------------------------------------------------------------- */
+  /* 3. Component tokens                                               */
+  /* ---------------------------------------------------------------- */
+  --button-height-m: var(--ds-primary-button-sizing-size-m-fixed-min-height);
+  --button-height-s: var(--ds-primary-button-sizing-size-s-fixed-min-height);
+  --button-height-l: var(--ds-primary-button-sizing-size-l-fit-min-height);
+  --button-padding-x: var(--ds-primary-button-sizing-padding-left);
+  --button-gap: var(--ds-primary-button-sizing-gap-horizontal);
+  --button-icon-size: var(--ds-primary-button-sizing-size-m-fixed-icon-size);
+  --button-border-width: var(--ds-secondary-button-sizing-border-width);
+
+  --carousel-dot-size: var(--ds-carousel-indicator-sizing-default-width);
+  --carousel-dot-active-width: var(--ds-carousel-indicator-sizing-active-width);
+  --carousel-gap: var(--ds-carousel-indicator-sizing-gap);
+
+  /* Cut bottom-right corner on post images (Figma ≈16% of card width) */
+  --card-cut-l: 48px;
+  --card-cut-s: 40px;
+
+  --testimonial-card-width: 260px;
+  --testimonial-avatar-size: 200px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --layout-page-padding: 40px;
+    --layout-section-padding-y: 64px;
+    --heading-2xl-size: 48px;
+    --heading-2xl-line: 58px;
+    --heading-xl-size: 40px;
+    --heading-xl-line: 50px;
+    --heading-l-size: 32px;
+    --heading-l-line: 40px;
+    --heading-m-size: 28px;
+    --heading-m-line: 34px;
+    --heading-s-size: 24px;
+    --heading-s-line: 30px;
+    --label-xl-size: 34px;
+    --label-xl-line: 42px;
+    --label-l-size: 26px;
+    --label-l-line: 32px;
+    --statement-size: 40px;
+    --statement-line: 50px;
+    --statement-sm-size: 36px;
+    --statement-sm-line: 44px;
+    --card-cut-l: 96px;
+    --card-cut-s: 48px;
+    --testimonial-card-width: 295px;
+    --testimonial-avatar-size: 240px;
+  }
+}
+
+/* Desktop = Figma values 1:1 (frame width 1440). */
+@media (min-width: 1024px) {
+  :root {
+    --layout-page-padding: 82px;
+    --layout-section-padding-y: 72px;
+    --layout-nav-height: 80px;
+    --card-cut-l: 150px;
+    --heading-2xl-size: 60px;
+    --heading-2xl-line: 72px;
+    --heading-xl-size: 48px;
+    --heading-xl-line: 58px;
+    --heading-l-size: 36px;
+    --heading-l-line: 44px;
+    --heading-m-size: 30px;
+    --heading-m-line: 36px;
+    --heading-s-size: 26px;
+    --heading-s-line: 32px;
+    --description-strong-size: 24px;
+    --description-s-size: 20px;
+    --description-s-line: 24px;
+    --label-xl-size: 40px;
+    --label-xl-line: 48px;
+    --label-l-size: 30px;
+    --label-l-line: 36px;
+    --label-m-size: 24px;
+    --label-m-line: 28px;
+    --label-m-strong-size: 22px;
+    --body-l-size: 20px;
+    --body-l-line: 36px;
+    --body-m-size: 18px;
+    --body-m-line: 32px;
+    --body-s-size: 16px;
+    --body-s-line: 28px;
+    --statement-size: 48px;
+    --statement-line: 58px;
+    --statement-sm-size: 42px;
+    --statement-sm-line: 50px;
+  }
+}

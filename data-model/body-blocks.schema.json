@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://odyssey.local/schemas/body-blocks.schema.json",
+  "title": "Odyssey localized body",
+  "description": "Value of post.body. One ordered array of blocks per locale. `th` is primary. Images reference media.id (uuid), never URLs. Text never contains HTML; formatting lives in inline marks.",
+  "type": "object",
+  "properties": {
+    "th": { "$ref": "#/$defs/blocks" },
+    "en": { "$ref": "#/$defs/blocks" }
+  },
+  "additionalProperties": false,
+
+  "$defs": {
+    "uuid": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+    "https": { "type": "string", "pattern": "^https://" },
+
+    "blocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/block" }
+    },
+
+    "block": {
+      "oneOf": [
+        { "$ref": "#/$defs/heading" },
+        { "$ref": "#/$defs/paragraph" },
+        { "$ref": "#/$defs/list" },
+        { "$ref": "#/$defs/image" },
+        { "$ref": "#/$defs/image_row" },
+        { "$ref": "#/$defs/quote" },
+        { "$ref": "#/$defs/embed" },
+        { "$ref": "#/$defs/divider" },
+        { "$ref": "#/$defs/section" }
+      ]
+    },
+
+    "inline": {
+      "description": "Run of text with marks, or a link wrapping text runs.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "text": { "type": "string" },
+            "bold": { "type": "boolean" },
+            "italic": { "type": "boolean" },
+            "underline": { "type": "boolean" }
+          },
+          "required": ["text"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": { "const": "link" },
+            "href": { "type": "string", "pattern": "^(https://|mailto:|/)" },
+            "children": { "type": "array", "items": { "$ref": "#/$defs/inline" }, "minItems": 1 }
+          },
+          "required": ["type", "href", "children"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "inlines": { "type": "array", "items": { "$ref": "#/$defs/inline" }, "minItems": 1 },
+
+    "heading": {
+      "description": "Editor H1–H4. Article title is NOT a heading block (it is post.title).",
+      "type": "object",
+      "properties": {
+        "type": { "const": "heading" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "children": { "$ref": "#/$defs/inlines" }
+      },
+      "required": ["type", "level", "children"],
+      "additionalProperties": false
+    },
+
+    "paragraph": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "paragraph" },
+        "children": { "$ref": "#/$defs/inlines" }
+      },
+      "required": ["type", "children"],
+      "additionalProperties": false
+    },
+
+    "list": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "list" },
+        "style": { "enum": ["bullet", "ordered"] },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/inlines" }, "minItems": 1 }
+      },
+      "required": ["type", "style", "items"],
+      "additionalProperties": false
+    },
+
+    "image": {
+      "description": "Single body picture. alt/caption override media.alt/media.caption for this usage.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "image" },
+        "media_id": { "$ref": "#/$defs/uuid" },
+        "alt": { "type": "string" },
+        "caption": { "type": "string" },
+        "width": { "enum": ["content", "wide", "full"], "default": "content" }
+      },
+      "required": ["type", "media_id"],
+      "additionalProperties": false
+    },
+
+    "image_row": {
+      "description": "2–4 pictures side by side (e.g. the 3 winner photos in the AI Adventurist article).",
+      "type": "object",
+      "properties": {
+        "type": { "const": "image_row" },
+        "media_ids": { "type": "array", "items": { "$ref": "#/$defs/uuid" }, "minItems": 2, "maxItems": 4 }
+      },
+      "required": ["type", "media_ids"],
+      "additionalProperties": false
+    },
+
+    "quote": {
+      "type": "object",
+      "properties": {
+        "type": { "const": "quote" },
+        "children": { "$ref": "#/$defs/inlines" },
+        "cite": { "type": "string" }
+      },
+      "required": ["type", "children"],
+      "additionalProperties": false
+    },
+
+    "embed": {
+      "description": "Third-party player. Frontend whitelists providers.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "embed" },
+        "provider": { "enum": ["youtube", "vimeo", "tiktok", "facebook"] },
+        "url": { "$ref": "#/$defs/https" }
+      },
+      "required": ["type", "provider", "url"],
+      "additionalProperties": false
+    },
+
+    "divider": {
+      "type": "object",
+      "properties": { "type": { "const": "divider" } },
+      "required": ["type"],
+      "additionalProperties": false
+    },
+
+    "section": {
+      "description": "\"Section editor\": a titled group of blocks rendered as one visual section. Sections cannot nest.",
+      "type": "object",
+      "properties": {
+        "type": { "const": "section" },
+        "title": { "type": "string" },
+        "variant": { "enum": ["default", "highlight", "muted"], "default": "default" },
+        "blocks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/heading" },
+              { "$ref": "#/$defs/paragraph" },
+              { "$ref": "#/$defs/list" },
+              { "$ref": "#/$defs/image" },
+              { "$ref": "#/$defs/image_row" },
+              { "$ref": "#/$defs/quote" },
+              { "$ref": "#/$defs/embed" },
+              { "$ref": "#/$defs/divider" }
+            ]
+          }
+        }
+      },
+      "required": ["type", "blocks"],
+      "additionalProperties": false
+    }
+  }
+}

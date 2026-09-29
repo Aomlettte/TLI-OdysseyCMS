@@ -1,0 +1,71 @@
+[
+  {
+    "kind": "post",
+    "slug": "cleara",
+    "format": "article",
+    "title": "Cleara",
+    "preview": "Build an AI-powered pipeline that standardizes customer medical data into a unified medical database.",
+    "interviewee": null,
+    "label": "Innovation Projects",
+    "publishAt": "2026-07-10T02:00:00.000Z",
+    "cover": {
+      "id": "ec8df420-1076-fa14-e365-703ba0c50fae",
+      "url": "/media/sample/innov-cleara.jpg",
+      "width": 900,
+      "height": 1200,
+      "alt": "ทีม Cleara"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/innovation-project/cleara"
+  },
+  {
+    "kind": "post",
+    "slug": "athena",
+    "format": "article",
+    "title": "Athena",
+    "preview": "Adaptive Twin-based Hypothetical Engine for Navigation & Analysis",
+    "interviewee": null,
+    "label": "Innovation Projects",
+    "publishAt": "2026-07-08T02:00:00.000Z",
+    "cover": {
+      "id": "86bb29ac-581c-d086-4592-b9f26fa0bacf",
+      "url": "/media/sample/innov-athena.jpg",
+      "width": 900,
+      "height": 1200,
+      "alt": "Athena"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/innovation-project/athena"
+  },
+  {
+    "kind": "post",
+    "slug": "shaping-the-future-with-ai",
+    "format": "video_interview",
+    "title": "Shaping the Future with AI",
+    "preview": "How our vision for AI empowers people, transforms work, and creates lasting value.",
+    "interviewee": {
+      "name": "Mr.Chor Ee Tan",
+      "title": "Senior Executive Vice President and Chief Strategy and Innovation Officer"
+    },
+    "label": "Executive interview",
+    "publishAt": "2026-08-08T03:00:00.000Z",
+    "cover": {
+      "id": "8faa1969-422a-e397-c154-2cf3b234e96e",
+      "url": "/media/sample/story-chor-ee-tan.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "Mr.Chor Ee Tan"
+    },
+    "hasPlayIcon": true,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/story/shaping-the-future-with-ai"
+  }
+]

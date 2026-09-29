@@ -1,0 +1,32 @@
+{
+  "slug": "cleara",
+  "format": "article",
+  "section": {
+    "slug": "innovation-project",
+    "name": "Innovation Projects"
+  },
+  "label": "Innovation Projects",
+  "publishAt": "2026-07-10T02:00:00.000Z",
+  "title": "Cleara",
+  "preview": "Build an AI-powered pipeline that standardizes customer medical data into a unified medical database.",
+  "body": [],
+  "cover": {
+    "id": "ec8df420-1076-fa14-e365-703ba0c50fae",
+    "url": "/media/sample/innov-cleara.jpg",
+    "width": 900,
+    "height": 1200,
+    "alt": "ทีม Cleara"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Cleara",
+    "description": "Build an AI-powered pipeline that standardizes customer medical data into a unified medical database."
+  },
+  "href": "/discover/innovation-project/cleara"
+}

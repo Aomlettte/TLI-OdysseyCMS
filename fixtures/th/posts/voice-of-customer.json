@@ -1,0 +1,32 @@
+{
+  "slug": "voice-of-customer",
+  "format": "article",
+  "section": {
+    "slug": "portfolio",
+    "name": "Portfolios"
+  },
+  "label": "Portfolios",
+  "publishAt": "2026-08-08T02:05:00.000Z",
+  "title": "Voice of Customer",
+  "preview": "Collecting and analyzing customer feedback to identify opportunities for service improvement and innovation.",
+  "body": [],
+  "cover": {
+    "id": "6c9b3ef0-62d7-1f54-3539-ce78003474a1",
+    "url": "/media/sample/portfolio-1.jpg",
+    "width": 1002,
+    "height": 564,
+    "alt": "Customer feedback dashboard"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Voice of Customer",
+    "description": "Collecting and analyzing customer feedback to identify opportunities for service improvement and innovation."
+  },
+  "href": "/discover/portfolio/voice-of-customer"
+}

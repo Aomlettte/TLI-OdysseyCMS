@@ -1,0 +1,30 @@
+{
+  "tag": {
+    "slug": "career-skill-growth",
+    "name": "Career & Skill Growth"
+  },
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "why-collaboration-beats-lone-genius",
+      "format": "article",
+      "title": "Why Collaboration Beats Lone Genius",
+      "preview": "นวัตกรรมไม่ได้เกิดจากคนเก่งเพียงคนเดียว แต่เกิดจากทีมที่เปิดใจ แลกเปลี่ยน และเสริมพลังกันจนเกิดไอเดียที่ใหญ่กว่าเดิม",
+      "interviewee": null,
+      "label": "Career & Skill Growth",
+      "publishAt": "2026-08-08T01:54:00.000Z",
+      "cover": {
+        "id": "8adc3113-edc4-2c0c-84ca-4680e3754ef1",
+        "url": "/media/sample/knowledge-2.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "มือสัมผัสวงแสง"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/knowledge/why-collaboration-beats-lone-genius"
+    }
+  ]
+}

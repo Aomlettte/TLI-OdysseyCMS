@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="1054" viewBox="0 0 1440 1054" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Content testimonials bg" clip-path="url(#clip0_0_1503)">
+<rect width="1440" height="1054" fill="#1E52FF"/>
+<path id="Vector 993" opacity="0.2" d="M-117.097 216.42C-82.6663 145.77 20.9145 27.3143 159.792 118.692C333.389 232.914 273.476 502.061 588.296 372.907C903.115 243.752 982.389 23.6821 1237.94 190.557C1442.38 324.058 1546.9 248.503 1573.61 194.037" stroke="url(#paint0_linear_0_1503)" stroke-width="50"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1503" x1="-104.238" y1="131.946" x2="1544.84" y2="382.983" gradientUnits="userSpaceOnUse">
+<stop stop-color="#164BFF"/>
+<stop offset="0.485577" stop-color="white"/>
+<stop offset="1" stop-color="#1E52FF"/>
+</linearGradient>
+<clipPath id="clip0_0_1503">
+<rect width="1440" height="1054" fill="white"/>
+</clipPath>
+</defs>
+</svg>

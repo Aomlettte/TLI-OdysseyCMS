@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "post",
+    "slug": "the-power-of-small-starts",
+    "format": "article",
+    "title": "The Power of Small Starts: Why Your First Step Matters",
+    "preview": "ไอเดียดีมีค่าเสมอ แต่พลังที่แท้จริงเกิดขึ้นเมื่อถูกนำไปใช้จริง ลงมือเล็ก ๆ วันนี้ อาจสร้างความเปลี่ยนแปลงใหญ่ในวันหน้า",
+    "interviewee": null,
+    "label": "Creative",
+    "publishAt": "2026-08-08T01:51:00.000Z",
+    "cover": {
+      "id": "7ca28408-3f97-b97c-c1af-9c18e9847991",
+      "url": "/media/sample/knowledge-5.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "We are all connected"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/the-power-of-small-starts"
+  },
+  {
+    "kind": "post",
+    "slug": "ai-adventurist-2026",
+    "format": "article",
+    "title": "AI Adventurist 2026",
+    "preview": "AI Adventurist ran from January to July 2026 — a 9-day AI & Design Thinking journey structured as Learn → Build → Test → Pitch. It engaged 40 participants across 3 business functions (28 departments) in cross-functional teams.",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-07-03T03:00:00.000Z",
+    "cover": {
+      "id": "5c3c575b-765d-e6fe-e504-2002c8833c3c",
+      "url": "/media/sample/ai-adventurist-cover.jpg",
+      "width": 1920,
+      "height": 1280,
+      "alt": "ผู้เข้าร่วม AI Adventurist 2026 ถ่ายภาพหมู่"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/ai-adventurist-2026"
+  },
+  {
+    "kind": "post",
+    "slug": "how-curiosity-shapes-better-ideas",
+    "format": "article",
+    "title": "How Curiosity Shapes Better Ideas",
+    "preview": "แรงบันดาลใจที่ดีที่สุด มักเริ่มจากคำถามง่าย ๆ ที่ยังไม่มีคำตอบ ความสงสัยจึงเป็นพลังที่ผลักให้เราเดินไปสู่สิ่งใหม่",
+    "interviewee": null,
+    "label": "Innovation Culture",
+    "publishAt": "2026-08-08T01:55:00.000Z",
+    "cover": {
+      "id": "edb2a44e-a721-063f-6e10-1c3450c4b721",
+      "url": "/media/sample/knowledge-1.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "คนยืนมองอวกาศผ่านประตู"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/how-curiosity-shapes-better-ideas"
+  }
+]

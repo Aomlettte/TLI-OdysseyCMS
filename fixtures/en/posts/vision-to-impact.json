@@ -1,0 +1,35 @@
+{
+  "slug": "vision-to-impact",
+  "format": "video_interview",
+  "section": {
+    "slug": "story",
+    "name": "Story in Thai Life Insurance"
+  },
+  "label": "Executive interview",
+  "publishAt": "2026-08-08T01:00:00.000Z",
+  "title": "Vision to Impact",
+  "preview": null,
+  "body": [],
+  "cover": {
+    "id": "48ae798e-7395-aee0-6841-6d277348d1cd",
+    "url": "/media/sample/story-kean-hin-lim.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "Mr.Kean Hin Lim"
+  },
+  "coverVideo": null,
+  "videoUrl": "https://www.youtube.com/watch?v=EXAMPLE002",
+  "interviewee": {
+    "name": "Mr.Kean Hin Lim",
+    "title": "President"
+  },
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Vision to Impact",
+    "description": null
+  },
+  "href": "/discover/story/vision-to-impact"
+}

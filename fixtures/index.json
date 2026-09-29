@@ -1,0 +1,191 @@
+{
+  "locales": [
+    "th",
+    "en"
+  ],
+  "sections": [
+    {
+      "slug": "news-update",
+      "chips": [],
+      "pages": {
+        "all": 1
+      }
+    },
+    {
+      "slug": "odyssey-vlog",
+      "chips": [],
+      "pages": {
+        "all": 1
+      }
+    },
+    {
+      "slug": "story",
+      "chips": [
+        "executive-interview",
+        "our-story"
+      ],
+      "pages": {
+        "all": 1,
+        "executive-interview": 1,
+        "our-story": 1
+      }
+    },
+    {
+      "slug": "knowledge",
+      "chips": [
+        "ai",
+        "technology",
+        "insuretech",
+        "innovation-culture",
+        "career-skill-growth",
+        "experiences",
+        "creative",
+        "sustainability-tech"
+      ],
+      "pages": {
+        "all": 1,
+        "ai": 1,
+        "technology": 1,
+        "insuretech": 1,
+        "innovation-culture": 1,
+        "career-skill-growth": 1,
+        "experiences": 1,
+        "creative": 1,
+        "sustainability-tech": 1
+      }
+    },
+    {
+      "slug": "innovation-project",
+      "chips": [],
+      "pages": {
+        "all": 1
+      }
+    },
+    {
+      "slug": "portfolio",
+      "chips": [],
+      "pages": {
+        "all": 1
+      }
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ai-adventurist-2026",
+      "section": "news-update"
+    },
+    {
+      "slug": "ai-claims-assistant",
+      "section": "portfolio"
+    },
+    {
+      "slug": "ai-platform",
+      "section": "innovation-project"
+    },
+    {
+      "slug": "athena",
+      "section": "innovation-project"
+    },
+    {
+      "slug": "cleara",
+      "section": "innovation-project"
+    },
+    {
+      "slug": "how-curiosity-shapes-better-ideas",
+      "section": "knowledge"
+    },
+    {
+      "slug": "how-failing-fast-leads-to-growth",
+      "section": "knowledge"
+    },
+    {
+      "slug": "inspiration-behind-tl-52-shop",
+      "section": "story"
+    },
+    {
+      "slug": "lifeverse",
+      "section": "news-update"
+    },
+    {
+      "slug": "paperless-operations",
+      "section": "portfolio"
+    },
+    {
+      "slug": "process-automation",
+      "section": "portfolio"
+    },
+    {
+      "slug": "shaping-the-future-with-ai",
+      "section": "story"
+    },
+    {
+      "slug": "smart-customer-insights",
+      "section": "portfolio"
+    },
+    {
+      "slug": "start-before-youre-ready",
+      "section": "knowledge"
+    },
+    {
+      "slug": "thai-life-bdms-partnership",
+      "section": "news-update"
+    },
+    {
+      "slug": "the-boo-buddies-webtoon",
+      "section": "story"
+    },
+    {
+      "slug": "the-future-is-human",
+      "section": "knowledge"
+    },
+    {
+      "slug": "the-power-of-small-starts",
+      "section": "knowledge"
+    },
+    {
+      "slug": "unfading-love-wins-5-awards",
+      "section": "news-update"
+    },
+    {
+      "slug": "utility-green-tariff-ugt1",
+      "section": "news-update"
+    },
+    {
+      "slug": "vision-to-impact",
+      "section": "story"
+    },
+    {
+      "slug": "vlog-3",
+      "section": "odyssey-vlog"
+    },
+    {
+      "slug": "vlog-4",
+      "section": "odyssey-vlog"
+    },
+    {
+      "slug": "vlog-5",
+      "section": "odyssey-vlog"
+    },
+    {
+      "slug": "voice-of-customer",
+      "section": "portfolio"
+    },
+    {
+      "slug": "why-collaboration-beats-lone-genius",
+      "section": "knowledge"
+    }
+  ],
+  "tags": [
+    "ai",
+    "technology",
+    "insuretech",
+    "innovation-culture",
+    "career-skill-growth",
+    "experiences",
+    "creative",
+    "sustainability-tech"
+  ],
+  "webtoon": [
+    "the-boo-buddies"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "vlog-3",
+  "format": "vlog",
+  "section": {
+    "slug": "odyssey-vlog",
+    "name": "Odyssey Vlog"
+  },
+  "label": "Odyssey Vlog",
+  "publishAt": "2026-08-04T05:00:00.000Z",
+  "title": "วางแผนใช้ชีวิต อยู่ครบสัญญารับเงินก้อน เพื่อใช้ชีวิตได้ตามใจไหวต่อไป",
+  "preview": null,
+  "body": [],
+  "cover": {
+    "id": "ac1d0cc2-8da6-201f-93cd-366125fd0abe",
+    "url": "/media/sample/vlog-3.jpg",
+    "width": 720,
+    "height": 1280,
+    "alt": "Vlog Sip & Share"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "วางแผนใช้ชีวิต อยู่ครบสัญญารับเงินก้อน เพื่อใช้ชีวิตได้ตามใจไหวต่อไป",
+    "description": null
+  },
+  "href": "/discover/odyssey-vlog/vlog-3"
+}

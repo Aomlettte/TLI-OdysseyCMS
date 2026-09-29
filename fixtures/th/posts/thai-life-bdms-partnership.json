@@ -1,0 +1,41 @@
+{
+  "slug": "thai-life-bdms-partnership",
+  "format": "article",
+  "section": {
+    "slug": "news-update",
+    "name": "News & Update"
+  },
+  "label": "News & Update",
+  "publishAt": "2026-08-08T01:57:00.000Z",
+  "title": "ไทยประกันชีวิต เดินหน้ายกระดับประสบการณ์การดูแลที่มากกว่าการประกันชีวิต",
+  "preview": "ไทยประกันชีวิตผนึก BDMS เติมเต็มการดูแลทุกช่วงชีวิต ส่งมอบสิทธิพิเศษด้านสุขภาพแก่ลูกค้า",
+  "body": [],
+  "cover": {
+    "id": "fc19eea1-75e2-635f-4465-027aeef9135b",
+    "url": "/media/sample/bdms-cover.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "ไทยประกันชีวิต ผนึก BDMS"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": {
+    "name": "Odyssey Team",
+    "avatar": {
+      "id": "b07dea11-1560-385b-0eef-c22ed7cb044a",
+      "url": "/media/sample/author-odyssey-team.jpg",
+      "width": 400,
+      "height": 400,
+      "alt": "Odyssey Team"
+    }
+  },
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "ไทยประกันชีวิต เดินหน้ายกระดับประสบการณ์การดูแลที่มากกว่าการประกันชีวิต",
+    "description": "ไทยประกันชีวิตผนึก BDMS เติมเต็มการดูแลทุกช่วงชีวิต ส่งมอบสิทธิพิเศษด้านสุขภาพแก่ลูกค้า"
+  },
+  "href": "/discover/news-update/thai-life-bdms-partnership"
+}

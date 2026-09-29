@@ -1,0 +1,363 @@
+@import "tailwindcss";
+/* Design system (generated — pnpm tokens:build). Foundation + theme are
+   global; component tokens are imported per component the site renders.
+   ../styles/ds/components.css pulls in all 105 if a page ever needs them. */
+@import "../styles/ds/foundation.css";
+@import "../styles/ds/theme.css";
+@import "../styles/ds/components/primary-button.css";
+@import "../styles/ds/components/secondary-button.css";
+@import "../styles/ds/components/carousel.css";
+@import "../styles/ds/components/breadcrumb.css";
+@import "../styles/ds/components/chip-selectable.css";
+@import "../styles/ds/components/focus-ring.css";
+@import "../styles/ds/components/link-button.css";
+@import "../styles/ds/components/nav-menu-group.css";
+@import "../styles/ds/components/nav-menu-item.css";
+@import "../styles/ds/components/icon-button.css";
+@import "../styles/ds/components/modal.css";
+@import "../styles/tokens.css";
+
+/*
+ * Tailwind theme = semantic layer. Every utility below points at a token in
+ * src/styles/tokens.css, so re-theming never touches component code.
+ *   text-fg / text-fg-muted / text-fg-subtle / text-fg-invert
+ *   bg-surface / bg-surface-subtle / bg-surface-inverse / bg-accent
+ *   text-highlight / border-highlight, rounded-m / rounded-l ...
+ */
+@theme {
+  /* Design system color/neutral/text/* (theme lifestyle) */
+  --color-fg: var(--ds-color-neutral-text-primary);
+  --color-fg-muted: var(--ds-color-neutral-text-secondary);
+  --color-fg-subtle: var(--ds-color-neutral-text-tertiary);
+  --color-fg-strong: var(--ds-color-neutral-text-primary);
+  --color-fg-invert: var(--ds-color-neutral-text-invert);
+  --color-link: var(--ds-link-button-color-default-text-color);
+  --color-link-hover: var(--ds-link-button-color-on-hover-text-color);
+  --color-link-press: var(--ds-link-button-color-on-press-text-color);
+
+  /* Surfaces */
+  --color-surface: var(--ds-color-neutral-bg-lv1);
+  --color-surface-subtle: var(--ds-brand-secondary-innovation-mist-t900); /* Figma home uses the brand tint directly */
+  --color-surface-inverse: var(--brand-primary-ocean-depths-s950);
+  /* Navigation bar: white at 85% opacity (content shows through while scrolling) */
+  --color-nav: color-mix(in srgb, var(--brand-secondary-crystal-white) 85%, transparent);
+
+  /* Brand accents: Odyssey primary / Odyssey secondary */
+  /* Breadcrumb (design system breadcrumb/color/*) */
+  --color-breadcrumb: var(--ds-breadcrumb-color-item-default-text-color);
+  --color-breadcrumb-hover: var(--ds-breadcrumb-color-item-on-hover-text-color);
+  --color-breadcrumb-active: var(--ds-breadcrumb-color-item-active-text-color);
+  --color-breadcrumb-separator: var(--ds-breadcrumb-color-separator-default-icon-color);
+
+  /* Brand surfaces (Testimonials, Vlog): Odyssey nebula from the foundation.
+     Not an action colour, so it does not follow accent_action. */
+  --color-brand: var(--ds-color-odyssey-based-nebula);
+
+  /* Actions: design system color/accent_action/* with its states */
+  --color-accent: var(--ds-color-accent-action-bg-based);
+  --color-accent-hover: var(--ds-color-accent-action-bg-based-on-hover);
+  --color-accent-press: var(--ds-color-accent-action-bg-based-on-press);
+  --color-accent-contrast: var(--ds-color-accent-action-text-invert);
+  --color-highlight: var(--odyssey-secondary);
+
+  /* Pastel tones used behind portraits (Figma brand/secondary/*_t600 ...) */
+  --color-tone-blossom: var(--brand-secondary-vintage-blossom-t600);
+  --color-tone-green: var(--brand-secondary-radiant-green-t600);
+  --color-tone-blue: var(--brand-secondary-odyssey-blue-t600);
+  --color-tone-iris: var(--brand-secondary-gentle-iris-t500);
+  --color-tone-sky: var(--brand-primary-skyline-blue-t700);
+  --color-tone-midnight: var(--brand-primary-midnight-blue-t600);
+  --color-tone-sand: var(--brand-secondary-sandy-beige-t600);
+  --color-tone-mint: var(--brand-secondary-minty-fresh-t600);
+  --color-tone-ocean: var(--brand-primary-ocean-depths-t600);
+
+  /* Radius (Figma: coner_radius_*, circle) */
+  --radius-s: var(--ds-sizing-8);
+  --radius-m: var(--ds-sizing-24);
+  --radius-l: 42px; /* no 42 in the DS sizing scale */
+  --radius-circle: var(--ds-sizing-circle);
+
+  --font-display: var(--font-family-display);
+  --font-body: var(--font-family-body);
+}
+
+/*
+ * Text styles — one utility per Figma text style. Sizes are responsive via
+ * tokens (mobile → tablet → desktop), so components just say `type-heading-xl`.
+ */
+@utility type-heading-2xl {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--heading-2xl-size);
+  line-height: var(--heading-2xl-line);
+}
+@utility type-heading-xl {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--heading-xl-size);
+  line-height: var(--heading-xl-line);
+}
+@utility type-heading-l {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--heading-l-size);
+  line-height: var(--heading-l-line);
+}
+@utility type-heading-m {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--heading-m-size);
+  line-height: var(--heading-m-line);
+}
+@utility type-heading-s {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--heading-s-size);
+  line-height: var(--heading-s-line);
+}
+@utility type-heading-2xs {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--heading-2xs-size);
+  line-height: var(--heading-2xs-line);
+}
+@utility type-description-s {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--description-s-size);
+  line-height: var(--description-s-line);
+}
+@utility type-description-strong {
+  font-family: var(--font-family-display);
+  font-weight: 500;
+  font-size: var(--description-strong-size);
+  line-height: var(--description-strong-line);
+}
+@utility type-label-xl {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--label-xl-size);
+  line-height: var(--label-xl-line);
+}
+@utility type-label-l {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--label-l-size);
+  line-height: var(--label-l-line);
+}
+@utility type-label-m {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--label-m-size);
+  line-height: var(--label-m-line);
+}
+@utility type-label-m-strong {
+  font-family: var(--font-family-display);
+  font-weight: 500;
+  font-size: var(--label-m-strong-size);
+  line-height: var(--label-m-strong-line);
+}
+@utility type-label-s {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--label-s-size);
+  line-height: var(--label-s-line);
+}
+@utility type-metadata-m {
+  font-family: var(--font-family-display);
+  font-weight: 400;
+  font-size: var(--metadata-m-size);
+  line-height: var(--metadata-m-line);
+}
+@utility type-body-l {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: var(--body-l-size);
+  line-height: var(--body-l-line);
+}
+@utility type-body-m {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: var(--body-m-size);
+  line-height: var(--body-m-line);
+}
+@utility type-body-s {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: var(--body-s-size);
+  line-height: var(--body-s-line);
+}
+@utility type-body-xs {
+  font-family: var(--font-family-body);
+  font-weight: 400;
+  font-size: var(--body-xs-size);
+  line-height: var(--body-xs-line);
+}
+@utility type-statement {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--statement-size);
+  line-height: var(--statement-line);
+}
+/* One step down from type-statement (Figma: 42/50 on desktop). */
+@utility type-statement-sm {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--statement-sm-size);
+  line-height: var(--statement-sm-line);
+}
+
+/* Page container: 1276px content + responsive side padding (Figma: px 82 @1440). */
+@utility container-page {
+  width: 100%;
+  max-width: calc(var(--layout-container-width) + 2 * var(--layout-page-padding));
+  margin-inline: auto;
+  padding-inline: var(--layout-page-padding);
+}
+
+@utility section-y {
+  padding-block: var(--layout-section-padding-y);
+}
+
+/*
+ * Figma "Glass" effect: translucent fill + light edge. Pair it with Tailwind's
+ * backdrop utilities for the frost — e.g. `glass backdrop-blur-xl`. (Writing
+ * backdrop-filter here does not survive the CSS build: only the -webkit-
+ * prefixed copy is emitted, which Chrome ignores.)
+ */
+@utility glass {
+  background-color: color-mix(in srgb, #fffcee 45%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.55);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.6),
+    0 8px 24px rgb(0 0 0 / 0.06);
+}
+
+/* Outlined display text (Figma: white stroke behind the glyphs). */
+@utility text-outline {
+  -webkit-text-stroke: 0.14em var(--color-surface);
+  paint-order: stroke fill;
+}
+
+/* Hide scrollbar on horizontal carousels, keep them scrollable. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--layout-nav-height);
+  }
+  body {
+    background: var(--color-surface);
+    color: var(--color-fg);
+    font-family: var(--font-family-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Design system focus_ring: blue on light surfaces; dark sections set
+     --focus-ring to the invert colour. */
+  :focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--focus-ring, var(--ds-focus-ring-color-primary));
+    outline-offset: var(--ds-focus-ring-padding-top);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* The gallery scrolls, but the arrows and dots are the controls Figma draws. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Boo Buddies chat tile: the doodle bubble nods once it has popped out. */
+@keyframes boo-wiggle {
+  0%,
+  100% {
+    rotate: 6deg;
+  }
+  50% {
+    rotate: -4deg;
+  }
+}
+
+/* Tailwind v4 dropped the pointer cursor on buttons; everything clickable gets it back. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
+/* Boo Buddies hero entrance (BooHero); the easing gives the one overshoot. */
+@keyframes boo-settle {
+  from {
+    opacity: 0;
+    scale: 0.92;
+  }
+}
+@keyframes boo-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+/* Boo Buddies: a block slides up into place once it is scrolled into view. */
+@keyframes boo-reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+
+/* Boo Buddies hero chibis (HeroChibis): a hop on hover, a flip on click. */
+@keyframes boo-hop {
+  30% {
+    translate: 0 -22%;
+    scale: 0.94 1.08;
+  }
+  55% {
+    translate: 0 0;
+    scale: 1.1 0.9;
+  }
+  75% {
+    scale: 0.97 1.03;
+  }
+}
+@keyframes boo-flip {
+  0% {
+    rotate: 0deg;
+  }
+  40% {
+    translate: 0 -40%;
+  }
+  100% {
+    rotate: 360deg;
+    translate: 0 0;
+  }
+}
+
+/* ScrollReveal: the server always renders the hidden state; undo it here. */
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "inspiration-behind-tl-52-shop",
+  "format": "article",
+  "section": {
+    "slug": "story",
+    "name": "Story in Thai Life Insurance"
+  },
+  "label": "The our story",
+  "publishAt": "2026-08-08T01:48:00.000Z",
+  "title": "The Inspiration Behind the TL 52 Shop Collection",
+  "preview": "Explore the inspiration, design process, and creative thinking behind the Shine Together Collection.",
+  "body": [],
+  "cover": {
+    "id": "a0cf565e-508a-2d1c-b7cf-44af24e3fe83",
+    "url": "/media/sample/story-tl52-shop.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "คอลเลกชัน Shine Together"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": {
+    "name": "Odyssey Team",
+    "avatar": {
+      "id": "b07dea11-1560-385b-0eef-c22ed7cb044a",
+      "url": "/media/sample/author-odyssey-team.jpg",
+      "width": 400,
+      "height": 400,
+      "alt": "Odyssey Team"
+    }
+  },
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "The Inspiration Behind the TL 52 Shop Collection",
+    "description": "Explore the inspiration, design process, and creative thinking behind the Shine Together Collection."
+  },
+  "href": "/discover/story/inspiration-behind-tl-52-shop"
+}

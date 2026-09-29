@@ -1,0 +1,47 @@
+{
+  "section": {
+    "slug": "knowledge",
+    "name": "Knowledge",
+    "description": null
+  },
+  "chips": [
+    {
+      "slug": "ai",
+      "name": "AI"
+    },
+    {
+      "slug": "technology",
+      "name": "Technology"
+    },
+    {
+      "slug": "insuretech",
+      "name": "Insuretech"
+    },
+    {
+      "slug": "innovation-culture",
+      "name": "Innovation Culture"
+    },
+    {
+      "slug": "career-skill-growth",
+      "name": "Career & Skill Growth"
+    },
+    {
+      "slug": "experiences",
+      "name": "Experiences"
+    },
+    {
+      "slug": "creative",
+      "name": "Creative"
+    },
+    {
+      "slug": "sustainability-tech",
+      "name": "Sustainability & Tech"
+    }
+  ],
+  "activeChip": "sustainability-tech",
+  "cards": [],
+  "page": 1,
+  "pageSize": 9,
+  "total": 0,
+  "totalPages": 0
+}

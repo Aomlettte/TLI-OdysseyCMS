@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "post",
+    "slug": "lifeverse",
+    "format": "article",
+    "title": "ไลฟ์เวิร์ส",
+    "preview": "ประกันชีวิต ไลฟ์เวิร์ส กรมธรรม์เดียว ที่ตอบโจทย์ทุกความต้องการของคุณ",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-08-08T01:58:00.000Z",
+    "cover": {
+      "id": "441a03c6-adc6-bf8b-f14d-6e85a10e8585",
+      "url": "/media/sample/lifeverse-cover.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "ไทยประกันชีวิต ไลฟ์เวิร์ส"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/lifeverse"
+  },
+  {
+    "kind": "post",
+    "slug": "thai-life-bdms-partnership",
+    "format": "article",
+    "title": "ไทยประกันชีวิต เดินหน้ายกระดับประสบการณ์การดูแลที่มากกว่าการประกันชีวิต",
+    "preview": "ไทยประกันชีวิตผนึก BDMS เติมเต็มการดูแลทุกช่วงชีวิต ส่งมอบสิทธิพิเศษด้านสุขภาพแก่ลูกค้า",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-08-08T01:57:00.000Z",
+    "cover": {
+      "id": "fc19eea1-75e2-635f-4465-027aeef9135b",
+      "url": "/media/sample/bdms-cover.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "ไทยประกันชีวิต ผนึก BDMS"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/thai-life-bdms-partnership"
+  },
+  {
+    "kind": "post",
+    "slug": "unfading-love-wins-5-awards",
+    "format": "article",
+    "title": "โฆษณาไทยประกันชีวิต \"รอยสักของแม่\" คว้า 5 รางวัลใหญ่ จาก 3 เวทีประกวดโฆษณาระดับโลก",
+    "preview": "บริษัท ไทยประกันชีวิต จำกัด (มหาชน) ผู้บุกเบิกการสร้างแบรนด์ผ่านภาพยนตร์โฆษณา ภายใต้แนวคิดการตระหนักถึงคุณค่าของชีวิต",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-08-08T01:56:00.000Z",
+    "cover": {
+      "id": "9e881a9d-10bf-1d3c-80dc-9a63e1140c54",
+      "url": "/media/sample/unfading-love-cover.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "โฆษณา รอยสักของแม่"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/unfading-love-wins-5-awards"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "slug": "ai-platform",
+  "format": "article",
+  "section": {
+    "slug": "innovation-project",
+    "name": "Innovation Projects"
+  },
+  "label": "Innovation Projects",
+  "publishAt": "2026-07-09T02:00:00.000Z",
+  "title": "AI Platform",
+  "preview": "A hands-on space to experiment with AI tools, discover new possibilities, and build practical solutions.",
+  "body": [],
+  "cover": {
+    "id": "5ac43eae-3cf0-8029-7d46-e57f6398fe4c",
+    "url": "/media/sample/innov-ai-platform.jpg",
+    "width": 900,
+    "height": 1200,
+    "alt": "AI Platform"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "AI Platform",
+    "description": "A hands-on space to experiment with AI tools, discover new possibilities, and build practical solutions."
+  },
+  "href": "/discover/innovation-project/ai-platform"
+}

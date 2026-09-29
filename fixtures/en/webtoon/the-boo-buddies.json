@@ -1,0 +1,84 @@
+{
+  "slug": "the-boo-buddies",
+  "title": "The Boo Buddies",
+  "tagline": "Read Comment and Play — let's join The boo buddies Universe",
+  "description": null,
+  "logo": {
+    "id": "b77c764d-2479-a6e9-7260-61681285ff60",
+    "url": "/media/sample/boo-buddies-logo.jpg",
+    "width": 800,
+    "height": 800,
+    "alt": "โลโก้ The Boo Buddies"
+  },
+  "cover": {
+    "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+    "url": "/media/sample/boo-buddies-ep17.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "The Boo Buddies New Episode"
+  },
+  "homeUrl": "https://www.webtoons.com/example/the-boo-buddies",
+  "label": "Knowledge",
+  "episodes": [
+    {
+      "number": 20,
+      "title": "คาร์บอน คาใจ",
+      "preview": null,
+      "readUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-20",
+      "cover": {
+        "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+        "url": "/media/sample/boo-buddies-ep17.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "The Boo Buddies New Episode"
+      },
+      "publishAt": "2026-08-08T02:00:00.000Z",
+      "isNew": true
+    },
+    {
+      "number": 19,
+      "title": "ภารกิจกู้ชีพ... มนุษย์ (หมด) ไฟ",
+      "preview": null,
+      "readUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-19",
+      "cover": {
+        "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+        "url": "/media/sample/boo-buddies-ep17.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "The Boo Buddies New Episode"
+      },
+      "publishAt": "2026-08-01T02:00:00.000Z",
+      "isNew": false
+    },
+    {
+      "number": 18,
+      "title": "คดีถุงกล้วยทอดปริศนา",
+      "preview": null,
+      "readUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-18",
+      "cover": {
+        "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+        "url": "/media/sample/boo-buddies-ep17.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "The Boo Buddies New Episode"
+      },
+      "publishAt": "2026-07-25T02:00:00.000Z",
+      "isNew": false
+    },
+    {
+      "number": 17,
+      "title": "ข้อมูลมีค่า อย่าปล่อยให้รั่วไหล",
+      "preview": "ข้อมูลมีค่า อย่าปล่อยให้รั่วไหล",
+      "readUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-17",
+      "cover": {
+        "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+        "url": "/media/sample/boo-buddies-ep17.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "The Boo Buddies New Episode"
+      },
+      "publishAt": "2026-07-18T02:00:00.000Z",
+      "isNew": false
+    }
+  ]
+}

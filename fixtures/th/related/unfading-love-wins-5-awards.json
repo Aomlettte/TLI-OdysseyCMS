@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "post",
+    "slug": "utility-green-tariff-ugt1",
+    "format": "article",
+    "title": "Utility Green Tariff 1 (UGT1)",
+    "preview": "ยกระดับการดำเนินธุรกิจควบคู่กับการดูแลสิ่งแวดล้อม ด้วยการใช้ไฟฟ้าสีเขียวแบบไม่เจาะจงแหล่งที่มา ภายในอาคารไทยประกันชีวิต สำนักงานใหญ่",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-08-08T01:59:00.000Z",
+    "cover": {
+      "id": "553a25f0-520b-42e6-b8b2-70ed56cfe5d1",
+      "url": "/media/sample/ugt1-cover.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "ไทยประกันชีวิตสนับสนุนการใช้ไฟฟ้าสีเขียว"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/utility-green-tariff-ugt1"
+  },
+  {
+    "kind": "post",
+    "slug": "lifeverse",
+    "format": "article",
+    "title": "ไลฟ์เวิร์ส",
+    "preview": "ประกันชีวิต ไลฟ์เวิร์ส กรมธรรม์เดียว ที่ตอบโจทย์ทุกความต้องการของคุณ",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-08-08T01:58:00.000Z",
+    "cover": {
+      "id": "441a03c6-adc6-bf8b-f14d-6e85a10e8585",
+      "url": "/media/sample/lifeverse-cover.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "ไทยประกันชีวิต ไลฟ์เวิร์ส"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/lifeverse"
+  },
+  {
+    "kind": "post",
+    "slug": "thai-life-bdms-partnership",
+    "format": "article",
+    "title": "ไทยประกันชีวิต เดินหน้ายกระดับประสบการณ์การดูแลที่มากกว่าการประกันชีวิต",
+    "preview": "ไทยประกันชีวิตผนึก BDMS เติมเต็มการดูแลทุกช่วงชีวิต ส่งมอบสิทธิพิเศษด้านสุขภาพแก่ลูกค้า",
+    "interviewee": null,
+    "label": "News & Update",
+    "publishAt": "2026-08-08T01:57:00.000Z",
+    "cover": {
+      "id": "fc19eea1-75e2-635f-4465-027aeef9135b",
+      "url": "/media/sample/bdms-cover.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "ไทยประกันชีวิต ผนึก BDMS"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/news-update/thai-life-bdms-partnership"
+  }
+]

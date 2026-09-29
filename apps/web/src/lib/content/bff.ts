@@ -1,0 +1,68 @@
+import "server-only";
+import { notFound, permanentRedirect } from "next/navigation";
+import type {
+  Card,
+  DiscoverPage as ApiDiscoverPage,
+  HomePage as ApiHomePage,
+  PostDetail,
+  SectionPage,
+  WebtoonSeries,
+} from "@odyssey/contract";
+
+/**
+ * The site's only link to the backend.
+ *
+ * Everything goes through the BFF over HTTP, exactly as `/lab/*` does — the
+ * pages never see a database, a storage key or a `{"th","en"}` object. Swapping
+ * PostgreSQL for another CMS changes an adapter behind this URL, not this file.
+ */
+const BFF_URL = (process.env["BFF_URL"] ?? "http://localhost:3001").replace(/\/+$/, "");
+
+type Options = { locale?: string; searchParams?: Record<string, string | undefined> };
+
+async function get<T>(path: string, options: Options = {}): Promise<T> {
+  const url = new URL(`${BFF_URL}${path}`);
+  url.searchParams.set("locale", options.locale ?? "th");
+  for (const [key, value] of Object.entries(options.searchParams ?? {})) {
+    if (value) url.searchParams.set(key, value);
+  }
+
+  // `no-store`, because an editor who presses Publish expects to see it. Moving
+  // to tag-based revalidation later means changing this line and nothing else.
+  const response = await fetch(url, { redirect: "manual", cache: "no-store" });
+
+  if (response.status === 301) {
+    const location = response.headers.get("location");
+    // The BFF resolved an old slug; send the visitor to the canonical URL too.
+    if (location) permanentRedirect(location);
+  }
+  if (response.status === 404) notFound();
+  if (!response.ok) throw new Error(`${path} failed: ${response.status}`);
+
+  return (await response.json()) as T;
+}
+
+export const bff = {
+  home: () => get<ApiHomePage>("/api/home"),
+  discover: () => get<ApiDiscoverPage>("/api/discover"),
+  section: (section: string, params: { chip?: string; page?: string } = {}) =>
+    get<SectionPage>(`/api/sections/${section}`, { searchParams: params }),
+  post: (slug: string, section?: string) =>
+    get<PostDetail>(`/api/posts/${slug}`, { searchParams: { section } }),
+  related: (slug: string) => get<Card[]>(`/api/posts/${slug}/related`),
+  webtoon: (series: string) => get<WebtoonSeries>(`/api/webtoon/${series}`),
+};
+
+export type { Card, PostDetail, SectionPage, WebtoonSeries };
+
+/**
+ * Count one view of a post. Never throws: a counter that is down must not
+ * break the page, and nobody is waiting for the answer.
+ */
+export async function recordView(slug: string): Promise<void> {
+  try {
+    await fetch(`${BFF_URL}/api/posts/${encodeURIComponent(slug)}/view`, { method: "POST", cache: "no-store" });
+  } catch (error) {
+    console.error("view not recorded for %s", slug, error);
+  }
+}

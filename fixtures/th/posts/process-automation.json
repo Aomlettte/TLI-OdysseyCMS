@@ -1,0 +1,32 @@
+{
+  "slug": "process-automation",
+  "format": "article",
+  "section": {
+    "slug": "portfolio",
+    "name": "Portfolios"
+  },
+  "label": "Portfolios",
+  "publishAt": "2026-08-08T02:04:00.000Z",
+  "title": "Process Automation",
+  "preview": "Leveraging automation technologies to simplify repetitive tasks, improve operational accuracy, and increase productivity.",
+  "body": [],
+  "cover": {
+    "id": "538e2e66-87c7-ed28-6afb-74305f37ea39",
+    "url": "/media/sample/portfolio-2.jpg",
+    "width": 1000,
+    "height": 563,
+    "alt": "Data streams over a circuit board"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Process Automation",
+    "description": "Leveraging automation technologies to simplify repetitive tasks, improve operational accuracy, and increase productivity."
+  },
+  "href": "/discover/portfolio/process-automation"
+}

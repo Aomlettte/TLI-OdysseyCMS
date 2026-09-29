@@ -1,0 +1,46 @@
+{
+  "slug": "how-failing-fast-leads-to-growth",
+  "format": "article",
+  "section": {
+    "slug": "knowledge",
+    "name": "Knowledge"
+  },
+  "label": "Innovation Culture",
+  "publishAt": "2026-08-08T01:52:00.000Z",
+  "title": "How Failing Fast Leads to Growth",
+  "preview": "ความผิดพลาดไม่ใช่จุดจบ แต่คือข้อมูลสำคัญที่ช่วยให้เราพัฒนาเร็วขึ้น ยิ่งกล้าลอง ยิ่งเร็วขึ้นหนึ่งก้าวเสมอ",
+  "body": [],
+  "cover": {
+    "id": "03872987-9f95-a883-5d25-7af452d02a13",
+    "url": "/media/sample/knowledge-4.jpg",
+    "width": 1200,
+    "height": 800,
+    "alt": "ประตูแสงหลายบาน"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": {
+    "name": "Odyssey Team",
+    "avatar": {
+      "id": "b07dea11-1560-385b-0eef-c22ed7cb044a",
+      "url": "/media/sample/author-odyssey-team.jpg",
+      "width": 400,
+      "height": 400,
+      "alt": "Odyssey Team"
+    }
+  },
+  "tags": [
+    {
+      "slug": "innovation-culture",
+      "name": "Innovation Culture"
+    }
+  ],
+  "gallery": [],
+  "seo": {
+    "title": "How Failing Fast Leads to Growth",
+    "description": "ความผิดพลาดไม่ใช่จุดจบ แต่คือข้อมูลสำคัญที่ช่วยให้เราพัฒนาเร็วขึ้น ยิ่งกล้าลอง ยิ่งเร็วขึ้นหนึ่งก้าวเสมอ"
+  },
+  "href": "/discover/knowledge/how-failing-fast-leads-to-growth"
+}

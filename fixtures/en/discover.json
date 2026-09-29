@@ -1,0 +1,324 @@
+{
+  "news": [
+    {
+      "kind": "post",
+      "slug": "utility-green-tariff-ugt1",
+      "format": "article",
+      "title": "Utility Green Tariff 1 (UGT1)",
+      "preview": "ยกระดับการดำเนินธุรกิจควบคู่กับการดูแลสิ่งแวดล้อม ด้วยการใช้ไฟฟ้าสีเขียวแบบไม่เจาะจงแหล่งที่มา ภายในอาคารไทยประกันชีวิต สำนักงานใหญ่",
+      "interviewee": null,
+      "label": "News & Update",
+      "publishAt": "2026-08-08T01:59:00.000Z",
+      "cover": {
+        "id": "553a25f0-520b-42e6-b8b2-70ed56cfe5d1",
+        "url": "/media/sample/ugt1-cover.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "ไทยประกันชีวิตสนับสนุนการใช้ไฟฟ้าสีเขียว"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/news-update/utility-green-tariff-ugt1"
+    },
+    {
+      "kind": "post",
+      "slug": "lifeverse",
+      "format": "article",
+      "title": "ไลฟ์เวิร์ส",
+      "preview": "ประกันชีวิต ไลฟ์เวิร์ส กรมธรรม์เดียว ที่ตอบโจทย์ทุกความต้องการของคุณ",
+      "interviewee": null,
+      "label": "News & Update",
+      "publishAt": "2026-08-08T01:58:00.000Z",
+      "cover": {
+        "id": "441a03c6-adc6-bf8b-f14d-6e85a10e8585",
+        "url": "/media/sample/lifeverse-cover.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "ไทยประกันชีวิต ไลฟ์เวิร์ส"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/news-update/lifeverse"
+    },
+    {
+      "kind": "post",
+      "slug": "thai-life-bdms-partnership",
+      "format": "article",
+      "title": "ไทยประกันชีวิต เดินหน้ายกระดับประสบการณ์การดูแลที่มากกว่าการประกันชีวิต",
+      "preview": "ไทยประกันชีวิตผนึก BDMS เติมเต็มการดูแลทุกช่วงชีวิต ส่งมอบสิทธิพิเศษด้านสุขภาพแก่ลูกค้า",
+      "interviewee": null,
+      "label": "News & Update",
+      "publishAt": "2026-08-08T01:57:00.000Z",
+      "cover": {
+        "id": "fc19eea1-75e2-635f-4465-027aeef9135b",
+        "url": "/media/sample/bdms-cover.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "ไทยประกันชีวิต ผนึก BDMS"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/news-update/thai-life-bdms-partnership"
+    }
+  ],
+  "vlog": [
+    {
+      "kind": "post",
+      "slug": "vlog-5",
+      "format": "vlog",
+      "title": "5 สิ่งที่พนักงานออฟฟิศมีแล้วคุ้มแน่นอน สิ่งสำคัญคือ ประกันสุขภาพ ไทยประกันชีวิต Health Fit DD",
+      "preview": null,
+      "interviewee": null,
+      "label": "Odyssey Vlog",
+      "publishAt": "2026-08-06T05:00:00.000Z",
+      "cover": {
+        "id": "481ae697-6a74-cdf6-ca8c-916e7cd1bce6",
+        "url": "/media/sample/vlog-5.jpg",
+        "width": 720,
+        "height": 1280,
+        "alt": "Vlog คำนี้ได้ยินบ่อย"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": "https://www.tiktok.com/@thailifeinsurance/video/7688275536145042708",
+      "likeCount": 123,
+      "isNew": false,
+      "href": "https://www.tiktok.com/@thailifeinsurance/video/7688275536145042708"
+    },
+    {
+      "kind": "post",
+      "slug": "vlog-4",
+      "format": "vlog",
+      "title": "ทำตามหัวหน้าแล้วจะดีเอง ชีวิตดี แฮปปี้ด้วย ไทยประกันชีวิต แฮปปี้มีเงินใช้",
+      "preview": null,
+      "interviewee": null,
+      "label": "Odyssey Vlog",
+      "publishAt": "2026-08-05T05:00:00.000Z",
+      "cover": {
+        "id": "a9cf3539-182a-a177-f5f8-75439cd5a168",
+        "url": "/media/sample/vlog-4.jpg",
+        "width": 720,
+        "height": 1280,
+        "alt": "Vlog Boot Camp Introvert Extrovert"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": "https://www.tiktok.com/@thailifeinsurance/video/7687927674609683733",
+      "likeCount": 123,
+      "isNew": false,
+      "href": "https://www.tiktok.com/@thailifeinsurance/video/7687927674609683733"
+    },
+    {
+      "kind": "post",
+      "slug": "vlog-3",
+      "format": "vlog",
+      "title": "วางแผนใช้ชีวิต อยู่ครบสัญญารับเงินก้อน เพื่อใช้ชีวิตได้ตามใจไหวต่อไป",
+      "preview": null,
+      "interviewee": null,
+      "label": "Odyssey Vlog",
+      "publishAt": "2026-08-04T05:00:00.000Z",
+      "cover": {
+        "id": "ac1d0cc2-8da6-201f-93cd-366125fd0abe",
+        "url": "/media/sample/vlog-3.jpg",
+        "width": 720,
+        "height": 1280,
+        "alt": "Vlog Sip & Share"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": "https://www.tiktok.com/@thailifeinsurance/video/7680773837201591572",
+      "likeCount": 123,
+      "isNew": false,
+      "href": "https://www.tiktok.com/@thailifeinsurance/video/7680773837201591572"
+    }
+  ],
+  "story": [
+    {
+      "kind": "post",
+      "slug": "shaping-the-future-with-ai",
+      "format": "video_interview",
+      "title": "Shaping the Future with AI",
+      "preview": "How our vision for AI empowers people, transforms work, and creates lasting value.",
+      "interviewee": {
+        "name": "Mr.Chor Ee Tan",
+        "title": "Senior Executive Vice President and Chief Strategy and Innovation Officer"
+      },
+      "label": "Executive interview",
+      "publishAt": "2026-08-08T03:00:00.000Z",
+      "cover": {
+        "id": "8faa1969-422a-e397-c154-2cf3b234e96e",
+        "url": "/media/sample/story-chor-ee-tan.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "Mr.Chor Ee Tan"
+      },
+      "hasPlayIcon": true,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/story/shaping-the-future-with-ai"
+    },
+    {
+      "kind": "post",
+      "slug": "the-boo-buddies-webtoon",
+      "format": "article",
+      "title": "The boo buddies Webtoon",
+      "preview": "Discover the inspiration behind the characters and explore how ideas evolve into compelling Webtoon stories.",
+      "interviewee": null,
+      "label": "The our story",
+      "publishAt": "2026-08-08T01:49:00.000Z",
+      "cover": {
+        "id": "b900b857-f28f-e6d5-1c62-86d1ff18c0b1",
+        "url": "/media/sample/story-boo-buddies.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "นักวาดนั่งวาดการ์ตูนบนแท็บเล็ต"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/story/the-boo-buddies-webtoon"
+    }
+  ],
+  "knowledge": [
+    {
+      "kind": "post",
+      "slug": "how-curiosity-shapes-better-ideas",
+      "format": "article",
+      "title": "How Curiosity Shapes Better Ideas",
+      "preview": "แรงบันดาลใจที่ดีที่สุด มักเริ่มจากคำถามง่าย ๆ ที่ยังไม่มีคำตอบ ความสงสัยจึงเป็นพลังที่ผลักให้เราเดินไปสู่สิ่งใหม่",
+      "interviewee": null,
+      "label": "Innovation Culture",
+      "publishAt": "2026-08-08T01:55:00.000Z",
+      "cover": {
+        "id": "edb2a44e-a721-063f-6e10-1c3450c4b721",
+        "url": "/media/sample/knowledge-1.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "คนยืนมองอวกาศผ่านประตู"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/knowledge/how-curiosity-shapes-better-ideas"
+    },
+    {
+      "kind": "post",
+      "slug": "why-collaboration-beats-lone-genius",
+      "format": "article",
+      "title": "Why Collaboration Beats Lone Genius",
+      "preview": "นวัตกรรมไม่ได้เกิดจากคนเก่งเพียงคนเดียว แต่เกิดจากทีมที่เปิดใจ แลกเปลี่ยน และเสริมพลังกันจนเกิดไอเดียที่ใหญ่กว่าเดิม",
+      "interviewee": null,
+      "label": "Career & Skill Growth",
+      "publishAt": "2026-08-08T01:54:00.000Z",
+      "cover": {
+        "id": "8adc3113-edc4-2c0c-84ca-4680e3754ef1",
+        "url": "/media/sample/knowledge-2.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "มือสัมผัสวงแสง"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/knowledge/why-collaboration-beats-lone-genius"
+    },
+    {
+      "kind": "post",
+      "slug": "start-before-youre-ready",
+      "format": "article",
+      "title": "Start Before You're Ready: The Future Belongs to Action Takers Blog",
+      "preview": "ไม่จำเป็นต้องพร้อม 100% ก่อนจะเริ่ม เพราะความสำเร็จมักมาจากการลงมือก่อนเรียนรู้ทีหลัง และปรับปรุงระหว่างทาง",
+      "interviewee": null,
+      "label": "Experiences",
+      "publishAt": "2026-08-08T01:53:00.000Z",
+      "cover": {
+        "id": "c73ba92f-e948-5023-cf56-589b403343d9",
+        "url": "/media/sample/knowledge-3.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "แผ่นกระจกสะท้อนแสง"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/knowledge/start-before-youre-ready"
+    }
+  ],
+  "webtoon": {
+    "slug": "the-boo-buddies",
+    "title": "The Boo Buddies",
+    "tagline": "Read Comment and Play — let's join The boo buddies Universe",
+    "description": null,
+    "logo": {
+      "id": "b77c764d-2479-a6e9-7260-61681285ff60",
+      "url": "/media/sample/boo-buddies-logo.jpg",
+      "width": 800,
+      "height": 800,
+      "alt": "โลโก้ The Boo Buddies"
+    },
+    "cover": {
+      "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+      "url": "/media/sample/boo-buddies-ep17.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "The Boo Buddies New Episode"
+    },
+    "homeUrl": "https://www.webtoons.com/example/the-boo-buddies",
+    "label": "Knowledge",
+    "episodes": [
+      {
+        "number": 20,
+        "title": "คาร์บอน คาใจ",
+        "preview": null,
+        "readUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-20",
+        "cover": {
+          "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+          "url": "/media/sample/boo-buddies-ep17.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "The Boo Buddies New Episode"
+        },
+        "publishAt": "2026-08-08T02:00:00.000Z",
+        "isNew": true
+      },
+      {
+        "number": 19,
+        "title": "ภารกิจกู้ชีพ... มนุษย์ (หมด) ไฟ",
+        "preview": null,
+        "readUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-19",
+        "cover": {
+          "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+          "url": "/media/sample/boo-buddies-ep17.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "The Boo Buddies New Episode"
+        },
+        "publishAt": "2026-08-01T02:00:00.000Z",
+        "isNew": false
+      },
+      {
+        "number": 18,
+        "title": "คดีถุงกล้วยทอดปริศนา",
+        "preview": null,
+        "readUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-18",
+        "cover": {
+          "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+          "url": "/media/sample/boo-buddies-ep17.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "The Boo Buddies New Episode"
+        },
+        "publishAt": "2026-07-25T02:00:00.000Z",
+        "isNew": false
+      }
+    ]
+  }
+}

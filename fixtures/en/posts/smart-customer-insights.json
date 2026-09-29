@@ -1,0 +1,32 @@
+{
+  "slug": "smart-customer-insights",
+  "format": "article",
+  "section": {
+    "slug": "portfolio",
+    "name": "Portfolios"
+  },
+  "label": "Portfolios",
+  "publishAt": "2026-08-08T02:03:00.000Z",
+  "title": "Smart Customer Insights",
+  "preview": "Transforming customer data into actionable insights that empower teams to deliver more personalized services and better business decisions.",
+  "body": [],
+  "cover": {
+    "id": "9a7b675e-1e7c-17b4-50c8-8d18db2e5979",
+    "url": "/media/sample/portfolio-3.jpg",
+    "width": 1000,
+    "height": 424,
+    "alt": "Hands assembling CRM gears"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Smart Customer Insights",
+    "description": "Transforming customer data into actionable insights that empower teams to deliver more personalized services and better business decisions."
+  },
+  "href": "/discover/portfolio/smart-customer-insights"
+}

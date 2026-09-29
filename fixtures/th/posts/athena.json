@@ -1,0 +1,32 @@
+{
+  "slug": "athena",
+  "format": "article",
+  "section": {
+    "slug": "innovation-project",
+    "name": "Innovation Projects"
+  },
+  "label": "Innovation Projects",
+  "publishAt": "2026-07-08T02:00:00.000Z",
+  "title": "Athena",
+  "preview": "Adaptive Twin-based Hypothetical Engine for Navigation & Analysis",
+  "body": [],
+  "cover": {
+    "id": "86bb29ac-581c-d086-4592-b9f26fa0bacf",
+    "url": "/media/sample/innov-athena.jpg",
+    "width": 900,
+    "height": 1200,
+    "alt": "Athena"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Athena",
+    "description": "Adaptive Twin-based Hypothetical Engine for Navigation & Analysis"
+  },
+  "href": "/discover/innovation-project/athena"
+}

@@ -1,0 +1,68 @@
+{
+  "section": {
+    "slug": "story",
+    "name": "Story in Thai Life Insurance",
+    "description": null
+  },
+  "chips": [
+    {
+      "slug": "executive-interview",
+      "name": "Executive interview"
+    },
+    {
+      "slug": "our-story",
+      "name": "The our story"
+    }
+  ],
+  "activeChip": "our-story",
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "the-boo-buddies-webtoon",
+      "format": "article",
+      "title": "The boo buddies Webtoon",
+      "preview": "Discover the inspiration behind the characters and explore how ideas evolve into compelling Webtoon stories.",
+      "interviewee": null,
+      "label": "The our story",
+      "publishAt": "2026-08-08T01:49:00.000Z",
+      "cover": {
+        "id": "b900b857-f28f-e6d5-1c62-86d1ff18c0b1",
+        "url": "/media/sample/story-boo-buddies.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "นักวาดนั่งวาดการ์ตูนบนแท็บเล็ต"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/story/the-boo-buddies-webtoon"
+    },
+    {
+      "kind": "post",
+      "slug": "inspiration-behind-tl-52-shop",
+      "format": "article",
+      "title": "The Inspiration Behind the TL 52 Shop Collection",
+      "preview": "Explore the inspiration, design process, and creative thinking behind the Shine Together Collection.",
+      "interviewee": null,
+      "label": "The our story",
+      "publishAt": "2026-08-08T01:48:00.000Z",
+      "cover": {
+        "id": "a0cf565e-508a-2d1c-b7cf-44af24e3fe83",
+        "url": "/media/sample/story-tl52-shop.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "คอลเลกชัน Shine Together"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/story/inspiration-behind-tl-52-shop"
+    }
+  ],
+  "page": 1,
+  "pageSize": 9,
+  "total": 2,
+  "totalPages": 1
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "paperless-operations",
+  "format": "article",
+  "section": {
+    "slug": "portfolio",
+    "name": "Portfolios"
+  },
+  "label": "Portfolios",
+  "publishAt": "2026-08-08T02:01:00.000Z",
+  "title": "Paperless Operations",
+  "preview": "Driving operational efficiency by digitizing internal workflows and reducing paper-based processes across the organization.",
+  "body": [],
+  "cover": {
+    "id": "5f679ae7-f88f-3d75-b8ab-6f96962bb44a",
+    "url": "/media/sample/portfolio-5.jpg",
+    "width": 1000,
+    "height": 668,
+    "alt": "Digital checklists replacing paper forms"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 0,
+  "author": null,
+  "tags": [],
+  "gallery": [],
+  "seo": {
+    "title": "Paperless Operations",
+    "description": "Driving operational efficiency by digitizing internal workflows and reducing paper-based processes across the organization."
+  },
+  "href": "/discover/portfolio/paperless-operations"
+}

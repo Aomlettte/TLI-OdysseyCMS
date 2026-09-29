@@ -1,0 +1,68 @@
+[
+  {
+    "kind": "post",
+    "slug": "how-curiosity-shapes-better-ideas",
+    "format": "article",
+    "title": "How Curiosity Shapes Better Ideas",
+    "preview": "แรงบันดาลใจที่ดีที่สุด มักเริ่มจากคำถามง่าย ๆ ที่ยังไม่มีคำตอบ ความสงสัยจึงเป็นพลังที่ผลักให้เราเดินไปสู่สิ่งใหม่",
+    "interviewee": null,
+    "label": "Innovation Culture",
+    "publishAt": "2026-08-08T01:55:00.000Z",
+    "cover": {
+      "id": "edb2a44e-a721-063f-6e10-1c3450c4b721",
+      "url": "/media/sample/knowledge-1.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "คนยืนมองอวกาศผ่านประตู"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/how-curiosity-shapes-better-ideas"
+  },
+  {
+    "kind": "post",
+    "slug": "why-collaboration-beats-lone-genius",
+    "format": "article",
+    "title": "Why Collaboration Beats Lone Genius",
+    "preview": "นวัตกรรมไม่ได้เกิดจากคนเก่งเพียงคนเดียว แต่เกิดจากทีมที่เปิดใจ แลกเปลี่ยน และเสริมพลังกันจนเกิดไอเดียที่ใหญ่กว่าเดิม",
+    "interviewee": null,
+    "label": "Career & Skill Growth",
+    "publishAt": "2026-08-08T01:54:00.000Z",
+    "cover": {
+      "id": "8adc3113-edc4-2c0c-84ca-4680e3754ef1",
+      "url": "/media/sample/knowledge-2.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "มือสัมผัสวงแสง"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/why-collaboration-beats-lone-genius"
+  },
+  {
+    "kind": "post",
+    "slug": "start-before-youre-ready",
+    "format": "article",
+    "title": "Start Before You're Ready: The Future Belongs to Action Takers Blog",
+    "preview": "ไม่จำเป็นต้องพร้อม 100% ก่อนจะเริ่ม เพราะความสำเร็จมักมาจากการลงมือก่อนเรียนรู้ทีหลัง และปรับปรุงระหว่างทาง",
+    "interviewee": null,
+    "label": "Experiences",
+    "publishAt": "2026-08-08T01:53:00.000Z",
+    "cover": {
+      "id": "c73ba92f-e948-5023-cf56-589b403343d9",
+      "url": "/media/sample/knowledge-3.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "แผ่นกระจกสะท้อนแสง"
+    },
+    "hasPlayIcon": false,
+    "linkUrl": null,
+    "likeCount": null,
+    "isNew": false,
+    "href": "/discover/knowledge/start-before-youre-ready"
+  }
+]

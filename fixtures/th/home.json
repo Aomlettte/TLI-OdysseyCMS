@@ -1,0 +1,195 @@
+{
+  "discover": [
+    {
+      "kind": "post",
+      "slug": "ai-adventurist-2026",
+      "format": "article",
+      "title": "AI Adventurist 2026",
+      "preview": "AI Adventurist ran from January to July 2026 — a 9-day AI & Design Thinking journey structured as Learn → Build → Test → Pitch. It engaged 40 participants across 3 business functions (28 departments) in cross-functional teams.",
+      "interviewee": null,
+      "label": "News & Update",
+      "publishAt": "2026-07-03T03:00:00.000Z",
+      "cover": {
+        "id": "5c3c575b-765d-e6fe-e504-2002c8833c3c",
+        "url": "/media/sample/ai-adventurist-cover.jpg",
+        "width": 1920,
+        "height": 1280,
+        "alt": "ผู้เข้าร่วม AI Adventurist 2026 ถ่ายภาพหมู่"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/news-update/ai-adventurist-2026"
+    },
+    {
+      "kind": "webtoon_episode",
+      "slug": "the-boo-buddies-ep-17",
+      "format": "webtoon_episode",
+      "title": "ข้อมูลมีค่า อย่าปล่อยให้รั่วไหล",
+      "preview": "ข้อมูลมีค่า อย่าปล่อยให้รั่วไหล",
+      "interviewee": null,
+      "label": "Knowledge",
+      "publishAt": "2026-07-18T02:00:00.000Z",
+      "cover": {
+        "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
+        "url": "/media/sample/boo-buddies-ep17.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "The Boo Buddies New Episode"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-17",
+      "likeCount": null,
+      "isNew": false,
+      "href": "https://www.webtoons.com/example/the-boo-buddies/ep-17"
+    },
+    {
+      "kind": "post",
+      "slug": "shaping-the-future-with-ai",
+      "format": "video_interview",
+      "title": "Shaping the Future with AI",
+      "preview": "How our vision for AI empowers people, transforms work, and creates lasting value.",
+      "interviewee": {
+        "name": "Mr.Chor Ee Tan",
+        "title": "Senior Executive Vice President and Chief Strategy and Innovation Officer"
+      },
+      "label": "Executive interview",
+      "publishAt": "2026-08-08T03:00:00.000Z",
+      "cover": {
+        "id": "8faa1969-422a-e397-c154-2cf3b234e96e",
+        "url": "/media/sample/story-chor-ee-tan.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "Mr.Chor Ee Tan"
+      },
+      "hasPlayIcon": true,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/story/shaping-the-future-with-ai"
+    }
+  ],
+  "innovation": [
+    {
+      "kind": "post",
+      "slug": "cleara",
+      "format": "article",
+      "title": "Cleara",
+      "preview": "Build an AI-powered pipeline that standardizes customer medical data into a unified medical database.",
+      "interviewee": null,
+      "label": "Innovation Projects",
+      "publishAt": "2026-07-10T02:00:00.000Z",
+      "cover": {
+        "id": "ec8df420-1076-fa14-e365-703ba0c50fae",
+        "url": "/media/sample/innov-cleara.jpg",
+        "width": 900,
+        "height": 1200,
+        "alt": "ทีม Cleara"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/innovation-project/cleara"
+    },
+    {
+      "kind": "post",
+      "slug": "ai-platform",
+      "format": "article",
+      "title": "AI Platform",
+      "preview": "A hands-on space to experiment with AI tools, discover new possibilities, and build practical solutions.",
+      "interviewee": null,
+      "label": "Innovation Projects",
+      "publishAt": "2026-07-09T02:00:00.000Z",
+      "cover": {
+        "id": "5ac43eae-3cf0-8029-7d46-e57f6398fe4c",
+        "url": "/media/sample/innov-ai-platform.jpg",
+        "width": 900,
+        "height": 1200,
+        "alt": "AI Platform"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/innovation-project/ai-platform"
+    },
+    {
+      "kind": "post",
+      "slug": "athena",
+      "format": "article",
+      "title": "Athena",
+      "preview": "Adaptive Twin-based Hypothetical Engine for Navigation & Analysis",
+      "interviewee": null,
+      "label": "Innovation Projects",
+      "publishAt": "2026-07-08T02:00:00.000Z",
+      "cover": {
+        "id": "86bb29ac-581c-d086-4592-b9f26fa0bacf",
+        "url": "/media/sample/innov-athena.jpg",
+        "width": 900,
+        "height": 1200,
+        "alt": "Athena"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/innovation-project/athena"
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Ikk Parada",
+      "team": "Corporate Strategy Team",
+      "quote": "Odyssey inspires a culture of action — encouraging people to try, learn, and turn ideas into meaningful impact for the company.",
+      "photo": {
+        "id": "de50b30f-9765-8ec0-f0ea-293e8eb5c8cd",
+        "url": "/media/sample/testi-ikk.jpg",
+        "width": 600,
+        "height": 600,
+        "alt": "Ikk Parada"
+      },
+      "accentColor": "#E8B4C8"
+    },
+    {
+      "name": "Fai Monsicha",
+      "team": "Customer Relationship Management",
+      "quote": "Empowered people, united in driving organizational success together.",
+      "photo": {
+        "id": "ab1345da-989e-ce15-807b-1c8a4ac3269c",
+        "url": "/media/sample/testi-fai.jpg",
+        "width": 600,
+        "height": 600,
+        "alt": "Fai Monsicha"
+      },
+      "accentColor": "#A8D5BA"
+    },
+    {
+      "name": "Korakit Saelee",
+      "team": "Innovation Hub & Digital Solutions Team",
+      "quote": "Encourages people to challenge conventions, learn from experimentation, and work across boundaries to unlock new opportunities.",
+      "photo": {
+        "id": "76913ea1-0c80-6e67-54a3-f2567b727977",
+        "url": "/media/sample/testi-korakit.jpg",
+        "width": 600,
+        "height": 600,
+        "alt": "Korakit Saelee"
+      },
+      "accentColor": "#9FD3F5"
+    },
+    {
+      "name": "Gunner Suta",
+      "team": "IT Strategic Management And Planning",
+      "quote": "One team, bold ideas, real action - breaking barriers and making real impact happen.",
+      "photo": {
+        "id": "07e4cee1-14f4-fc41-e0ed-40e14f78996a",
+        "url": "/media/sample/testi-gunner.jpg",
+        "width": 600,
+        "height": 600,
+        "alt": "Gunner Suta"
+      },
+      "accentColor": "#FBEBC0"
+    }
+  ]
+}

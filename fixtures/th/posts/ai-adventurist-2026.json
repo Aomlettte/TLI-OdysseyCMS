@@ -1,0 +1,259 @@
+{
+  "slug": "ai-adventurist-2026",
+  "format": "article",
+  "section": {
+    "slug": "news-update",
+    "name": "News & Update"
+  },
+  "label": "News & Update",
+  "publishAt": "2026-07-03T03:00:00.000Z",
+  "title": "AI Adventurist 2026",
+  "preview": "AI Adventurist ran from January to July 2026 — a 9-day AI & Design Thinking journey structured as Learn → Build → Test → Pitch. It engaged 40 participants across 3 business functions (28 departments) in cross-functional teams.",
+  "body": [
+    {
+      "type": "heading",
+      "level": 2,
+      "children": [
+        {
+          "text": "THE PROGRAM"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "children": [
+        {
+          "text": "AI Adventurist ran from January to July 2026 — a 9-day AI & Design Thinking journey structured as Learn → Build → Test → Pitch. It engaged 40 participants across 3 business functions (28 departments) in cross-functional teams, moving them from foundational training through hands-on prototyping to a final Bootcamp showcase judged by a panel."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "level": 4,
+      "children": [
+        {
+          "text": "WHAT WAS DELIVERED"
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "items": [
+        [
+          {
+            "text": "7 AI prototypes built on real business use cases, from claims automation to AI voice agents — all with practical implementation potential"
+          }
+        ],
+        [
+          {
+            "text": "3 winning teams recognized for innovation, business impact, and feasibility (Cleara · Six Sense · Apoller)"
+          }
+        ],
+        [
+          {
+            "text": "A concluding Prototype Showcase & Pitching Session to leadership and judges"
+          }
+        ]
+      ],
+      "style": "bullet"
+    },
+    {
+      "type": "image_row",
+      "media": [
+        {
+          "id": "32c3bb0e-3196-62e0-6470-cc3cb658154e",
+          "url": "/media/sample/ai-adventurist-win-1.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "ทีม Cleara รับรางวัลชนะเลิศ"
+        },
+        {
+          "id": "bd17f448-e405-f6cf-3671-5355db86d640",
+          "url": "/media/sample/ai-adventurist-win-2.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "ทีม Six Sense รับรางวัลรองชนะเลิศอันดับ 1"
+        },
+        {
+          "id": "2d990e8d-9805-5a3a-6b13-8ed168dc132c",
+          "url": "/media/sample/ai-adventurist-win-3.jpg",
+          "width": 1200,
+          "height": 800,
+          "alt": "ทีม Apoller รับรางวัลรองชนะเลิศอันดับ 2"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "The winner",
+      "variant": "default",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "bold": true,
+              "text": "1st Cleara"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Develop an AI-powered data pipeline to standardize and process customer medical data into a unified medical database."
+              }
+            ],
+            [
+              {
+                "text": "Enable enterprise-wide use across Underwriting, Claims, Product Development, Fraud Monitoring, and other business functions."
+              }
+            ]
+          ],
+          "style": "bullet"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "bold": true,
+              "text": "2nd Six Sense"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "“Nong Skye,” an AI Voice Agent available 24/7 through the Call Center."
+              }
+            ],
+            [
+              {
+                "text": "Reduces call waiting times and securely handles both general and personalized customer inquiries."
+              }
+            ]
+          ],
+          "style": "bullet"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "children": [
+            {
+              "bold": true,
+              "text": "3rd Apoller"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "items": [
+            [
+              {
+                "text": "Enhance LINE OA AI Chat with LLM-powered personalization."
+              }
+            ],
+            [
+              {
+                "text": "Reduce drop-off with instant premium estimates."
+              }
+            ],
+            [
+              {
+                "text": "Leverage conversation history for contextual engagement."
+              }
+            ],
+            [
+              {
+                "text": "Generate AI insights to continuously optimize customer interactions."
+              }
+            ]
+          ],
+          "style": "bullet"
+        }
+      ]
+    }
+  ],
+  "cover": {
+    "id": "5c3c575b-765d-e6fe-e504-2002c8833c3c",
+    "url": "/media/sample/ai-adventurist-cover.jpg",
+    "width": 1920,
+    "height": 1280,
+    "alt": "ผู้เข้าร่วม AI Adventurist 2026 ถ่ายภาพหมู่"
+  },
+  "coverVideo": null,
+  "videoUrl": null,
+  "interviewee": null,
+  "viewCount": 165,
+  "author": {
+    "name": "Odyssey Team",
+    "avatar": {
+      "id": "b07dea11-1560-385b-0eef-c22ed7cb044a",
+      "url": "/media/sample/author-odyssey-team.jpg",
+      "width": 400,
+      "height": 400,
+      "alt": "Odyssey Team"
+    }
+  },
+  "tags": [
+    {
+      "slug": "technology",
+      "name": "Technology"
+    },
+    {
+      "slug": "creative",
+      "name": "Creative"
+    },
+    {
+      "slug": "sustainability-tech",
+      "name": "Sustainability & Tech"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "bfd9ccf4-3ad8-717a-7ef6-0d1e94ef6973",
+      "url": "/media/sample/ai-adventurist-g1.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "บรรยากาศ Bootcamp"
+    },
+    {
+      "id": "0389929f-22fb-ad8e-4cf9-dc7c16b41bf1",
+      "url": "/media/sample/ai-adventurist-g2.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "เวที AI Adventurist 2026"
+    },
+    {
+      "id": "5d90a9ea-6669-0ef1-ab4e-001f75f96753",
+      "url": "/media/sample/ai-adventurist-g3.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "การนำเสนอผลงาน"
+    },
+    {
+      "id": "f8457156-7324-6a41-f798-0a47298aa3aa",
+      "url": "/media/sample/ai-adventurist-g4.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "ภาพหมู่บนเวที"
+    },
+    {
+      "id": "4148aeae-d96c-0a78-08a0-a9c1fd86ecfb",
+      "url": "/media/sample/ai-adventurist-g5.jpg",
+      "width": 1200,
+      "height": 800,
+      "alt": "Workshop"
+    }
+  ],
+  "seo": {
+    "title": "AI Adventurist 2026",
+    "description": "AI Adventurist ran from January to July 2026 — a 9-day AI & Design Thinking journey structured as Learn → Build → Test → Pitch. It engaged 40 participants across 3 business functions (28 departments) in cross-functional teams."
+  },
+  "href": "/discover/news-update/ai-adventurist-2026"
+}

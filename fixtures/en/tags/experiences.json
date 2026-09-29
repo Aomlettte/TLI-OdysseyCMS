@@ -1,0 +1,30 @@
+{
+  "tag": {
+    "slug": "experiences",
+    "name": "Experiences"
+  },
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "start-before-youre-ready",
+      "format": "article",
+      "title": "Start Before You're Ready: The Future Belongs to Action Takers Blog",
+      "preview": "ไม่จำเป็นต้องพร้อม 100% ก่อนจะเริ่ม เพราะความสำเร็จมักมาจากการลงมือก่อนเรียนรู้ทีหลัง และปรับปรุงระหว่างทาง",
+      "interviewee": null,
+      "label": "Experiences",
+      "publishAt": "2026-08-08T01:53:00.000Z",
+      "cover": {
+        "id": "c73ba92f-e948-5023-cf56-589b403343d9",
+        "url": "/media/sample/knowledge-3.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "แผ่นกระจกสะท้อนแสง"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/knowledge/start-before-youre-ready"
+    }
+  ]
+}

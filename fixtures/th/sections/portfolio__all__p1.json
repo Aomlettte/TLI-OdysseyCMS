@@ -1,0 +1,125 @@
+{
+  "section": {
+    "slug": "portfolio",
+    "name": "Portfolios",
+    "description": null
+  },
+  "chips": [],
+  "activeChip": null,
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "voice-of-customer",
+      "format": "article",
+      "title": "Voice of Customer",
+      "preview": "Collecting and analyzing customer feedback to identify opportunities for service improvement and innovation.",
+      "interviewee": null,
+      "label": "Portfolios",
+      "publishAt": "2026-08-08T02:05:00.000Z",
+      "cover": {
+        "id": "6c9b3ef0-62d7-1f54-3539-ce78003474a1",
+        "url": "/media/sample/portfolio-1.jpg",
+        "width": 1002,
+        "height": 564,
+        "alt": "Customer feedback dashboard"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/portfolio/voice-of-customer"
+    },
+    {
+      "kind": "post",
+      "slug": "process-automation",
+      "format": "article",
+      "title": "Process Automation",
+      "preview": "Leveraging automation technologies to simplify repetitive tasks, improve operational accuracy, and increase productivity.",
+      "interviewee": null,
+      "label": "Portfolios",
+      "publishAt": "2026-08-08T02:04:00.000Z",
+      "cover": {
+        "id": "538e2e66-87c7-ed28-6afb-74305f37ea39",
+        "url": "/media/sample/portfolio-2.jpg",
+        "width": 1000,
+        "height": 563,
+        "alt": "Data streams over a circuit board"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/portfolio/process-automation"
+    },
+    {
+      "kind": "post",
+      "slug": "smart-customer-insights",
+      "format": "article",
+      "title": "Smart Customer Insights",
+      "preview": "Transforming customer data into actionable insights that empower teams to deliver more personalized services and better business decisions.",
+      "interviewee": null,
+      "label": "Portfolios",
+      "publishAt": "2026-08-08T02:03:00.000Z",
+      "cover": {
+        "id": "9a7b675e-1e7c-17b4-50c8-8d18db2e5979",
+        "url": "/media/sample/portfolio-3.jpg",
+        "width": 1000,
+        "height": 424,
+        "alt": "Hands assembling CRM gears"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/portfolio/smart-customer-insights"
+    },
+    {
+      "kind": "post",
+      "slug": "ai-claims-assistant",
+      "format": "article",
+      "title": "AI Claims Assistant",
+      "preview": "An AI-powered assistant designed to streamline the claims process, enabling faster responses, reducing manual tasks, and improving customer experience.",
+      "interviewee": null,
+      "label": "Portfolios",
+      "publishAt": "2026-08-08T02:02:00.000Z",
+      "cover": {
+        "id": "be4acf1d-e68b-3c33-ef05-2b2a9629e270",
+        "url": "/media/sample/portfolio-4.jpg",
+        "width": 1000,
+        "height": 500,
+        "alt": "Robotic hand and a medical cross"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/portfolio/ai-claims-assistant"
+    },
+    {
+      "kind": "post",
+      "slug": "paperless-operations",
+      "format": "article",
+      "title": "Paperless Operations",
+      "preview": "Driving operational efficiency by digitizing internal workflows and reducing paper-based processes across the organization.",
+      "interviewee": null,
+      "label": "Portfolios",
+      "publishAt": "2026-08-08T02:01:00.000Z",
+      "cover": {
+        "id": "5f679ae7-f88f-3d75-b8ab-6f96962bb44a",
+        "url": "/media/sample/portfolio-5.jpg",
+        "width": 1000,
+        "height": 668,
+        "alt": "Digital checklists replacing paper forms"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/portfolio/paperless-operations"
+    }
+  ],
+  "page": 1,
+  "pageSize": 9,
+  "total": 5,
+  "totalPages": 1
+}

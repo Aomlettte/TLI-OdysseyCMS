@@ -1,0 +1,30 @@
+{
+  "tag": {
+    "slug": "ai",
+    "name": "AI"
+  },
+  "cards": [
+    {
+      "kind": "post",
+      "slug": "the-future-is-human",
+      "format": "article",
+      "title": "The Future Is Human: Why Empathy Drives Better Innovation",
+      "preview": "ในโลกที่เทคโนโลยีพัฒนาเร็วขึ้นทุกวัน ความเข้าใจมนุษย์คือหัวใจสำคัญของนวัตกรรม เพราะทุกการออกแบบเริ่มต้นจากคนจริง ๆ",
+      "interviewee": null,
+      "label": "AI",
+      "publishAt": "2026-08-08T01:50:00.000Z",
+      "cover": {
+        "id": "fd31816b-0f50-c30d-bc90-c6599e920d5a",
+        "url": "/media/sample/knowledge-6.jpg",
+        "width": 1200,
+        "height": 800,
+        "alt": "หุ่นยนต์ใส่แว่น VR"
+      },
+      "hasPlayIcon": false,
+      "linkUrl": null,
+      "likeCount": null,
+      "isNew": false,
+      "href": "/discover/knowledge/the-future-is-human"
+    }
+  ]
+}
