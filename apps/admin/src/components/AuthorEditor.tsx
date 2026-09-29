@@ -7,6 +7,7 @@ import type { MediaItem } from "@/server/media";
 import type { Author } from "@/server/taxonomy";
 import { MediaPicker } from "./MediaPicker";
 import { Alert } from "./Alert";
+import { notify } from "@/lib/toast";
 
 /**
  * Bylines — the "AUTHOR — Odyssey Team" block at the end of an article.
@@ -95,6 +96,7 @@ function AuthorForm({
       });
       if (result.ok) {
         onClose();
+        notify({ type: "success", title: "บันทึกผู้เขียนแล้ว" });
         router.refresh();
       } else {
         setError(result.error);

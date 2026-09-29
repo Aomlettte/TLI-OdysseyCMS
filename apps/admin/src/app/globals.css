@@ -36,6 +36,12 @@
 @import "../styles/ds/components/alert.css";
 @import "../styles/ds/components/icon-button.css";
 @import "../styles/ds/components/tertiary-button.css";
+@import "../styles/ds/components/file-upload.css";
+@import "../styles/ds/components/helper.css";
+@import "../styles/ds/components/date-picker-dropdown.css";
+@import "../styles/ds/components/time-picker-dropdown.css";
+@import "../styles/ds/components/outline-single-date-time.css";
+@import "../styles/ds/components/sticky-container.css";
 
 :root {
   /* The DS names its faces "DB Ozone X" and "Sarabun"; next/font loads them. */
@@ -639,7 +645,6 @@ details.panel summary { cursor: pointer; color: var(--muted); font-size: var(--d
   border-bottom: 1px solid var(--line);
   background: var(--ds-color-neutral-bg-based);
 }
-.richtext-tools button { min-height: 28px; padding: 0 10px; font-size: var(--ds-font-size-16); border-radius: 6px; }
 .richtext-box { padding: 10px 12px; min-height: 48px; outline: none; }
 .richtext-box:empty::before { content: attr(data-placeholder); color: var(--subtle); }
 .richtext-box a { text-decoration: underline; }
@@ -738,29 +743,6 @@ details.panel summary { cursor: pointer; color: var(--muted); font-size: var(--d
   padding: 20px;
   overflow: auto;
 }
-.media-cell {
-  display: block;
-  min-height: 0;
-  padding: 0;
-  border-radius: 12px;
-  overflow: hidden;
-  text-align: left;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
-}
-.media-cell img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-.media-cell span {
-  display: block;
-  padding: 8px 10px;
-  font-family: var(--font-body);
-  font-size: var(--ds-font-size-12);
-  color: var(--muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.media-cell:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px -10px rgb(30 82 255 / 45%); background: var(--panel); }
 
 .modal.dragging { outline: 3px dashed var(--accent); outline-offset: -8px; }
 .drop-hint {
@@ -1357,6 +1339,305 @@ button.alert-close span { width: 20px; height: 20px; background: currentColor; m
 }
 .alert-action:hover { background: var(--ds-tertiary-button-color-on-hover-bg-color, var(--ds-color-accent-action-bg-transparent-soft-on-hover)); }
 
+/* ----------------------------------------------------------- media tile ---- */
+
+/* MediaTile: a square frame the picture fits inside, its size in a corner. */
+.media-grid { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); grid-auto-rows: max-content; align-content: start; }
+button.media-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--fg);
+  overflow: hidden;
+  text-align: left;
+  white-space: normal;
+  transition: border-color 0.15s, box-shadow 0.15s, translate 0.15s;
+}
+button.media-tile:hover { border-color: var(--accent); translate: 0 -2px; box-shadow: 0 8px 20px -12px rgb(30 82 255 / 45%); background: var(--panel); color: var(--fg); }
+button.media-tile[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.media-tile-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  padding: 8px;
+  /* A light checkerboard, so a transparent PNG shows as transparent. */
+  background:
+    repeating-conic-gradient(var(--ds-color-neutral-bg-based) 0 25%, var(--ds-color-neutral-bg-lv1) 0 50%) 0 0 / 16px 16px;
+}
+.media-tile-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.media-tile-kind { color: var(--muted); }
+.media-tile-size {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgb(3 8 25 / 70%);
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.media-tile-shape { opacity: 0.75; }
+.media-tile-name {
+  display: block;
+  padding: 8px 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.media-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); }
+
+/* Pager: page numbers as DS ghost buttons, the current one filled. */
+.pager { display: flex; align-items: center; gap: 4px; }
+button.pager-btn {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+}
+button.pager-btn:hover { background: var(--ds-color-accent-action-bg-transparent-soft-on-hover); color: var(--accent-text); }
+button.pager-btn[aria-current="page"] { background: var(--accent); color: #fff; }
+button.pager-btn:disabled { background: transparent; color: var(--ds-color-neutral-text-disable); }
+.pager-gap { padding: 0 4px; color: var(--subtle); }
+
+/* ------------------------------------------------------------ rich text ---- */
+
+.richtext-tools { align-items: center; gap: 2px; padding: 4px 6px; }
+/* Editor tools: DS icon_button, ghost, size S — pressed when the caret is in that mark. */
+button.tool {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-icon-button-sizing-corner-radius-top-left);
+  background: var(--ds-icon-button-color-ghost-default-bg-color);
+  color: var(--fg);
+}
+button.tool:hover { background: var(--ds-icon-button-color-ghost-on-hover-bg-color); color: var(--ds-icon-button-color-ghost-on-hover-icon-color); }
+button.tool[aria-pressed="true"] { background: var(--ds-icon-button-color-ghost-on-press-bg-color); color: var(--accent); }
+button.tool:disabled { background: transparent; color: var(--ds-icon-button-color-ghost-disable-icon-color); }
+.tool-icon { width: 20px; height: 20px; background: currentColor; mask: var(--glyph) center / contain no-repeat; }
+.tool-sep { width: 1px; height: 20px; margin: 0 6px; background: var(--line); }
+/* Paragraphs and quotes get room: the box says there is space to write. */
+.richtext.long .richtext-box { min-height: 160px; resize: vertical; overflow: auto; }
+
+/* An "opens elsewhere" mark: DS ArrowSquareOut. */
+.ext-icon { display: inline-block; width: 18px; height: 18px; flex: none; margin-left: 4px; vertical-align: -3px; background: currentColor; mask: url(/brand/ic/arrow-square-out.svg) center / contain no-repeat; }
+
+/* ---------------------------------------------------------- small modal ---- */
+
+/* LinkDialog / ConfirmButton: DS modal (confirm), narrow. */
+.small-modal {
+  width: min(440px, calc(100vw - 32px));
+  margin: auto;
+  padding: 24px;
+  border: 0;
+  border-radius: var(--ds-modal-modal-confirm-sizing-corner-radius-top-left, 12px);
+  background: var(--ds-modal-modal-confirm-color-bg-color);
+  color: var(--fg);
+  box-shadow: var(--ds-shadow-lv4);
+}
+.small-modal[open] { animation: alert-in 0.16s ease-out; }
+.small-modal::backdrop { background: rgb(3 8 25 / 55%); backdrop-filter: blur(3px); }
+.small-modal-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.small-modal-head h2 { flex: 1; margin: 0; font-size: var(--ds-heading-s-font-size); line-height: var(--ds-heading-s-line-height); }
+.small-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.small-modal input[aria-invalid="true"] { border-color: var(--ds-color-error-border-primary); box-shadow: inset 0 0 0 1px var(--ds-color-error-border-primary); }
+.small-modal p { margin: 6px 0 0; }
+button.danger.solid { background: var(--ds-color-error-text-primary); border-color: var(--ds-color-error-text-primary); color: #fff; }
+button.danger.solid:hover { background: var(--ds-brand-primary-fiery-scarlet-s100); border-color: var(--ds-brand-primary-fiery-scarlet-s100); color: #fff; }
+.push-right { margin-left: auto; }
+
+/* ---------------------------------------------------------- file upload ---- */
+
+/* FileUpload: DS file_upload, compact. */
+.file-upload {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-file-upload-sizing-compact-gap-vertical);
+  flex-wrap: wrap;
+  min-width: min(var(--ds-file-upload-sizing-compact-min-width), 100%);
+  margin-bottom: 16px;
+  padding: var(--ds-file-upload-sizing-compact-padding-top) var(--ds-file-upload-sizing-compact-padding-right)
+    var(--ds-file-upload-sizing-compact-padding-bottom) var(--ds-file-upload-sizing-compact-padding-left);
+  border: var(--ds-file-upload-sizing-compact-border-weight) dashed var(--ds-file-upload-color-default-border-color);
+  border-radius: var(--ds-file-upload-sizing-compact-corner-radius-top-left);
+  background: var(--ds-file-upload-color-default-bg-color);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.file-upload.drag-over { background: var(--ds-file-upload-color-drag-over-bg-color); border-color: var(--ds-file-upload-color-drag-over-border-color); }
+button.file-upload-btn { min-height: 32px; padding: 4px 16px; gap: 8px; border-radius: var(--ds-primary-button-sizing-corner-radius-top-left); }
+.file-upload-icon { width: 20px; height: 20px; background: currentColor; mask: url(/brand/ic/upload-simple.svg) center / contain no-repeat; }
+.file-upload-desc { color: var(--ds-file-upload-color-default-description-color); }
+.modal-upload { padding: 16px 20px 0; }
+.modal-upload .file-upload { margin: 0; }
+
+/* ------------------------------------------------------ form validation ---- */
+
+/* DS helper, error state, under the field; the field itself turns red. */
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-helper-sizing-gap-horizontal);
+  margin: 6px 0 0;
+  color: var(--ds-helper-color-error-text-color);
+}
+.field-error::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 4px;
+  background: var(--ds-helper-color-error-icon-color);
+  mask: url(/brand/ic/warning-circle.svg) center / contain no-repeat;
+}
+input:has(+ .field-error),
+textarea:has(+ .field-error),
+.richtext:has(+ .field-error),
+.dropdown:has(+ .field-error) .dropdown-field,
+.dtp:has(+ .field-error) .dtp-field,
+.field-error + .richtext,
+.field-error + .blocklist {
+  border-color: var(--ds-color-error-border-primary);
+  box-shadow: inset 0 0 0 1px var(--ds-color-error-border-primary);
+}
+
+/* ------------------------------------------------------------- toaster ---- */
+
+.toaster {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(380px, calc(100vw - 32px));
+}
+.toaster .alert { margin: 0; box-shadow: var(--ds-shadow-lv3); }
+
+/* ------------------------------------------------------ date-time picker ---- */
+
+/* DateTimePicker: outline_single_date_time field + date_picker_dropdown + time_picker_dropdown. */
+.dtp { position: relative; }
+button.dtp-field {
+  width: 100%;
+  justify-content: flex-start;
+  gap: var(--ds-outline-single-date-time-sizing-input-area-gap-horizontal);
+  min-height: var(--ds-outline-single-date-time-sizing-input-area-min-height-input-label-out);
+  padding: 0 var(--ds-outline-single-date-time-sizing-input-area-padding-right) 0 var(--ds-outline-single-date-time-sizing-input-area-padding-left);
+  border: 1px solid var(--ds-outline-single-date-time-color-default-border-color);
+  border-radius: var(--ds-outline-single-date-time-sizing-input-area-corner-radius-top-left);
+  background: var(--ds-outline-single-date-time-color-default-bg-color);
+  color: var(--ds-outline-single-date-time-color-default-text-color-value);
+  text-align: left;
+}
+button.dtp-field:hover { border-color: var(--ds-outline-single-date-time-color-default-border-color-hover); background: var(--ds-outline-single-date-time-color-default-bg-color-hover); color: var(--fg); }
+.dtp.open button.dtp-field { border-color: var(--ds-outline-single-date-time-color-default-border-color-focus); box-shadow: inset 0 0 0 1px var(--ds-outline-single-date-time-color-default-border-color-focus); }
+.dtp-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dtp-value.placeholder { color: var(--ds-outline-single-date-time-color-default-text-color-placeholder); }
+.dtp-icon, .dtp-clear { width: 22px; height: 22px; flex: none; background: var(--ds-outline-single-date-time-color-default-icon-color); mask: url(/brand/ic/calendar.svg) center / contain no-repeat; }
+.dtp-clear { width: 20px; height: 20px; background: var(--ds-outline-single-date-time-color-default-icon-clear-color); mask-image: url(/brand/ic/x-circle.svg); cursor: pointer; border-radius: 999px; }
+.dtp-clear:hover { background: var(--ds-outline-single-date-time-color-default-icon-clear-color-focus); }
+.dtp-panel {
+  position: absolute;
+  z-index: 45;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  border: 0.5px solid var(--ds-date-picker-dropdown-color-border-color);
+  border-radius: var(--ds-date-picker-dropdown-sizing-corner-radius-top-left);
+  background: var(--ds-color-neutral-bg-lv1);
+  box-shadow: 0 16px 32px -12px rgb(16 26 67 / 22%), 0 4px 8px -4px var(--ds-color-shadow-01);
+  animation: dropdown-in 0.14s ease-out;
+}
+.dtp-date { padding: 8px; }
+.dtp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 var(--ds-date-picker-dropdown-header-sizing-padding-right) 4px; }
+.dtp-grid { display: grid; grid-template-columns: repeat(7, 36px); gap: 2px; }
+.dtp-weekday { display: grid; place-items: center; height: 28px; color: var(--muted); }
+button.dtp-day {
+  min-height: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--ds-date-picker-dropdown-body-sizing-date-cell-corner-radius-top-left);
+  background: var(--ds-date-picker-dropdown-body-color-in-view-bg-color);
+  color: var(--ds-date-picker-dropdown-body-color-in-view-text-color);
+}
+button.dtp-day.off { color: var(--ds-date-picker-dropdown-body-color-off-view-text-color); }
+button.dtp-day:hover { background: var(--ds-date-picker-dropdown-body-color-in-view-bg-color-hover); color: var(--fg); border-color: transparent; }
+button.dtp-day.today { border-color: var(--ds-date-picker-dropdown-body-color-in-view-border-color); }
+button.dtp-day[aria-selected="true"] { background: var(--ds-date-picker-dropdown-body-color-in-view-bg-color-selected); border-color: transparent; color: #fff; }
+.dtp-time { display: flex; flex-direction: column; border-left: 1px solid var(--ds-time-picker-dropdown-body-color-border-color); padding: 8px; }
+.dtp-time-head { padding: 4px 8px 8px; color: var(--muted); text-align: center; }
+.dtp-cols { display: flex; gap: 4px; }
+.dtp-col { display: flex; flex-direction: column; gap: 2px; height: 252px; overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
+.dtp-col button {
+  min-height: 32px;
+  min-width: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ds-time-picker-dropdown-body-sizing-time-cell-corner-radius-top-left);
+  background: var(--ds-time-picker-dropdown-body-color-default-bg-color);
+  color: var(--ds-time-picker-dropdown-body-color-default-text-color);
+}
+.dtp-col button:hover { background: var(--ds-time-picker-dropdown-body-color-on-hover-bg-color-hover); color: var(--fg); }
+.dtp-col button[aria-selected="true"] { background: var(--ds-time-picker-dropdown-body-color-selected-bg-color); color: var(--accent-text); font-weight: 600; }
+.dtp-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-top: 1px solid var(--ds-date-picker-dropdown-color-border-color);
+}
+button.dtp-done { margin-left: auto; min-height: 36px; }
+@media (max-width: 520px) {
+  .dtp-panel { grid-template-columns: 1fr; right: auto; left: 0; }
+  .dtp-time { border-left: 0; border-top: 1px solid var(--ds-time-picker-dropdown-body-color-border-color); }
+  .dtp-cols { justify-content: center; }
+  .dtp-col { flex-direction: row; height: auto; overflow-x: auto; }
+}
+
+/* ----------------------------------------------------- sticky container ---- */
+
+/* DS sticky_container: pinned to the bottom of the page area, shadow_up_lv1,
+   destructive action on the left, the button group on the right. */
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-sticky-container-sizing-gap-horizontal);
+  margin: 32px -40px -64px;
+  padding: var(--ds-sticky-container-sizing-padding-top) var(--ds-sticky-container-sizing-padding-right)
+    var(--ds-sticky-container-sizing-padding-bottom) var(--ds-sticky-container-sizing-padding-left);
+  background: var(--ds-sticky-container-color-bg-color);
+  box-shadow: 0 -8px 8px -4px var(--ds-color-shadow-01), 0 -4px 6px -4px var(--ds-color-shadow-01);
+}
+.sticky-actions-group { display: flex; gap: var(--ds-sticky-container-sizing-gap-vertical-button-group); margin-left: auto; }
+.sticky-actions button { min-width: 120px; }
+@media (max-width: 860px) { .sticky-actions { margin: 24px -16px -48px; } }
+
 /* ----------------------------------------------------------- typography ---- */
 
 /*
@@ -1445,7 +1726,7 @@ button, .tabs button.on, .dropdown-menu li[aria-selected="true"] {
   line-height: var(--ds-label-m-strong-line-height);
 }
 
-.tagpicker button, .block-actions button, .slot-actions button, .block-add button, .richtext-tools button, .filters button, .block-head strong {
+.tagpicker button, .block-actions button, .slot-actions button, .block-add button, .filters button, .block-head strong {
   /* compact controls */
   font-family: var(--ds-label-s-font-family);
   font-size: var(--ds-label-s-font-size);
@@ -1483,14 +1764,7 @@ input::placeholder, textarea::placeholder, .dropdown-value.placeholder {
   line-height: var(--ds-footnote-line-height);
 }
 
-.badge, .count, .media-cell span, .who-text span, .brand-tag, .ep-url, .serp-url {
-  /* status tags, counts, metadata (Sarabun: under 18px) */
-  font-family: var(--ds-metadata-font-family);
-  font-size: var(--ds-metadata-font-size);
-  font-weight: var(--ds-metadata-font-weight);
-  line-height: var(--ds-metadata-line-height);
-}
-
+.badge, .count, 
 .who-text strong {
   font-family: var(--ds-label-s-strong-font-family);
   font-size: var(--ds-label-s-strong-font-size);
@@ -1593,6 +1867,39 @@ button.chip-clear, button.menu-clear {
   font-family: var(--ds-label-s-font-family);
   font-size: var(--ds-label-s-font-size);
   font-weight: var(--ds-label-s-font-weight);
+  line-height: 22px;
+}
+
+.media-tile-name, .media-tile-size, .media-tile-kind {
+  font-family: var(--ds-metadata-font-family);
+  font-size: var(--ds-metadata-s-font-size);
+  line-height: var(--ds-metadata-s-line-height);
+}
+button.pager-btn {
+  font-family: var(--ds-label-s-font-family);
+  font-size: var(--ds-label-s-font-size);
+  font-weight: var(--ds-label-s-font-weight);
+  line-height: 1;
+}
+
+.file-upload-desc, .dtp-value, .dtp-weekday, button.dtp-day, .dtp-col button, .dtp-time-head {
+  font-family: var(--ds-label-s-font-family);
+  font-size: var(--ds-label-s-font-size);
+  font-weight: var(--ds-label-s-font-weight);
+  line-height: 1.2;
+}
+.dtp-value { font-family: var(--ds-value-m-font-family); font-size: var(--ds-value-m-font-size); line-height: var(--ds-value-m-line-height); }
+.dtp-head strong { font-family: var(--ds-label-m-strong-font-family); font-size: var(--ds-label-m-strong-font-size); font-weight: var(--ds-label-m-strong-font-weight); }
+.field-error {
+  font-family: var(--ds-helper-font-family);
+  font-size: var(--ds-helper-font-size);
+  font-weight: var(--ds-helper-font-weight);
+  line-height: var(--ds-helper-line-height);
+}
+button.file-upload-btn {
+  font-family: var(--ds-label-s-strong-font-family);
+  font-size: var(--ds-label-s-strong-font-size);
+  font-weight: var(--ds-label-s-strong-font-weight);
   line-height: 22px;
 }
 

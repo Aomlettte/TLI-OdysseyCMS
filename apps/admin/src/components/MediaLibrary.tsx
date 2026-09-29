@@ -4,8 +4,11 @@ import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { deleteMediaAction, searchMediaAction, updateMediaAltAction } from "@/server/actions";
 import type { MediaItem, MediaUse } from "@/server/media";
-import { UploadButton } from "./MediaPicker";
+import { FileUpload } from "./FileUpload";
 import { Alert } from "./Alert";
+import { MediaTile } from "./MediaTile";
+import { notify } from "@/lib/toast";
+import { ConfirmButton } from "./ConfirmButton";
 
 /**
  * The media library screen: upload, describe, and remove what nothing uses.
@@ -57,6 +60,8 @@ export function MediaLibrary({ initial }: { initial: MediaItem[] }) {
         <span className="muted">{items.length} ไฟล์</span>
         <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
           <input
+            type="search"
+            aria-label="ค้นหารูปจากชื่อไฟล์"
             placeholder="ค้นหาชื่อไฟล์ หรือ alt"
             value={query}
             onChange={(event) => {
@@ -64,9 +69,10 @@ export function MediaLibrary({ initial }: { initial: MediaItem[] }) {
               refresh(event.target.value);
             }}
           />
-          <UploadButton onFiles={upload} />
         </div>
       </header>
+
+      <FileUpload onFiles={upload} />
 
       {note && (
         <Alert key={note} type="info">
@@ -86,19 +92,15 @@ export function MediaLibrary({ initial }: { initial: MediaItem[] }) {
           <p className="empty">ยังไม่มีไฟล์ — ลากไฟล์มาวางตรงนี้ได้</p>
         ) : (
           items.map((item) => (
-            <button
-              type="button"
+            <MediaTile
               key={item.id}
-              className="media-cell"
+              item={item}
+              selected={selected?.id === item.id}
               onClick={() => {
                 setSelected(item);
                 setBlocked(null);
               }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.url} alt={item.altTh ?? ""} />
-              <span>{item.filename}</span>
-            </button>
+            />
           ))
         )}
       </div>
@@ -127,8 +129,10 @@ export function MediaLibrary({ initial }: { initial: MediaItem[] }) {
               <input
                 defaultValue={selected.altTh ?? ""}
                 onBlur={(event) =>
+                  event.target.value !== (selected.altTh ?? "") &&
                   start(async () => {
                     await updateMediaAltAction(selected.id, event.target.value, selected.altEn ?? "");
+                    notify({ type: "success", title: "บันทึก alt แล้ว" });
                     refresh();
                   })
                 }
@@ -137,8 +141,10 @@ export function MediaLibrary({ initial }: { initial: MediaItem[] }) {
               <input
                 defaultValue={selected.altEn ?? ""}
                 onBlur={(event) =>
+                  event.target.value !== (selected.altEn ?? "") &&
                   start(async () => {
                     await updateMediaAltAction(selected.id, selected.altTh ?? "", event.target.value);
+                    notify({ type: "success", title: "บันทึก alt แล้ว" });
                     refresh();
                   })
                 }
@@ -159,27 +165,28 @@ export function MediaLibrary({ initial }: { initial: MediaItem[] }) {
                 </Alert>
               )}
 
-              <button
-                type="button"
-                className="danger"
-                disabled={pending}
-                style={{ marginTop: 12 }}
-                onClick={() =>
+              <div style={{ marginTop: 12 }}>
+                <ConfirmButton
+                  title="ลบรูปนี้?"
+                  message="ไฟล์จะถูกลบออกจากที่เก็บด้วย ถ้ารูปยังถูกใช้อยู่ ระบบจะไม่ลบและบอกว่าใช้อยู่ที่ไหน"
+                  disabled={pending}
+                  onConfirm={() =>
                   start(async () => {
                     const result = await deleteMediaAction(selected.id);
                     if (result.ok) {
                       setSelected(null);
-                      setNote("ลบแล้ว (เอาออกจาก bucket ด้วย)");
+                      notify({ type: "success", title: "ลบรูปแล้ว", body: "เอาไฟล์ออกจากที่เก็บด้วย" });
                       refresh();
                       router.refresh();
                     } else {
                       setBlocked(result.usage);
                     }
                   })
-                }
-              >
-                ลบไฟล์นี้
-              </button>
+                  }
+                >
+                  ลบไฟล์นี้
+                </ConfirmButton>
+              </div>
             </div>
           </div>
         </div>

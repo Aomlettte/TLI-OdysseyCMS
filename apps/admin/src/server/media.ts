@@ -65,6 +65,27 @@ export async function listMedia(query?: string): Promise<MediaItem[]> {
   return rows.map(toItem);
 }
 
+/** One page of the library, newest first, and how many match in all. */
+export async function listMediaPage(
+  query: string,
+  page: number,
+  pageSize: number,
+): Promise<{ items: MediaItem[]; total: number }> {
+  const q = query.trim();
+  const offset = Math.max(0, (page - 1) * pageSize);
+  const rows = await db()<(MediaRow & { total: number })[]>`
+    SELECT id, storage_key, original_filename, kind, width, height,
+           alt ->> 'th' AS alt_th, alt ->> 'en' AS alt_en,
+           count(*) OVER ()::int AS total
+    FROM media
+    WHERE deleted_at IS NULL
+      AND (${q} = '' OR original_filename ILIKE '%' || ${q} || '%'
+                     OR (alt ->> 'th') ILIKE '%' || ${q} || '%')
+    ORDER BY created_at DESC
+    LIMIT ${pageSize} OFFSET ${offset}`;
+  return { items: rows.map(toItem), total: rows[0]?.total ?? 0 };
+}
+
 /** The handful the form already refers to, so previews render without a full list. */
 export async function getMediaByIds(ids: string[]): Promise<MediaItem[]> {
   const unique = [...new Set(ids)].filter(Boolean);

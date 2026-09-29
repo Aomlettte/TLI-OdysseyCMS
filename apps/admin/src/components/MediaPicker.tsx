@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, useTransition } from "react";
-import { searchMediaAction } from "@/server/actions";
+import { useEffect, useState, useTransition } from "react";
+import { mediaPageAction } from "@/server/actions";
+import { MediaTile, Pager } from "./MediaTile";
+import { FileUpload } from "./FileUpload";
 import type { MediaItem } from "@/server/media";
 import { Alert } from "./Alert";
+
+const PAGE_SIZE = 24;
 
 /**
  * Picks a picture from the media library.
@@ -81,17 +85,30 @@ function MediaModal({
   onPick: (item: MediaItem) => void;
 }) {
   const [items, setItems] = useState<MediaItem[]>([]);
+  const [total, setTotal] = useState(0);
+  // Nothing has come back yet: say "loading", not "no files".
+  const [loaded, setLoaded] = useState(false);
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const [pending, start] = useTransition();
   const [note, setNote] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
 
+  const load = (q: string, p: number) =>
+    start(async () => {
+      const result = await mediaPageAction(q, p, PAGE_SIZE);
+      setItems(result.items);
+      setTotal(result.total);
+      setLoaded(true);
+    });
+
+  // Typing searches from page 1, a moment after the last key.
   useEffect(() => {
-    const timer = setTimeout(() => {
-      start(async () => setItems(await searchMediaAction(query)));
-    }, 200);
+    const timer = setTimeout(() => load(query, page), 200);
     return () => clearTimeout(timer);
-  }, [query]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, page]);
 
   async function upload(files: FileList | null) {
     if (!files || files.length === 0) return;
@@ -119,7 +136,7 @@ function MediaModal({
     );
     // One file: that is clearly the one they wanted, so take it and close.
     if (files.length === 1 && last) onPick(last);
-    else start(async () => setItems(await searchMediaAction(query)));
+    else load(query, 1);
   }
 
   return (
@@ -139,68 +156,49 @@ function MediaModal({
         }}
       >
         <header>
-          <strong>Media library</strong>
+          <strong className="nowrap">คลังรูป</strong>
           <input
             autoFocus
-            placeholder="ค้นหาชื่อไฟล์ หรือ alt"
+            type="search"
+            aria-label="ค้นหารูปจากชื่อไฟล์"
+            placeholder="ค้นหาจากชื่อไฟล์ หรือ alt"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(1);
+            }}
           />
-          <UploadButton onFiles={upload} />
           <button type="button" onClick={onClose}>ปิด</button>
         </header>
+        <div className="modal-upload">
+          <FileUpload onFiles={upload} />
+        </div>
         {note && (
         <Alert key={note} type="info">
           {note}
         </Alert>
       )}
-        {pending && items.length === 0 ? (
+        {!loaded || (pending && items.length === 0) ? (
           <p className="empty">กำลังโหลด…</p>
         ) : items.length === 0 ? (
-          <p className="empty">ไม่พบไฟล์ — ลากไฟล์มาวางตรงนี้ได้</p>
+          <p className="empty">{query ? `ไม่พบไฟล์ที่ชื่อมี “${query}”` : "ยังไม่มีไฟล์ — เลือกไฟล์หรือลากมาวางด้านบน"}</p>
         ) : (
-          <div className="media-grid">
+          <div className="media-grid" aria-busy={pending}>
             {items.map((item) => (
-              <button type="button" key={item.id} className="media-cell" onClick={() => onPick(item)}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={item.url} alt={item.altTh ?? ""} />
-                <span>{item.filename}</span>
-              </button>
+              <MediaTile key={item.id} item={item} onClick={() => onPick(item)} />
             ))}
           </div>
         )}
+        <footer className="media-foot">
+          <span className="muted">
+            {total > 0
+              ? `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} จาก ${total} ไฟล์`
+              : ""}
+          </span>
+          <Pager page={page} pages={pages} onPage={setPage} />
+        </footer>
         {dragging && <div className="drop-hint">วางไฟล์เพื่ออัปโหลด</div>}
       </div>
     </div>
-  );
-}
-
-/** A styled file input: the real one is hidden, the button drives it. */
-export function UploadButton({
-  onFiles,
-  label = "อัปโหลดจากเครื่อง",
-}: {
-  onFiles: (files: FileList | null) => void | Promise<void>;
-  label?: string;
-}) {
-  const input = useRef<HTMLInputElement>(null);
-  return (
-    <>
-      <input
-        ref={input}
-        type="file"
-        multiple
-        accept="image/*,video/mp4,video/webm,application/pdf"
-        style={{ display: "none" }}
-        onChange={(event) => {
-          void onFiles(event.target.files);
-          // Reset, so picking the same file twice still fires a change.
-          event.target.value = "";
-        }}
-      />
-      <button type="button" className="primary" onClick={() => input.current?.click()}>
-        {label}
-      </button>
-    </>
   );
 }

@@ -12,6 +12,8 @@ import type { Testimonial } from "@/server/testimonials";
 import { MediaPicker } from "./MediaPicker";
 import { Alert } from "./Alert";
 import { StatusTag } from "./StatusTag";
+import { ConfirmButton } from "./ConfirmButton";
+import { notify } from "@/lib/toast";
 
 /**
  * The quotes on the Home carousel.
@@ -40,6 +42,7 @@ export function TestimonialEditor({
     next.splice(target, 0, moved!);
     start(async () => {
       await reorderTestimonialsAction(next.map((item) => item.id));
+      notify({ type: "success", title: "เรียงลำดับแล้ว" });
       router.refresh();
     });
   }
@@ -135,6 +138,7 @@ function TestimonialForm({
       });
       if (result.ok) {
         onClose();
+        notify({ type: "success", title: "บันทึกคำพูดแล้ว" });
         router.refresh();
       } else {
         setError(result.error);
@@ -204,22 +208,21 @@ function TestimonialForm({
             <button type="button" onClick={() => save(false)} disabled={pending}>บันทึกร่าง</button>
             <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
             {item && (
-              <button
-                type="button"
-                className="danger"
-                style={{ marginLeft: "auto" }}
-                disabled={pending}
-                onClick={() => {
-                  if (!window.confirm(`ลบคำพูดของ ${item.personNameTh}?`)) return;
+              <ConfirmButton
+                title={`ลบคำพูดของ ${item.personNameTh}?`}
+                message="คำพูดนี้จะหายจากหน้าแรก"
+                disabled={pending} className="danger push-right"
+                onConfirm={() =>
                   start(async () => {
                     await deleteTestimonialAction(item.id);
                     onClose();
+                    notify({ type: "success", title: "ลบคำพูดแล้ว" });
                     router.refresh();
-                  });
-                }}
+                  })
+                }
               >
                 ลบ
-              </button>
+              </ConfirmButton>
             )}
           </div>
         </div>

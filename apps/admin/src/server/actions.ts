@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole, requireUser } from "./auth";
-import { deleteMedia, listMedia, updateMediaAlt, type DeleteResult, type MediaItem } from "./media";
+import { deleteMedia, listMedia, listMediaPage, updateMediaAlt, type DeleteResult, type MediaItem } from "./media";
 import { deletePost, savePost } from "./posts";
 import { listPostHistory } from "./history";
 import { formatForDisplay } from "./time";
@@ -45,6 +45,12 @@ import { youTubeCover, type YouTubeCoverResult } from "./youtube";
  * Each one re-checks the session: a server action is a public endpoint, and the
  * page having rendered is not proof that the request that follows is allowed.
  */
+
+/** The picker's grid: one page, and the total for the pager. */
+export async function mediaPageAction(query: string, page: number, pageSize: number) {
+  await requireUser();
+  return listMediaPage(query, page, Math.min(Math.max(pageSize, 1), 100));
+}
 
 export async function searchMediaAction(query: string): Promise<MediaItem[]> {
   await requireUser();

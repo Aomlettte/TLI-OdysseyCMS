@@ -10,6 +10,9 @@ import { MediaPicker } from "./MediaPicker";
 import { Dropdown } from "./Dropdown";
 import { Alert } from "./Alert";
 import { StatusTag } from "./StatusTag";
+import { ConfirmButton } from "./ConfirmButton";
+import { notify } from "@/lib/toast";
+import { DateTimePicker } from "./DateTimePicker";
 
 /**
  * Webtoon series and their episodes.
@@ -54,7 +57,8 @@ export function WebtoonEditor({
                 </div>
                 {item.homeUrl && (
                   <a className="muted" style={{ fontSize: 12 }} href={item.homeUrl} target="_blank" rel="noreferrer">
-                    {item.homeUrl} ↗
+                    {item.homeUrl}
+                    <span className="ext-icon" aria-hidden />
                   </a>
                 )}
               </div>
@@ -78,7 +82,8 @@ export function WebtoonEditor({
                     {episode.isLatest && <span className="badge published">New!</span>}
                     <StatusTag status={episode.status} />
                     <a className="muted ep-url" href={episode.readUrl} target="_blank" rel="noreferrer">
-                      {episode.readUrl} ↗
+                      {episode.readUrl}
+                      <span className="ext-icon" aria-hidden />
                     </a>
                     <span className="slot-actions">
                       <button type="button" onClick={() => setEditingEpisode({ series: item, episode })}>แก้ไข</button>
@@ -148,6 +153,7 @@ function EpisodeForm({
       });
       if (result.ok) {
         onClose();
+        notify({ type: "success", title: "บันทึกตอนแล้ว" });
         router.refresh();
       } else {
         setError(result.error);
@@ -200,7 +206,12 @@ function EpisodeForm({
 
           <div>
             <label>วันเผยแพร่</label>
-            <input type="datetime-local" value={publishAt} onChange={(event) => setPublishAt(event.target.value)} />
+            <DateTimePicker
+              label="วันเผยแพร่"
+              value={publishAt || null}
+              onChange={(next) => setPublishAt(next ?? "")}
+              now={bangkokNow()}
+            />
             <p className="muted" style={{ fontSize: 12 }}>
               ป้าย &quot;New!&quot; คิดให้อัตโนมัติจากตอนล่าสุดที่เผยแพร่ ไม่ต้องติ๊กเอง
             </p>
@@ -216,22 +227,21 @@ function EpisodeForm({
             <button type="button" onClick={() => save(false)} disabled={pending}>บันทึกร่าง</button>
             <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
             {episode && (
-              <button
-                type="button"
-                className="danger"
-                style={{ marginLeft: "auto" }}
-                disabled={pending}
-                onClick={() => {
-                  if (!window.confirm(`ลบตอนที่ ${episode.number}?`)) return;
+              <ConfirmButton
+                title={`ลบตอนที่ ${episode.number}?`}
+                message="ลบตอนนี้ออกจากซีรีส์ หน้าเว็บจะไม่แสดงอีก"
+                disabled={pending} className="danger push-right"
+                onConfirm={() =>
                   start(async () => {
                     await deleteEpisodeAction(episode.id);
                     onClose();
+                    notify({ type: "success", title: "ลบตอนแล้ว" });
                     router.refresh();
-                  });
-                }}
+                  })
+                }
               >
                 ลบตอนนี้
-              </button>
+              </ConfirmButton>
             )}
           </div>
         </div>
@@ -280,6 +290,7 @@ function SeriesForm({
       });
       if (result.ok) {
         onClose();
+        notify({ type: "success", title: "บันทึกซีรีส์แล้ว" });
         router.refresh();
       } else {
         setError(result.error);
@@ -347,4 +358,22 @@ function SeriesForm({
       </div>
     </div>
   );
+}
+
+/** "Now" in the site's zone as "YYYY-MM-DDTHH:mm", for the picker's today and ตอนนี้. */
+function bangkokNow(): string {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Bangkok",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+    })
+      .formatToParts(new Date())
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
 }

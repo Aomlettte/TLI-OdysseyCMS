@@ -177,8 +177,10 @@ function BlockBody({
       return (
         <RichText
           slotKey={slotKey}
+          size="long"
           value={block.children}
           onChange={(children) => onChange({ ...block, children })}
+          placeholder="พิมพ์เนื้อหาย่อหน้านี้…"
         />
       );
 
@@ -188,6 +190,7 @@ function BlockBody({
           <RichText
             slotKey={slotKey}
             value={block.children}
+            size="long"
             onChange={(children) => onChange({ ...block, children })}
             placeholder="ข้อความที่ยกมา"
           />

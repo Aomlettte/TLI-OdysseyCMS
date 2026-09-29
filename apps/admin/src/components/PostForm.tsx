@@ -14,6 +14,8 @@ import { Dropdown } from "./Dropdown";
 import { formatLabel } from "@/lib/labels";
 import { Alert } from "./Alert";
 import { StatusTag } from "./StatusTag";
+import { ConfirmButton } from "./ConfirmButton";
+import { DateTimePicker } from "./DateTimePicker";
 
 /**
  * The create/edit form.
@@ -99,7 +101,13 @@ export function PostForm({
       ? `${webBaseUrl}/discover/${sectionSlugByCategory[value.categoryId]}/${value.slug}`
       : null;
 
-  const field = (name: string) => (errors[name] ? <p className="error">{errors[name]}</p> : null);
+  // DS helper, error state: icon + message right under the field it is about.
+  const field = (name: string) =>
+    errors[name] ? (
+      <p className="field-error" role="alert">
+        {errors[name]}
+      </p>
+    ) : null;
   const errorCount = Object.keys(errors).filter((name) => name !== "_").length;
 
   return (
@@ -110,36 +118,12 @@ export function PostForm({
         <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
           {publicHref && (
             <a href={publicHref} target="_blank" rel="noreferrer">
-              <button type="button">ดูหน้าจริง ↗</button>
+              <button type="button">
+                ดูหน้าจริง
+                <span className="ext-icon" aria-hidden />
+                <span className="sr-only">(เปิดในแท็บใหม่)</span>
+              </button>
             </a>
-          )}
-          <button type="button" onClick={() => submit("draft")} disabled={pending}>
-            บันทึก
-          </button>
-          {status === "published" ? (
-            <button type="button" onClick={() => submit("unpublish")} disabled={pending}>
-              เอาลง
-            </button>
-          ) : (
-            <button type="button" className="primary" onClick={() => submit("publish")} disabled={pending}>
-              {value.publishAt && value.publishAt > nowLocal ? "ตั้งเวลาเผยแพร่" : "เผยแพร่"}
-            </button>
-          )}
-          {value.id && (
-            <button
-              type="button"
-              className="danger"
-              disabled={pending}
-              onClick={() => {
-                if (!window.confirm("ลบโพสต์นี้? (ซ่อนจากทุกที่ แต่ประวัติยังอยู่)")) return;
-                start(async () => {
-                  await deletePostAction(value.id!);
-                  router.push("/posts");
-                });
-              }}
-            >
-              ลบ
-            </button>
           )}
         </div>
       </header>
@@ -244,16 +228,17 @@ export function PostForm({
             {field("slug")}
 
             <label style={{ marginTop: 12 }}>วันเผยแพร่ ({timeZone})</label>
-            <input
-              type="datetime-local"
-              value={value.publishAt ?? ""}
-              onChange={(event) => set("publishAt", event.target.value || null)}
+            <DateTimePicker
+              label={`วันเผยแพร่ (${timeZone})`}
+              value={value.publishAt ?? null}
+              onChange={(next) => set("publishAt", next)}
+              now={nowLocal}
             />
             {field("publishAt")}
             <p className="muted" style={{ fontSize: 12 }}>
               ตั้งเป็นเวลาในอนาคต = ตั้งเวลาเผยแพร่ หน้าบ้านจะยังไม่เห็นจนถึงเวลานั้น
               <br />
-              ตอนนี้คือ {nowLocal.replace("T", " ")}
+              เวลาตาม {timeZone}
             </p>
           </div>
 
@@ -408,6 +393,46 @@ export function PostForm({
             onDescription={(text) => set(locale === "th" ? "seoDescriptionTh" : "seoDescriptionEn", text)}
           />
         </aside>
+      </div>
+
+      {/* DS sticky_container: the form's actions stay in reach at the bottom of the page. */}
+      <div className="sticky-actions" role="toolbar" aria-label="การกระทำของโพสต์">
+          {value.id && (
+            <ConfirmButton
+                title="ลบโพสต์นี้?"
+                message="ซ่อนจากทุกที่ แต่ประวัติการแก้ไขยังอยู่"
+                disabled={pending}
+                onConfirm={() =>
+                  start(async () => {
+                    await deletePostAction(value.id!);
+                    router.push("/posts");
+                  })
+                }
+              >
+                ลบ
+              </ConfirmButton>
+          )}
+        <div className="sticky-actions-group">
+          <button type="button" onClick={() => submit("draft")} disabled={pending}>
+            บันทึก
+          </button>
+          {status === "published" ? (
+            <ConfirmButton
+              className=""
+              title="เอาโพสต์นี้ลงจากหน้าเว็บ?"
+              message="โพสต์จะกลับเป็น Draft และหายจากหน้าเว็บทันที แก้แล้วเผยแพร่ใหม่ได้"
+              confirmLabel="เอาลง"
+              disabled={pending}
+              onConfirm={() => submit("unpublish")}
+            >
+              เอาลง
+            </ConfirmButton>
+          ) : (
+            <button type="button" className="primary" onClick={() => submit("publish")} disabled={pending}>
+              {value.publishAt && value.publishAt > nowLocal ? "ตั้งเวลาเผยแพร่" : "เผยแพร่"}
+            </button>
+          )}
+        </div>
       </div>
     </>
   );

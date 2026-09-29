@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { reorderCategoriesAction, saveCategoryAction } from "@/server/actions";
 import type { CategoryNode } from "@/server/taxonomy";
 import { Alert } from "./Alert";
+import { notify } from "@/lib/toast";
 
 /**
  * Sections and their chips.
@@ -27,6 +28,7 @@ export function CategoryEditor({ tree }: { tree: CategoryNode[] }) {
     next.splice(target, 0, moved!);
     start(async () => {
       await reorderCategoriesAction(next.map((node) => node.id));
+      notify({ type: "success", title: "เรียงลำดับหมวดแล้ว" });
       router.refresh();
     });
   }
@@ -133,6 +135,7 @@ function CategoryForm({
       });
       if (result.ok) {
         onClose();
+        notify({ type: "success", title: "บันทึกหมวดแล้ว" });
         router.refresh();
       } else {
         setError(result.error);

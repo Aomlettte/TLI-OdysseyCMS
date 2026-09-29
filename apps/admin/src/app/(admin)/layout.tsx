@@ -2,6 +2,7 @@ import { logOut } from "@/server/auth";
 import { requireUser } from "@/server/auth";
 import { redirect } from "next/navigation";
 import { NavLink } from "@/components/NavLink";
+import { Toaster } from "@/components/Toaster";
 
 /** Every page below this layout is behind a real session check, not just the cookie gate. */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -46,6 +47,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </form>
       </aside>
       <main className="main">{children}</main>
+      <Toaster />
     </div>
   );
 }

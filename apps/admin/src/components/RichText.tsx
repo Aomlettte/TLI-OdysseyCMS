@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { LinkDialog } from "./LinkDialog";
 import type { InlineNode } from "@odyssey/contract";
 
 /**
@@ -105,10 +106,30 @@ type Props = {
   placeholder?: string;
   /** Changes only when a different block lands in this slot, never while typing. */
   slotKey: string;
+  /** "long" for paragraphs and quotes: a tall box that says there is room to write. */
+  size?: "short" | "long";
 };
 
-export function RichText({ value, onChange, placeholder, slotKey }: Props) {
+type Mark = "bold" | "italic" | "underline";
+const TOOLS: { mark: Mark; icon: string; label: string; key: string }[] = [
+  { mark: "bold", icon: "bold", label: "ตัวหนา", key: "⌘B" },
+  { mark: "italic", icon: "italic", label: "ตัวเอียง", key: "⌘I" },
+  { mark: "underline", icon: "underline", label: "ขีดเส้นใต้", key: "⌘U" },
+];
+
+export function RichText({ value, onChange, placeholder, slotKey, size = "short" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
+  // Which marks the caret sits in, and whether it is inside a link — so the
+  // toolbar can show them as pressed, like any editor does.
+  const [active, setActive] = useState<{ bold: boolean; italic: boolean; underline: boolean; link: boolean }>({
+    bold: false,
+    italic: false,
+    underline: false,
+    link: false,
+  });
+  // The selection a link will wrap, kept while the link dialog has the focus.
+  const saved = useRef<Range | null>(null);
+  const [linkOpen, setLinkOpen] = useState(false);
 
   // Write the HTML in imperatively. Letting React own the children would move
   // the caret to the end on every keystroke, because each edit produces a new
@@ -119,47 +140,92 @@ export function RichText({ value, onChange, placeholder, slotKey }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [slotKey]);
 
+  useEffect(() => {
+    const update = () => {
+      const box = ref.current;
+      const selection = document.getSelection();
+      if (!box || !selection?.anchorNode || !box.contains(selection.anchorNode)) return;
+      const node = selection.anchorNode.nodeType === 1 ? (selection.anchorNode as Element) : selection.anchorNode.parentElement;
+      // Read the marks from the elements themselves: queryCommandState reports
+      // "underline" for any link, because a link is drawn underlined.
+      const inside = (selector: string) => {
+        const hit = node?.closest(selector);
+        return Boolean(hit && box.contains(hit));
+      };
+      setActive({ bold: inside("b, strong"), italic: inside("i, em"), underline: inside("u"), link: inside("a") });
+    };
+    document.addEventListener("selectionchange", update);
+    return () => document.removeEventListener("selectionchange", update);
+  }, []);
+
   function apply(command: string) {
     ref.current?.focus();
     document.execCommand(command);
     if (ref.current) onChange(serializeInline(ref.current));
   }
 
-  function addLink() {
-    const href = window.prompt("ลิงก์ (https://, mailto: หรือ /path)");
-    if (!href) return;
-    if (!/^(https:\/\/|mailto:|\/)/.test(href)) {
-      window.alert("ลิงก์ต้องขึ้นต้นด้วย https:// mailto: หรือ /");
-      return;
+  function openLink() {
+    const selection = document.getSelection();
+    saved.current =
+      selection && selection.rangeCount && ref.current?.contains(selection.anchorNode) ? selection.getRangeAt(0).cloneRange() : null;
+    setLinkOpen(true);
+  }
+
+  function insertLink(href: string) {
+    const box = ref.current;
+    if (!box) return;
+    box.focus();
+    const selection = document.getSelection();
+    if (saved.current && selection) {
+      selection.removeAllRanges();
+      selection.addRange(saved.current);
     }
-    ref.current?.focus();
-    document.execCommand("createLink", false, href);
-    if (ref.current) onChange(serializeInline(ref.current));
+    // No text selected: the address itself becomes the link text.
+    if (!selection || selection.isCollapsed) document.execCommand("insertHTML", false, `<a href="${href}">${href}</a>`);
+    else document.execCommand("createLink", false, href);
+    onChange(serializeInline(box));
   }
 
   return (
-    <div className="richtext">
-      <div className="richtext-tools">
+    <div className={`richtext ${size}`}>
+      <div className="richtext-tools" role="toolbar" aria-label="จัดรูปแบบข้อความ">
         {/* mouseDown, not click: the default would blur the box and lose the selection. */}
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => apply("bold")}>
-          <b>B</b>
-        </button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => apply("italic")}>
-          <i>I</i>
-        </button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => apply("underline")}>
-          <u>U</u>
-        </button>
-        <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={addLink}>
-          ลิงก์
+        {TOOLS.map((tool) => (
+          <button
+            key={tool.mark}
+            type="button"
+            className="tool"
+            aria-label={tool.label}
+            aria-pressed={active[tool.mark]}
+            title={`${tool.label} (${tool.key})`}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => apply(tool.mark)}
+          >
+            <span className="tool-icon" style={{ ["--glyph" as string]: `url(/brand/ic/${tool.icon}.svg)` }} />
+          </button>
+        ))}
+        <span className="tool-sep" aria-hidden />
+        <button
+          type="button"
+          className="tool"
+          aria-label="ใส่ลิงก์"
+          aria-pressed={active.link}
+          title="ใส่ลิงก์ (⌘K)"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={openLink}
+        >
+          <span className="tool-icon" style={{ ["--glyph" as string]: "url(/brand/ic/link.svg)" }} />
         </button>
         <button
           type="button"
+          className="tool"
+          aria-label="เอาลิงก์ออก"
+          title="เอาลิงก์ออก — ให้ข้อความกลับเป็นตัวธรรมดา"
+          disabled={!active.link}
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => apply("unlink")}
-          title="เอาลิงก์ออก"
         >
-          ✕ลิงก์
+          <span className="tool-icon" style={{ ["--glyph" as string]: "url(/brand/ic/link-break.svg)" }} />
         </button>
       </div>
       <div
@@ -169,6 +235,12 @@ export function RichText({ value, onChange, placeholder, slotKey }: Props) {
         suppressContentEditableWarning
         data-placeholder={placeholder ?? "พิมพ์ข้อความ"}
         onInput={(event) => onChange(serializeInline(event.currentTarget))}
+        onKeyDown={(event) => {
+          if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+            event.preventDefault();
+            openLink();
+          }
+        }}
         onBlur={(event) => onChange(serializeInline(event.currentTarget))}
         onPaste={(event) => {
           // Paste as text: a copy from Word would otherwise drag in spans,
@@ -178,6 +250,15 @@ export function RichText({ value, onChange, placeholder, slotKey }: Props) {
           document.execCommand("insertText", false, text);
         }}
       />
+      {linkOpen && (
+        <LinkDialog
+          onSubmit={insertLink}
+          onClose={() => {
+            setLinkOpen(false);
+            ref.current?.focus();
+          }}
+        />
+      )}
     </div>
   );
 }
