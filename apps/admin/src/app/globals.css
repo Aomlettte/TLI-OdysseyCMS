@@ -537,8 +537,6 @@ button.primary:disabled { border-color: var(--ds-color-neutral-bg-disable-soft);
   pointer-events: none;
   user-select: none;
 }
-/* The letters at 65% of the poster's scale, lifted towards the middle. */
-.login-hero-stage.login-letters { --u: calc(min(100cqh / 730, 100cqw / 820) * 0.65); left: calc(50% - 720 * var(--u)); bottom: 14%; }
 .hero-layer { position: absolute; display: block; max-width: none; }
 .hero-abs { position: absolute; }
 .hero-back { position: absolute; inset: 0; }
@@ -552,7 +550,7 @@ button.primary:disabled { border-color: var(--ds-color-neutral-bg-disable-soft);
 /* The wave, placed in % of the panel so it holds any size. */
 .login-pieces { position: absolute; inset: 0; pointer-events: none; user-select: none; }
 .piece { position: absolute; display: block; max-width: none; height: auto; }
-.wave-light { left: -30%; top: 52%; width: 170%; }
+.wave-light { left: -30%; top: 66%; width: 170%; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-back { animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 }
