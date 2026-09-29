@@ -327,7 +327,7 @@
   }
 }
 
-/* Boo Buddies hero chibis (HeroChibis): a hop on hover, a flip on click. */
+/* Boo Buddies hero chibis (HeroChibis): a hop on hover, a small bounce on click. */
 @keyframes boo-hop {
   30% {
     translate: 0 -22%;
@@ -341,16 +341,10 @@
     scale: 0.97 1.03;
   }
 }
-@keyframes boo-flip {
-  0% {
-    rotate: 0deg;
-  }
+@keyframes boo-bump {
   40% {
-    translate: 0 -40%;
-  }
-  100% {
-    rotate: 360deg;
-    translate: 0 0;
+    translate: 0 -8%;
+    scale: 1.04 0.97;
   }
 }
 

@@ -5,7 +5,7 @@ import { useState } from "react";
 /**
  * The six little chibis on the hero's hills, cut out of the ground art so the
  * mouse can play with them: pointing at one makes it hop (squash and
- * stretch), clicking or tapping one makes it flip.
+ * stretch), clicking or tapping one gives it a small bounce.
  * Boxes are Figma pixels on the 1280×609 frame, like BooHero's parts. Purely
  * decorative: hidden from assistive tech, and nothing moves for anyone who asks
  * for reduced motion.
@@ -24,7 +24,7 @@ const chibis: Chibi[] = [
 const px = (n: number) => `calc(${n} * var(--u))`;
 
 export function HeroChibis() {
-  const [flipping, setFlipping] = useState<string | null>(null);
+  const [bouncing, setBouncing] = useState<string | null>(null);
 
   return (
     <div aria-hidden className="absolute inset-0">
@@ -38,7 +38,7 @@ export function HeroChibis() {
             width: px(chibi.w),
             height: px(chibi.h),
           }}
-          onClick={() => setFlipping(chibi.id)}
+          onClick={() => setBouncing(chibi.id)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- vector, cut from the hero art */}
           <img
@@ -47,10 +47,10 @@ export function HeroChibis() {
             width={chibi.w}
             height={chibi.h}
             draggable={false}
-            onAnimationEnd={() => setFlipping((id) => (id === chibi.id ? null : id))}
+            onAnimationEnd={() => setBouncing((id) => (id === chibi.id ? null : id))}
             className={`size-full max-w-none select-none motion-reduce:animate-none ${
-              flipping === chibi.id
-                ? "origin-center animate-[boo-flip_700ms_cubic-bezier(.34,1.3,.64,1)]"
+              bouncing === chibi.id
+                ? "origin-bottom animate-[boo-bump_380ms_ease-out]"
                 : "origin-bottom group-hover:animate-[boo-hop_650ms_ease-out]"
             }`}
           />

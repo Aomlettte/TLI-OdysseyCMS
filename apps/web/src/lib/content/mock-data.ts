@@ -188,7 +188,7 @@ export const homePage: HomePage = {
       label: "VISION",
       statement: [
         { text: "To lead a " },
-        { text: "continuous journey of innovation", highlight: true, small: true },
+        { text: "continuous journey of innovation", highlight: true },
         { text: " where every step forward is made together." },
       ],
     },

@@ -83,7 +83,7 @@ export function DnaMission({ mission }: { mission: DnaPage["mission"] }) {
                   src="/images/dna/card-sparkle.svg"
                   alt=""
                   aria-hidden
-                  className="absolute top-[42%] left-[29%] w-[17%]"
+                  className="absolute top-[41.7%] left-[11%] w-[17.6%]"
                 />
               </div>
               <div className="flex w-full flex-col gap-(--space-4) px-(--space-32)">
@@ -100,23 +100,22 @@ export function DnaMission({ mission }: { mission: DnaPage["mission"] }) {
 
 /**
  * OUR DNA (Figma 243:17232) — artwork on the left, statement card on the right.
- * The artwork is a 513×513 window onto the photo. Figma nests two offsets:
- * the mask sits at (63, 179) of a 600×750 box and the fill inside that box is
- * itself shifted by (−17.2, +165.2) — net (−80.2, −13.8), in % below.
+ * The artwork is a 513×513 window onto the portrait (public/images/dna/dna-photo.webp),
+ * cropped to cover and centred on the head.
  */
 export function DnaBrand({ brand }: { brand: DnaPage["brand"] }) {
   return (
     <section className="bg-surface text-fg">
       <div className="container-page pb-(--layout-section-padding-y) grid gap-(--space-32) lg:grid-cols-[513px_minmax(0,1fr)] lg:items-stretch">
         <div className="relative aspect-square w-full max-w-[513px] overflow-hidden rounded-m bg-surface-subtle">
+          {/* A square window onto the portrait, centred on the head. */}
           <Image
             src={brand.image.src}
             alt={brand.image.alt}
-            width={brand.image.width}
-            height={brand.image.height}
+            fill
             sizes="(min-width: 1024px) 513px, 100vw"
-            className="absolute max-w-none"
-            style={{ width: "116.95%", height: "auto", left: "-15.63%", top: "-2.69%" }}
+            className="object-cover"
+            style={{ objectPosition: "55% 30%" }}
           />
         </div>
 

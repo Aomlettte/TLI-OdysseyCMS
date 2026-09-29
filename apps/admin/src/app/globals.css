@@ -506,46 +506,85 @@ button.primary:disabled { border-color: var(--ds-color-neutral-bg-disable-soft);
 
 /* ---------------------------------------------------------------- login ---- */
 
+/*
+ * Login: CI "Elements design" — a Nebula art panel built from the brand's
+ * shapes (a thick ring, the logo's "O", overlapping lenses) with the Digital
+ * Odyssey line, beside a plain white sign-in panel. All colours are DS brand
+ * tokens. Stacks on narrow screens, art first as a short band.
+ */
 .login {
-  position: relative;
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: 24px;
-  background: var(--space-surface);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr);
+  background: var(--ds-color-neutral-bg-lv1);
 }
-/* A faint orbit behind the card, from the CI's "connection" line. */
-.login-glow {
-  position: absolute;
-  width: 900px;
-  height: 900px;
-  border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 8%);
-  box-shadow: 0 0 0 120px rgb(255 255 255 / 2%), 0 0 0 240px rgb(255 255 255 / 1.5%);
-  pointer-events: none;
-}
-/* The CI banner frame: rounded, one corner cut, the cut filled with Aurora. */
-.login-card {
-  --cut: 56px;
+/* The site hero's ground: Nebula to deep blue on the diagonal (Figma 227:16474). */
+.login-art {
   position: relative;
-  width: min(400px, 100%);
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 32px 32px calc(32px + var(--cut) / 2);
-  background:
-    linear-gradient(135deg, transparent calc(100% - var(--cut) * 0.7071), var(--aurora) 0) bottom right / var(--cut) var(--cut) no-repeat,
-    var(--panel);
-  border-radius: 24px 24px 0 24px;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
-  box-shadow: var(--ds-shadow-lv4);
+  overflow: hidden;
+  background: linear-gradient(228.8deg, var(--ds-brand-primary-odyssey-nebula-000) 14.24%, #081ee8 101.09%);
 }
-.login-card h1 { margin: 8px 0 4px; font-size: var(--ds-heading-l-font-size); line-height: var(--ds-heading-l-line-height); }
-.login-card .brand { padding: 0; }
-.login-card .brand-mark { width: 46px; }
-.login-card .brand-word { height: 26px; }
-.login-card button.primary { min-height: 48px; margin-top: 8px; }
+/* LoginHero: the poster sits on the panel's bottom edge, centred on the people. */
+.login-hero { position: absolute; inset: 0; container-type: size; overflow: hidden; }
+.login-hero-stage {
+  /* Fit the moon-and-people part (≈820 design px wide) to the panel, never taller than it. */
+  --u: min(100cqh / 730, 100cqw / 820);
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 735 * var(--u));
+  width: calc(1440 * var(--u));
+  height: calc(730 * var(--u));
+  pointer-events: none;
+  user-select: none;
+}
+.hero-layer { position: absolute; display: block; max-width: none; }
+.hero-abs { position: absolute; }
+.hero-back { position: absolute; inset: 0; }
+.hero-fade {
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  width: 200%;
+  background: linear-gradient(to bottom, rgb(30 82 255 / 0) 15.8%, rgb(16 49 240 / 0.8) 64.7%, #0a24eb 80%);
+}
+/* Page-header pieces, placed in % of the panel so they hold any size. */
+.login-pieces { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.piece { position: absolute; display: block; max-width: none; height: auto; }
+.wave-blue { left: -40%; top: 34%; width: 190%; opacity: 0.9; }
+.wave-light { left: -30%; top: 58%; width: 170%; }
+.ellipses { right: -35%; top: 22%; width: 120%; opacity: 0.8; }
+.cut-hand { right: -6%; top: 16%; width: 58%; }
+.cut-sit { left: 10%; top: 35%; width: 26%; }
+.cut-team { right: 2%; bottom: 0; width: 62%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cut-hand { animation: piece-float 6s ease-in-out infinite alternate; }
+}
+@keyframes piece-float { to { translate: 0 -12px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-back { animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
+}
+@keyframes hero-rise { from { opacity: 0; translate: 0 25%; } }
+@keyframes hero-drift { from { opacity: 0; translate: -30% 0; } }
+.login-art-copy { position: absolute; z-index: 2; left: clamp(24px, 4vw, 56px); top: clamp(28px, 7vh, 64px); color: var(--ds-brand-secondary-crystal-white); }
+.login-art-copy p { margin: 0; font-family: var(--font-display); font-weight: var(--ds-font-weight-bold); letter-spacing: 0.06em; }
+/* heading_2xl, as on the hero. */
+.login-headline { font-size: clamp(36px, 3.6vw, var(--ds-heading-2xl-font-size, 60px)); line-height: 1.2; letter-spacing: 0 !important; }
+
+.login-panel { display: grid; place-items: center; padding: 48px 24px; }
+.login-form { width: min(400px, 100%); display: flex; flex-direction: column; gap: 18px; }
+.login-form h1 { margin: 8px 0 4px; font-size: var(--ds-heading-l-font-size); line-height: var(--ds-heading-l-line-height); }
+.login-form .brand { padding: 0; }
+.login-form .brand-mark { width: 46px; }
+.login-form .brand-word { height: 26px; }
+.login-form button.primary { min-height: 48px; margin-top: 6px; }
+.login-form .alert { margin: 0; }
+
+@media (max-width: 860px) {
+  .login { grid-template-columns: 1fr; grid-template-rows: 280px auto; }
+  .login { grid-template-rows: 320px auto; }
+  .login-art-copy { top: 20px; left: 20px; }
+  .login-headline { font-size: 28px; }
+}
 
 /* ----------------------------------------------------------------- form ---- */
 
@@ -1359,7 +1398,7 @@ body {
   line-height: var(--ds-heading-l-line-height);
 }
 
-.login-card h1 {
+.login-form h1 {
   font-family: var(--ds-heading-l-font-family);
   font-size: var(--ds-heading-l-font-size);
   font-weight: var(--ds-heading-l-font-weight);
