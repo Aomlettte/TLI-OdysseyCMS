@@ -27,10 +27,6 @@ export default async function LoginPage({
       {/* The site's hero artwork (Figma 227:16474) on the hero's blue ground. */}
       <section className="login-art" aria-hidden>
         <LoginHero />
-        <div className="login-art-copy">
-          <p className="login-headline">FEEL THE SHIFT</p>
-          <p className="login-headline">LIVE THE CHANGE</p>
-        </div>
       </section>
 
       <section className="login-panel">

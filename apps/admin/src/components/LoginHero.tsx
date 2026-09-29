@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 
 /**
- * The login's left panel: the site hero's ground (Figma 227:16474 — glow, orbit
- * lines, the blue fade rising from the bottom) with one of the site's waves
+ * The login's left panel: the site hero's ground (Figma 227:16474 — its orbit
+ * lines, raised, and the blue fade rising from the bottom) with one of the site's waves
  * (Figma 142:11936) and the hero's ODYSSEY letters, all at the hero's
  * coordinates from apps/web HeroArt. No photographs, no orbs.
  */
@@ -24,7 +24,7 @@ function Img({ src, className = "", style }: { src: string; className?: string; 
   return <img src={src} alt="" draggable={false} className={`hero-layer ${className}`} style={style} />;
 }
 
-/** Letter vectors are placed by inset %, with a small bleed box for the glow stroke. */
+/** Letter vectors are placed by inset %, with a small bleed box for their outline stroke. */
 function Letter({ src, inset, bleed = ["0%", "0%", "0%", "0%"] }: { src: string; inset: Inset; bleed?: Inset }) {
   const [t, r, b, l] = bleed;
   return (
@@ -42,8 +42,7 @@ export function LoginHero() {
     <div className="login-hero" aria-hidden>
       <div className="login-hero-stage">
         <div className="hero-back">
-          <Img src={`${H}/glow.svg`} style={box({ left: 527.69, top: -152, width: 1000, height: 1000 })} />
-          <Img src={`${H}/orbit-lines.svg`} style={box({ left: 6, top: -7, width: 1428.81, height: 913.19 })} />
+          <Img src={`${H}/orbit-lines.svg`} style={box({ left: 6, top: -230, width: 1428.81, height: 913.19 })} />
         </div>
         <div className="hero-fade" style={{ height: px(270) }} />
       </div>
@@ -51,8 +50,8 @@ export function LoginHero() {
       <div className="login-pieces">
         <Img src="/images/login/wave-light.svg" className="piece wave-light" />
       </div>
-      {/* The ODYSSEY letters from the hero, at their Figma coordinates. */}
-      <div className="login-hero-stage">
+      {/* The ODYSSEY letters from the hero, in their Figma arrangement, drawn smaller. */}
+      <div className="login-hero-stage login-letters">
         <Letter src={`${H}/letter-1.svg`} inset={["29.84%", "60.61%", "52.06%", "32.76%"]} bleed={["-4.54%", "-10.47%", "-10.6%", "-10.47%"]} />
         <Letter src={`${H}/letter-2.svg`} inset={["48.34%", "39.04%", "33.95%", "53.65%"]} bleed={["-4.64%", "-9.5%", "-10.83%", "-9.5%"]} />
         <Letter src={`${H}/letter-3.svg`} inset={["52.09%", "30.93%", "29.84%", "62.35%"]} />

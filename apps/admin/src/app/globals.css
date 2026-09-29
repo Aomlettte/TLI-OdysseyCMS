@@ -537,6 +537,8 @@ button.primary:disabled { border-color: var(--ds-color-neutral-bg-disable-soft);
   pointer-events: none;
   user-select: none;
 }
+/* The letters at 65% of the poster's scale, lifted towards the middle. */
+.login-hero-stage.login-letters { --u: calc(min(100cqh / 730, 100cqw / 820) * 0.65); left: calc(50% - 720 * var(--u)); bottom: 14%; }
 .hero-layer { position: absolute; display: block; max-width: none; }
 .hero-abs { position: absolute; }
 .hero-back { position: absolute; inset: 0; }
@@ -556,10 +558,6 @@ button.primary:disabled { border-color: var(--ds-color-neutral-bg-disable-soft);
 }
 @keyframes hero-rise { from { opacity: 0; translate: 0 25%; } }
 @keyframes hero-drift { from { opacity: 0; translate: -30% 0; } }
-.login-art-copy { position: absolute; z-index: 2; left: clamp(24px, 4vw, 56px); top: clamp(28px, 7vh, 64px); color: var(--ds-brand-secondary-crystal-white); }
-.login-art-copy p { margin: 0; font-family: var(--font-display); font-weight: var(--ds-font-weight-bold); letter-spacing: 0.06em; }
-/* heading_2xl, as on the hero. */
-.login-headline { font-size: clamp(36px, 3.6vw, var(--ds-heading-2xl-font-size, 60px)); line-height: 1.2; letter-spacing: 0 !important; }
 
 .login-panel { display: grid; place-items: center; padding: 48px 24px; }
 .login-form { width: min(400px, 100%); display: flex; flex-direction: column; gap: 18px; }
@@ -573,9 +571,7 @@ button.primary:disabled { border-color: var(--ds-color-neutral-bg-disable-soft);
 @media (max-width: 860px) {
   .login { grid-template-columns: 1fr; grid-template-rows: 280px auto; }
   .login { grid-template-rows: 320px auto; }
-  .login-art-copy { top: 20px; left: 20px; }
-  .login-headline { font-size: 28px; }
-}
+    }
 
 /* ----------------------------------------------------------------- form ---- */
 
