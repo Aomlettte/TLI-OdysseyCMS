@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 /**
  * The login's left panel: the site hero's ground (Figma 227:16474 — its orbit
- * lines, raised, and the blue fade rising from the bottom) with one of the site's waves
+ * lines, 85% size and raised, and the blue fade rising from the bottom) with one of the site's waves
  * (Figma 142:11936), at the hero's coordinates from apps/web HeroArt.
  * No photographs, no orbs, no lettering for now.
  */
@@ -28,7 +28,7 @@ export function LoginHero() {
     <div className="login-hero" aria-hidden>
       <div className="login-hero-stage">
         <div className="hero-back">
-          <Img src={`${H}/orbit-lines.svg`} style={box({ left: 6, top: -230, width: 1428.81, height: 913.19 })} />
+          <Img src={`${H}/orbit-lines.svg`} style={box({ left: 113.2, top: -300, width: 1214.5, height: 776.2 })} />
         </div>
         <div className="hero-fade" style={{ height: px(270) }} />
       </div>
