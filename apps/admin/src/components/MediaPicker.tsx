@@ -40,28 +40,59 @@ export function MediaPicker({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
+  const orientation =
+    picked?.width && picked?.height
+      ? picked.width === picked.height
+        ? "1:1"
+        : picked.width > picked.height
+          ? "แนวนอน"
+          : "แนวตั้ง"
+      : null;
+
   return (
     <div className="mediafield">
       <label>{label}</label>
-      <div className="mediafield-row">
-        {picked ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={picked.url} alt={picked.altTh ?? ""} className="mediafield-thumb" />
-        ) : (
-          <div className="mediafield-thumb empty">ไม่มีรูป</div>
-        )}
-        <div>
-          <div className="muted" style={{ fontSize: 12 }}>
-            {picked ? `${picked.filename} · ${picked.width}×${picked.height}` : "ยังไม่ได้เลือก"}
-          </div>
-          <div style={{ display: "flex", gap: 6, marginTop: 6 }}>
-            <button type="button" onClick={() => setOpen(true)}>เลือกรูป</button>
-            {allowClear && value && (
-              <button type="button" className="danger" onClick={() => onChange(null)}>เอาออก</button>
+      {picked ? (
+        <>
+          {/* The picture at a useful size, whole (contain), with its facts on it.
+              Clicking it is the obvious way to change it. */}
+          <button type="button" className="mediafield-preview" onClick={() => setOpen(true)} aria-label={`เปลี่ยน${label}`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={picked.url} alt={picked.altTh ?? ""} />
+            <span className="mediafield-change" aria-hidden>
+              เปลี่ยนรูป
+            </span>
+          </button>
+          <div className="mediafield-meta">
+            <span className="mediafield-name" title={picked.filename}>
+              {picked.filename}
+            </span>
+            {picked.width && picked.height && (
+              <span className="mediafield-size">
+                {picked.width}×{picked.height}
+                {orientation && ` · ${orientation}`}
+              </span>
             )}
           </div>
-        </div>
-      </div>
+          <div className="mediafield-actions">
+            <button type="button" onClick={() => setOpen(true)}>
+              เปลี่ยนรูป
+            </button>
+            {allowClear && (
+              <button type="button" className="danger text" onClick={() => onChange(null)}>
+                เอาออก
+              </button>
+            )}
+          </div>
+        </>
+      ) : (
+        // Empty: one big target that says what to do.
+        <button type="button" className="mediafield-empty" onClick={() => setOpen(true)}>
+          <span className="file-upload-icon" aria-hidden />
+          <span>เลือก{label}</span>
+          <span className="muted">จากคลังรูป หรืออัปโหลดใหม่</span>
+        </button>
+      )}
 
       {open && (
         <MediaModal

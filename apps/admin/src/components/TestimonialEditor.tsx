@@ -211,7 +211,7 @@ function TestimonialForm({
               <ConfirmButton
                 title={`ลบคำพูดของ ${item.personNameTh}?`}
                 message="คำพูดนี้จะหายจากหน้าแรก"
-                disabled={pending} className="danger push-right"
+                disabled={pending} className="danger text push-right"
                 onConfirm={() =>
                   start(async () => {
                     await deleteTestimonialAction(item.id);

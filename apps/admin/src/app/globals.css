@@ -690,22 +690,6 @@ details.panel summary { cursor: pointer; color: var(--muted); font-size: var(--d
 
 /* ---------------------------------------------------------------- media ---- */
 
-.mediafield-row { display: flex; gap: 12px; align-items: start; }
-.mediafield-thumb {
-  width: 104px;
-  height: 78px;
-  object-fit: cover;
-  border-radius: var(--radius-s);
-  border: 1px solid var(--line);
-  background: var(--ds-color-neutral-bg-based);
-}
-.mediafield-thumb.empty {
-  display: grid;
-  place-items: center;
-  font-size: var(--ds-font-size-12);
-  color: var(--muted);
-  border-style: dashed;
-}
 .imagerow { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
 
 .modal-backdrop {
@@ -1459,6 +1443,19 @@ button.tool:disabled { background: transparent; color: var(--ds-icon-button-colo
 .small-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .small-modal input[aria-invalid="true"] { border-color: var(--ds-color-error-border-primary); box-shadow: inset 0 0 0 1px var(--ds-color-error-border-primary); }
 .small-modal p { margin: 6px 0 0; }
+/* DS tertiary_button: text only, no frame; .danger.text is the delete trigger. */
+button.text {
+  min-width: 0;
+  padding: 0 12px;
+  border-color: transparent;
+  background: transparent;
+  border-radius: var(--ds-tertiary-button-sizing-corner-radius-top-left, 8px);
+}
+button.text:hover { border-color: transparent; background: var(--ds-tertiary-button-color-on-hover-bg-color); }
+button.danger.text { color: var(--ds-color-error-text-primary); }
+button.danger.text:hover { background: var(--ds-color-error-bg-soft); color: var(--ds-color-error-text-primary); }
+button.text:disabled, button.text:disabled:hover { background: transparent; border-color: transparent; }
+.sticky-actions button.text { min-width: 0; }
 button.danger.solid { background: var(--ds-color-error-text-primary); border-color: var(--ds-color-error-text-primary); color: #fff; }
 button.danger.solid:hover { background: var(--ds-brand-primary-fiery-scarlet-s100); border-color: var(--ds-brand-primary-fiery-scarlet-s100); color: #fff; }
 .push-right { margin-left: auto; }
@@ -1637,6 +1634,60 @@ button.dtp-done { margin-left: auto; min-height: 36px; }
 .sticky-actions-group { display: flex; gap: var(--ds-sticky-container-sizing-gap-vertical-button-group); margin-left: auto; }
 .sticky-actions button { min-width: 120px; }
 @media (max-width: 860px) { .sticky-actions { margin: 24px -16px -48px; } }
+
+/* ---------------------------------------------------------- media field ---- */
+
+/* MediaPicker field: a real preview (whole picture, on the checkerboard),
+   its name and size, then the actions. Empty = one dashed target. */
+button.mediafield-preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-height: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    repeating-conic-gradient(var(--ds-color-neutral-bg-based) 0 25%, var(--ds-color-neutral-bg-lv1) 0 50%) 0 0 / 16px 16px;
+  overflow: hidden;
+}
+button.mediafield-preview img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mediafield-change {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(3 8 25 / 70%);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+button.mediafield-preview:hover { border-color: var(--accent); background:
+    repeating-conic-gradient(var(--ds-color-neutral-bg-based) 0 25%, var(--ds-color-neutral-bg-lv1) 0 50%) 0 0 / 16px 16px; }
+button.mediafield-preview:hover .mediafield-change,
+button.mediafield-preview:focus-visible .mediafield-change { opacity: 1; }
+.mediafield-meta { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.mediafield-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
+.mediafield-size { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mediafield-actions { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+button.mediafield-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 140px;
+  border: 1px dashed var(--ds-file-upload-color-default-border-color);
+  border-radius: 12px;
+  background: var(--ds-file-upload-color-default-bg-color);
+  color: var(--accent-text);
+  white-space: normal;
+}
+button.mediafield-empty:hover { border-color: var(--ds-file-upload-color-drag-over-border-color); background: var(--ds-file-upload-color-drag-over-bg-color); color: var(--accent-text); }
+button.mediafield-empty .file-upload-icon { width: 28px; height: 28px; }
 
 /* ----------------------------------------------------------- typography ---- */
 
@@ -1901,5 +1952,11 @@ button.file-upload-btn {
   font-size: var(--ds-label-s-strong-font-size);
   font-weight: var(--ds-label-s-strong-font-weight);
   line-height: 22px;
+}
+
+.mediafield-name, .mediafield-size, .mediafield-change, button.mediafield-empty .muted {
+  font-family: var(--ds-metadata-font-family);
+  font-size: var(--ds-metadata-font-size);
+  line-height: var(--ds-metadata-line-height);
 }
 

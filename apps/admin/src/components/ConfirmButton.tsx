@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * A button that asks before it acts — a DS modal instead of window.confirm(),
- * for destructive actions (delete). The confirm button is danger-styled and the
- * safe choice (ยกเลิก) has the focus when it opens.
+ * for destructive actions (delete). The trigger is a danger text button (DS
+ * tertiary_button); the confirm button in the modal is the solid danger one,
+ * and the safe choice (ยกเลิก) has the focus when it opens.
  */
 export function ConfirmButton({
   children,
@@ -13,7 +14,7 @@ export function ConfirmButton({
   message,
   confirmLabel = "ลบ",
   onConfirm,
-  className = "danger",
+  className = "danger text",
   disabled,
 }: {
   children: ReactNode;

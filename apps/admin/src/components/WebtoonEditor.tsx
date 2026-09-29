@@ -230,7 +230,7 @@ function EpisodeForm({
               <ConfirmButton
                 title={`ลบตอนที่ ${episode.number}?`}
                 message="ลบตอนนี้ออกจากซีรีส์ หน้าเว็บจะไม่แสดงอีก"
-                disabled={pending} className="danger push-right"
+                disabled={pending} className="danger text push-right"
                 onConfirm={() =>
                   start(async () => {
                     await deleteEpisodeAction(episode.id);
