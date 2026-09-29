@@ -409,11 +409,13 @@ export function PostForm({
                   })
                 }
               >
+                <span className="btn-icon" style={{ ["--glyph" as string]: "url(/brand/ic/trash.svg)" }} aria-hidden />
                 ลบ
               </ConfirmButton>
           )}
         <div className="sticky-actions-group">
           <button type="button" onClick={() => submit("draft")} disabled={pending}>
+            <span className="btn-icon" style={{ ["--glyph" as string]: "url(/brand/ic/floppy-disk.svg)" }} aria-hidden />
             บันทึก
           </button>
           {status === "published" ? (
@@ -425,11 +427,22 @@ export function PostForm({
               disabled={pending}
               onConfirm={() => submit("unpublish")}
             >
+              <span className="btn-icon" style={{ ["--glyph" as string]: "url(/brand/ic/eye-slash.svg)" }} aria-hidden />
               เอาลง
             </ConfirmButton>
           ) : (
             <button type="button" className="primary" onClick={() => submit("publish")} disabled={pending}>
-              {value.publishAt && value.publishAt > nowLocal ? "ตั้งเวลาเผยแพร่" : "เผยแพร่"}
+              {value.publishAt && value.publishAt > nowLocal ? (
+                <>
+                  <span className="btn-icon" style={{ ["--glyph" as string]: "url(/brand/ic/clock.svg)" }} aria-hidden />
+                  ตั้งเวลาเผยแพร่
+                </>
+              ) : (
+                <>
+                  <span className="btn-icon" style={{ ["--glyph" as string]: "url(/brand/ic/paper-plane-tilt.svg)" }} aria-hidden />
+                  เผยแพร่
+                </>
+              )}
             </button>
           )}
         </div>

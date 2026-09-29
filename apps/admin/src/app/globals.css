@@ -1456,6 +1456,8 @@ button.danger.text { color: var(--ds-color-error-text-primary); }
 button.danger.text:hover { background: var(--ds-color-error-bg-soft); color: var(--ds-color-error-text-primary); }
 button.text:disabled, button.text:disabled:hover { background: transparent; border-color: transparent; }
 .sticky-actions button.text { min-width: 0; }
+/* An icon in front of a button label: DS icon_left, 20px, the label's colour. */
+.btn-icon { width: 20px; height: 20px; flex: none; background: currentColor; mask: var(--glyph) center / contain no-repeat; }
 button.danger.solid { background: var(--ds-color-error-text-primary); border-color: var(--ds-color-error-text-primary); color: #fff; }
 button.danger.solid:hover { background: var(--ds-brand-primary-fiery-scarlet-s100); border-color: var(--ds-brand-primary-fiery-scarlet-s100); color: #fff; }
 .push-right { margin-left: auto; }
