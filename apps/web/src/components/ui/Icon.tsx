@@ -5,8 +5,9 @@ import type { CSSProperties } from "react";
  * glyph takes `currentColor` — color comes from tokens, not from the SVG file.
  *
  * Note: arrow-right.svg viewBox was changed to "0 -4 24 24" because the Figma
- * glyph sits in the top half of its 24px frame. Re-apply after a re-export, or
- * fix the frame in Figma.
+ * glyph sits in the top half of its 24px frame. Likewise x.svg is "-2.5 -2.5 24
+ * 24": its glyph spans 2–17, so it sat up and left of centre. Re-apply after a
+ * re-export, or fix the frames in Figma.
  */
 const icons = {
   "arrow-right": "/icons/arrow-right.svg",

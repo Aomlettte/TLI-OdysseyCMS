@@ -261,7 +261,7 @@ export function VlogPlayer({
               aria-label="คลิปทั้งหมด"
               className="my-(--space-24) mr-(--space-24) hidden w-[400px] shrink-0 flex-col overflow-hidden rounded-(--ds-sizing-16) bg-(--ds-color-neutral-bg-lv1) text-fg lg:flex"
             >
-              <div className="flex items-end gap-(--space-24) border-b border-(--ds-color-neutral-border-quaternary) px-(--space-24) pt-(--space-24)">
+              <div className="flex items-end justify-between gap-(--space-24) border-b border-(--ds-color-neutral-border-quaternary) px-(--space-24) pt-(--space-24)">
                 <span className="type-label-m-strong border-b-2 border-fg pb-(--space-12)">
                   คลิปทั้งหมด
                 </span>
@@ -280,7 +280,10 @@ export function VlogPlayer({
                       onClick={() => go(at)}
                       aria-current={at === index ? "true" : undefined}
                       aria-label={`เล่นคลิป: ${item.title || "Odyssey Vlog"}`}
-                      className="group relative block aspect-[9/16] w-full overflow-hidden rounded-(--ds-sizing-8) bg-(--ds-color-neutral-bg-lv2) aria-[current]:outline-2 aria-[current]:outline-offset-2 aria-[current]:outline-(--ds-color-accent-action-bg-based)"
+                      // The list scrolls, so anything drawn outside a tile
+                      // (an outline, a focus ring) is cut off at its edge:
+                      // both are drawn inside the tile instead.
+                      className="group relative block aspect-[9/16] w-full overflow-hidden rounded-(--ds-sizing-8) bg-(--ds-color-neutral-bg-lv2) focus-visible:outline-offset-[-3px]"
                     >
                       <Image
                         src={item.thumb.src}
@@ -290,9 +293,12 @@ export function VlogPlayer({
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
                       {at === index && (
-                        <span className="type-label-s absolute inset-x-0 bottom-0 bg-black/60 py-(--space-4) text-center text-white">
-                          กำลังเล่น
-                        </span>
+                        <>
+                          <span className="pointer-events-none absolute inset-0 rounded-(--ds-sizing-8) border-[3px] border-(--ds-color-accent-action-bg-based)" />
+                          <span className="type-label-s absolute inset-x-[3px] bottom-[3px] rounded-b-[5px] bg-black/60 py-(--space-4) text-center text-white">
+                            กำลังเล่น
+                          </span>
+                        </>
                       )}
                     </button>
                   </li>
