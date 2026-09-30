@@ -12,7 +12,7 @@ import { HeroArt } from "./HeroArt";
  * Figma: Hero_banner.
  *   ≥1280px  artwork fills the 1440 frame, copy overlays it (Figma layout).
  *   <1280px  headline → artwork → intro + CTA, stacked (centre crop < 768px),
- *            all set to the right, as the headline sits on desktop.
+ *            all centred.
  */
 export function HeroBanner({ hero }: { hero: HomePage["hero"] }) {
   return (
@@ -24,7 +24,7 @@ export function HeroBanner({ hero }: { hero: HomePage["hero"] }) {
     >
       <ParallaxLayer
         depth={COPY_DEPTH}
-        className="container-page flex justify-end pt-8 text-right xl:absolute xl:inset-x-0 xl:top-[67px] xl:pt-0 xl:text-left"
+        className="container-page flex justify-center pt-8 text-center xl:absolute xl:inset-x-0 xl:top-[67px] xl:justify-end xl:pt-0 xl:text-left"
       >
         <Reveal from="top" delay={0.1} className="">
           <h1 className="type-heading-2xl xl:w-[370px]">
@@ -49,7 +49,7 @@ export function HeroBanner({ hero }: { hero: HomePage["hero"] }) {
         <Reveal
           from="top"
           delay={0.2}
-          className="flex flex-col items-end gap-(--space-24) text-right xl:items-start xl:text-left"
+          className="flex flex-col items-center gap-(--space-24) text-center xl:items-start xl:text-left"
         >
           <p className="type-body-l max-w-[36ch] xl:max-w-none xl:whitespace-pre-line">
             {hero.intro}
