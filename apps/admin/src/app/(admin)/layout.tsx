@@ -4,6 +4,17 @@ import { redirect } from "next/navigation";
 import { NavLink } from "@/components/NavLink";
 import { Toaster } from "@/components/Toaster";
 import { RoleProvider } from "@/components/RoleContext";
+import { SidebarShell } from "@/components/SidebarShell";
+
+const SECTIONS: Record<string, string> = {
+  "/posts": "Content",
+  "/media": "Media",
+  "/slots": "Curated slots",
+  "/webtoon": "Webtoon",
+  "/testimonials": "Testimonials",
+  "/taxonomy": "Taxonomy",
+  "/settings": "Settings",
+};
 
 /** Every page below this layout is behind a real session check, not just the cookie gate. */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -17,7 +28,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div className="shell">
-      <aside className="sidebar">
+      <SidebarShell section={SECTIONS}>
         <div className="brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/logo-mark.svg" alt="" width={41} height={32} className="brand-mark" />
@@ -26,13 +37,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         </div>
 
         <nav aria-label="เมนูหลัก">
-          <NavLink href="/posts">Content</NavLink>
-          <NavLink href="/media">Media</NavLink>
-          <NavLink href="/slots">Curated slots</NavLink>
-          <NavLink href="/webtoon">Webtoon</NavLink>
-          <NavLink href="/testimonials">Testimonials</NavLink>
-          {user.role === "admin" && <NavLink href="/taxonomy">Taxonomy</NavLink>}
-          <NavLink href="/settings">Settings</NavLink>
+          {Object.entries(SECTIONS)
+            .filter(([href]) => href !== "/taxonomy" || user.role === "admin")
+            .map(([href, label]) => (
+              <NavLink key={href} href={href}>
+                {label}
+              </NavLink>
+            ))}
         </nav>
 
         <div className="who">
@@ -47,7 +58,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <form action={signOut}>
           <button type="submit" className="ghost-invert">ออกจากระบบ</button>
         </form>
-      </aside>
+      </SidebarShell>
       <main className="main">
         <RoleProvider role={user.role}>{children}</RoleProvider>
       </main>
