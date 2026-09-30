@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE } from "./auth-cookie";
 import { db } from "./db";
@@ -105,7 +106,9 @@ export async function logOut(): Promise<void> {
 }
 
 /** The signed-in user, or null. Role comes from the database, never the cookie. */
-export async function currentUser(): Promise<AdminUser | null> {
+// cache(): the layout and the page both ask, and each asking was a database
+// round trip. Memoised per request, so a role change still counts next click.
+export const currentUser = cache(async (): Promise<AdminUser | null> => {
   const jar = await cookies();
   const token = jar.get(SESSION_COOKIE)?.value;
   if (!token) return null;
@@ -117,7 +120,7 @@ export async function currentUser(): Promise<AdminUser | null> {
     SELECT id, email, display_name, role FROM admin_user WHERE id = ${payload.sub} AND is_active`;
   const row = rows[0];
   return row ? { id: row.id, email: row.email, displayName: row.display_name, role: row.role } : null;
-}
+});
 
 export async function requireUser(): Promise<AdminUser> {
   const user = await currentUser();

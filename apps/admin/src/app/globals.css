@@ -43,6 +43,8 @@
 @import "../styles/ds/components/time-picker-dropdown.css";
 @import "../styles/ds/components/outline-single-date-time.css";
 @import "../styles/ds/components/sticky-container.css";
+@import "../styles/ds/components/skeleton.css";
+@import "../styles/ds/components/loading.css";
 
 :root {
   /* The DS names its faces "DB Ozone X" and "Sarabun"; next/font loads them. */
@@ -2006,3 +2008,65 @@ button.file-upload-btn {
   line-height: var(--ds-metadata-line-height);
 }
 
+
+/* ------------------------------------------------------------ skeleton ---- */
+
+/* DS skeleton: a block in skeleton bg with the DS gradient sweeping over it.
+   (admin)/loading.tsx lays them out as a page heading, a toolbar and the DS
+   skeleton table (header row + data rows with their own fills and borders). */
+.skeleton {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--ds-sizing-8);
+  background: var(--ds-skeleton-color-bg-color);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background: linear-gradient(
+    90deg,
+    var(--ds-skeleton-effect-gradient-left),
+    var(--ds-skeleton-effect-gradient-middle),
+    var(--ds-skeleton-effect-gradient-right)
+  );
+  animation: skeleton-sweep 1.4s ease-in-out infinite;
+}
+@keyframes skeleton-sweep { to { translate: 100% 0; } }
+.skeleton-circle { border-radius: var(--ds-skeleton-sizing-avatar-corner-radius-top-left); }
+
+.skeleton-page { display: flex; flex-direction: column; gap: 24px; }
+.skeleton-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.skeleton-title { width: 220px; height: 36px; }
+.skeleton-button { width: 160px; height: 44px; border-radius: var(--ds-sizing-circle); }
+.skeleton-toolbar { display: flex; gap: 12px; }
+.skeleton-toolbar .skeleton { height: 44px; flex: 1; max-width: 280px; }
+
+.skeleton-table {
+  border: var(--ds-skeleton-sizing-table-border-weight) solid var(--ds-skeleton-color-data-table-border-color);
+  border-radius: var(--ds-sizing-12);
+  overflow: hidden;
+}
+.skeleton-tr {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: var(--ds-skeleton-sizing-table-padding-top) var(--ds-skeleton-sizing-table-padding-right)
+    var(--ds-skeleton-sizing-table-padding-bottom) var(--ds-skeleton-sizing-table-padding-left);
+  background: var(--ds-skeleton-color-data-table-bg-color);
+  border-top: var(--ds-skeleton-sizing-table-border-weight) solid var(--ds-skeleton-color-data-table-border-color);
+}
+.skeleton-tr.header {
+  background: var(--ds-skeleton-color-header-table-bg-color);
+  border-top: 0;
+  border-bottom: var(--ds-skeleton-sizing-table-border-weight) solid var(--ds-skeleton-color-header-table-border-color);
+}
+.skeleton-tr .skeleton { height: 14px; }
+.skeleton-tr.header .skeleton { height: 12px; }
+.skeleton-thumb { width: 48px; height: 48px; flex: none; }
+.skeleton-grow { flex: 1; }
+.skeleton-lines { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.skeleton-w40 { width: 40%; } .skeleton-w60 { width: 60%; } .skeleton-w80 { width: 80px; flex: none; } .skeleton-w120 { width: 120px; flex: none; }
+@media (prefers-reduced-motion: reduce) { .skeleton::after { animation: none; display: none; } }

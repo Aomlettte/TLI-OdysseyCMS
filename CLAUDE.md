@@ -163,6 +163,13 @@ Needs Node 22, pnpm, Docker.
   `design-tokens/modes.json` (theme_global light, text_control scale_m, read
   from the Figma library) overrides them. Odyssey = theme_global light.
   `design-tokens/README.md` lists what still is not from the DS, and why.
+- On Vercel, all three projects (web, bff, admin) run their functions in
+  `sin1`, next to the Neon database in Singapore. Vercel's default is `iad1`
+  (US East); with the functions there every query crossed the Pacific and a
+  page took 1–3 s instead of 0.2–0.8 s. Keep them in the database's region.
+- `app/loading.tsx` (web) and `app/(admin)/loading.tsx` show a loading bar /
+  skeleton the moment a link is clicked; every page reads data per request,
+  so without them a click looks like it did nothing until the server answers.
 - Workspace packages import each other without file extensions
   (`from "./blocks"`, not `"./blocks.js"`): Turbopack cannot map `.js` back to
   `.ts`, and `moduleResolution: bundler` does not want the extension.

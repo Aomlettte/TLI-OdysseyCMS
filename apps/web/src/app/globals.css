@@ -15,6 +15,8 @@
 @import "../styles/ds/components/nav-menu-item.css";
 @import "../styles/ds/components/icon-button.css";
 @import "../styles/ds/components/modal.css";
+@import "../styles/ds/components/skeleton.css";
+@import "../styles/ds/components/loading.css";
 @import "../styles/tokens.css";
 
 /*
@@ -325,6 +327,12 @@
     opacity: 0;
     translate: 0 24px;
   }
+}
+
+/* app/loading.tsx: the design-token loading dots, each rising and fading in turn. */
+@keyframes ds-loading-dot {
+  0%, 60%, 100% { translate: 0 0; opacity: 1; }
+  30% { translate: 0 -8px; opacity: 0.6; }
 }
 
 /* Boo Buddies hero chibis (HeroChibis): a hop on hover, a small bounce on click. */
