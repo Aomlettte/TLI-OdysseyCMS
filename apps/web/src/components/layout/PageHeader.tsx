@@ -48,7 +48,7 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
           style={{ right: fromRight(118, 1368.542), top: px(-319), width: px(1368.542), height: px(874.675) }}
         />
         {/* On a phone: scaled toward the bottom-right corner — smaller, further right, still standing. */}
-        <div className="absolute inset-0 max-md:origin-bottom-right max-md:scale-[0.8]">
+        <div className="absolute inset-0 max-md:origin-bottom-right max-md:translate-x-[10%] max-md:scale-[0.8]">
         <img
           src={orb.src}
           alt=""
