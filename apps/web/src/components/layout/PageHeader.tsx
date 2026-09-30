@@ -15,15 +15,20 @@ import { pageHeaders, type PageHeaderKey } from "@/config/page-headers";
  * Responsive: --u stops shrinking below 768px, and every piece is anchored to
  * the RIGHT edge (Figma places them there), so on a phone the art keeps a
  * usable size and simply crops off the right instead of turning into a speck.
+ * Below 768px the copy comes first and the photo + orb stand on the band's
+ * BOTTOM edge (as they do on the 160px desktop band) instead of floating.
  */
+const BAND = 160;
 export function PageHeader({ page }: { page: PageHeaderKey }) {
   const { title, description, art, orb } = pageHeaders[page];
   const px = (n: number) => `calc(${n} * var(--u))`;
   /** Figma x -> distance from the band's right edge, so art hugs that edge. */
   const fromRight = (left: number, width: number) => px(1440 - left - width);
-  /* Below 768px the art keeps its size, so the copy drops below it instead of
-     running under the photo. Capped: some art (Let's Talk) runs off the band. */
-  const copyTop = px(Math.min(art.top + art.height + 8, 200));
+  /* Distance from the band's bottom edge in Figma (negative = cropped there). */
+  const fromBottom = (top: number, height: number) => px(BAND - top - height);
+  /* Below 768px the band grows to hold the copy and, under it, the photo down
+     to where the desktop band would crop it. */
+  const artShown = px(Math.min(art.top + art.height, BAND) - art.top);
 
   return (
     <section
@@ -31,7 +36,7 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
       style={
         {
           "--u": "calc(clamp(768px, min(100cqw, 1440px), 1440px) / 1440)",
-          "--copy-top": copyTop,
+          "--art-shown": artShown,
         } as CSSProperties
       }
     >
@@ -46,23 +51,29 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
         <img
           src={orb.src}
           alt=""
-          className="absolute max-w-none -rotate-[17.95deg]"
-          style={{
-            right: fromRight(orb.left + 11.6, 89.423),
-            top: px(orb.top + 11.6),
-            width: px(89.423),
-            height: px(89.423),
-          }}
+          className="absolute top-(--y) max-w-none -rotate-[17.95deg] max-md:top-auto max-md:bottom-(--yb)"
+          style={
+            {
+              right: fromRight(orb.left + 11.6, 89.423),
+              "--y": px(orb.top + 11.6),
+              "--yb": fromBottom(orb.top + 11.6, 89.423),
+              width: px(89.423),
+              height: px(89.423),
+            } as CSSProperties
+          }
         />
         <div
-          className="absolute overflow-hidden"
-          style={{
-            right: fromRight(art.left, art.width),
-            top: px(art.top),
-            width: px(art.width),
-            height: px(art.height),
-            transform: art.transform,
-          }}
+          className="absolute top-(--y) overflow-hidden max-md:top-auto max-md:bottom-(--yb)"
+          style={
+            {
+              right: fromRight(art.left, art.width),
+              "--y": px(art.top),
+              "--yb": fromBottom(art.top, art.height),
+              width: px(art.width),
+              height: px(art.height),
+              transform: art.transform,
+            } as CSSProperties
+          }
         >
           <img
             src={art.src}
@@ -80,7 +91,7 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
       </div>
 
       <div
-        className="container-page flex min-h-[120px] flex-col justify-center gap-(--space-4) py-8 pt-(--copy-top) md:pt-8 lg:h-[160px] lg:py-0"
+        className="container-page flex min-h-[120px] flex-col justify-center gap-(--space-4) pt-8 pb-[calc(var(--art-shown)+16px)] md:py-8 lg:h-[160px] lg:py-0"
       >
         <h1 className="font-display text-[40px] leading-[1.1] font-bold text-fg md:text-[56px] lg:text-[72px] lg:leading-[48px]">
           {title}
