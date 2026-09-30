@@ -329,10 +329,31 @@
   }
 }
 
-/* app/loading.tsx: the design-token loading dots, each rising and fading in turn. */
-@keyframes ds-loading-dot {
-  0%, 60%, 100% { translate: 0 0; opacity: 1; }
-  30% { translate: 0 -8px; opacity: 0.6; }
+/* components/ui/Skeleton: the design-token skeleton, a fill with the token
+   gradient sweeping across it (ds/components/skeleton.css). */
+.ds-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--ds-skeleton-color-bg-color);
+}
+.ds-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: -100% 0;
+  background: linear-gradient(
+    90deg,
+    var(--ds-skeleton-effect-gradient-left),
+    var(--ds-skeleton-effect-gradient-middle),
+    var(--ds-skeleton-effect-gradient-right)
+  );
+  animation: ds-skeleton-sweep 1.4s ease-in-out infinite;
+}
+@keyframes ds-skeleton-sweep {
+  to { translate: 100% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-skeleton::after { display: none; }
 }
 
 /* Boo Buddies hero chibis (HeroChibis): a hop on hover, a small bounce on click. */

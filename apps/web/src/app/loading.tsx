@@ -1,30 +1,25 @@
+import { CardGridSkeleton, Skeleton } from "@/components/ui/Skeleton";
+
 /**
  * Shown the moment a link is followed, while the next page loads: the header
- * and footer stay (they are the layout) and the page area shows the loading
- * indicator from the design tokens (ds/components/loading.css) — four dots in
- * the Odyssey blue shades, pulsing in turn. Every page reads the BFF per
- * request, so without this a click left the old page on screen until the
- * server answered.
+ * and footer stay (they are the layout) and the page area shows a skeleton
+ * from the design tokens in the shape most pages share — a banner, a section
+ * heading and a grid of cards. Listings and articles have their own
+ * (discover/[section]/loading.tsx, …/[slug]/loading.tsx).
  */
-const DOTS = [
-  "var(--ds-loading-color-dot-1)",
-  "var(--ds-loading-color-dot-2)",
-  "var(--ds-loading-color-dot-3)",
-  "var(--ds-loading-color-dot-4)",
-];
-
 export default function Loading() {
   return (
-    <div role="status" aria-label="กำลังโหลด" className="grid min-h-[60vh] place-items-center">
-      <span className="flex items-center gap-(--space-8)">
-        {DOTS.map((color, i) => (
-          <span
-            key={color}
-            className="size-3 animate-[ds-loading-dot_1.2s_ease-in-out_infinite] rounded-circle motion-reduce:animate-none"
-            style={{ backgroundColor: color, animationDelay: `${i * 0.15}s` }}
-          />
-        ))}
-      </span>
+    <div role="status" aria-label="กำลังโหลด">
+      <Skeleton className="h-[280px] w-full sm:h-[420px]" />
+      <div className="container-page flex flex-col items-center gap-(--space-32) py-(--space-48) lg:py-(--space-72)">
+        <div className="flex w-full flex-col items-center gap-(--space-8)">
+          <Skeleton className="h-9 w-2/3 max-w-[360px] rounded-s" />
+          <Skeleton className="h-5 w-5/6 max-w-[560px] rounded-s" />
+        </div>
+        <div className="w-full">
+          <CardGridSkeleton count={3} />
+        </div>
+      </div>
     </div>
   );
 }
