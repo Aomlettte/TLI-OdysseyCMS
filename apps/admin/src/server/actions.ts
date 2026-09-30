@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireRole, requireUser } from "./auth";
+import { requireRole, requireUser, type AdminRole } from "./auth";
+import { createUser, resetPassword, updateUser, type UserResult } from "./users";
 import { deleteMedia, listMedia, listMediaPage, updateMediaAlt, type DeleteResult, type MediaItem } from "./media";
 import { deletePost, savePost } from "./posts";
 import { listPostHistory } from "./history";
@@ -207,3 +208,33 @@ export async function postHistoryAction() {
   }));
 }
 
+
+// ---- Settings › Users (admin only; each action checks for itself) ----------
+
+export async function createUserAction(input: {
+  email: string;
+  displayName: string;
+  role: AdminRole;
+}): Promise<UserResult<{ id: string; password: string }>> {
+  await requireRole("admin");
+  const result = await createUser(input);
+  if (result.ok) revalidatePath("/settings");
+  return result;
+}
+
+export async function resetPasswordAction(id: string): Promise<UserResult<{ password: string }>> {
+  await requireRole("admin");
+  const result = await resetPassword(id);
+  if (result.ok) revalidatePath("/settings");
+  return result;
+}
+
+export async function updateUserAction(
+  id: string,
+  patch: { displayName?: string; role?: AdminRole; isActive?: boolean },
+): Promise<UserResult> {
+  const actor = await requireRole("admin");
+  const result = await updateUser(actor.id, id, patch);
+  if (result.ok) revalidatePath("/settings");
+  return result;
+}

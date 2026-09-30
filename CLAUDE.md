@@ -32,7 +32,7 @@ replace `apps/admin` wholesale, not plug into it.
 ## Layout
 
 ```
-data-model/                schema, seed, reference queries, rule tests (28)
+data-model/                schema, seed, reference queries, rule tests (29)
 packages/contract/         zod schemas + types of every API response
 packages/content-source/   ContentReader interface + adapters + contract tests
 apps/bff/                  Hono API (read only, plus one write: the view counter)
@@ -51,7 +51,7 @@ scripts/                   test-db.sh, generate-fixtures.ts, seed-media.ts
 
 ```bash
 pnpm i
-pnpm test:db          # schema → seed → tests.sql on a throwaway PG; 28 PASS
+pnpm test:db          # schema → seed → tests.sql on a throwaway PG; 29 PASS
 pnpm test:contract    # every adapter, same assertions, plus "they agree"
 pnpm test:admin       # the back office write path against the real schema
 pnpm fixtures:generate # re-render fixtures/ from the seed database
@@ -96,10 +96,14 @@ Needs Node 22, pnpm, Docker.
   print it.
 - A 301 gets a shorter `Cache-Control` than a 200: a retired slug can be
   reclaimed by a new post.
-- `admin_user` is identity + role only — authentication lives outside the
-  schema, so the back office uses one shared `ADMIN_PASSWORD` and never stores
-  a password column. Dev-grade; real use needs SSO or per-user credentials,
-  which is a schema conversation.
+- Everyone logs in with their own password. `admin_user` stays identity +
+  role; the scrypt hash lives in `admin_credential` (so SSO later replaces
+  that table, not `admin_user`). An admin adds people and resets passwords in
+  Settings › Users; the generated password is shown once and never stored in
+  the clear. `ADMIN_EMAIL_DOMAIN` limits who may have an account (exact
+  domain after the "@"); on Vercel an unset value refuses every login rather
+  than allowing any domain. 5 wrong passwords lock an account 15 minutes; a
+  reset lifts it. The logic is `server/credentials.ts` and `server/users.ts`.
 - Hiding a nav link is not a permission check. Admin-only pages call
   `requireRole("admin")` themselves.
 - Never `INSERT` into `slug_redirect`: the `post_slug_history` trigger owns it,

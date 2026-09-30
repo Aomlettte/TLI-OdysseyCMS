@@ -4,24 +4,23 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { redirect } from "next/navigation";
 import { SESSION_COOKIE } from "./auth-cookie";
+import { checkCredentials } from "./credentials";
 import { db } from "./db";
+import { SESSION_HOURS } from "./security";
 
 /**
  * Sessions for the back office.
  *
- * `admin_user` is identity + role only — the schema says so explicitly
- * ("Authentication (password/SSO) is handled outside this schema"), so there is
- * no password column and this file must not invent one. The MVP therefore uses
- * one shared password from the environment: the email says *who* you are (and
- * must exist in `admin_user`), the password says *that* you may be here.
+ * Everyone logs in with their own email and password: `admin_user` says who
+ * they are and what role they have, `admin_credential` holds their password
+ * hash (credentials.ts checks it, with the domain rule and the lockout).
  *
  * The cookie carries the user id signed with HMAC-SHA256 so it cannot be forged,
- * but the role is always re-read from the database when it is checked — a cookie
- * minted before someone was demoted must not keep their old rights.
+ * but the user is always re-read from the database when it is checked — a
+ * cookie minted before someone was demoted or switched off must not keep them in.
  */
 
 export { SESSION_COOKIE };
-const SESSION_HOURS = 12;
 
 export type AdminRole = "admin" | "editor" | "viewer";
 export type AdminUser = { id: string; email: string; displayName: string; role: AdminRole };
@@ -31,12 +30,6 @@ type Payload = { sub: string; exp: number };
 function secret(): string {
   const value = process.env["ADMIN_SESSION_SECRET"];
   if (!value) throw new Error("ADMIN_SESSION_SECRET is required");
-  return value;
-}
-
-function password(): string {
-  const value = process.env["ADMIN_PASSWORD"];
-  if (!value) throw new Error("ADMIN_PASSWORD is required");
   return value;
 }
 
@@ -74,23 +67,11 @@ function readToken(token: string): Payload | null {
 
 /** Checks the credentials and starts a session. Returns an error message on failure. */
 export async function logIn(email: string, givenPassword: string): Promise<string | null> {
-  const rows = await db()<{ id: string }[]>`
-    SELECT id FROM admin_user WHERE email = ${email.trim().toLowerCase()} AND is_active`;
-  const user = rows[0];
-
-  // One message for both failure modes, so this cannot be used to discover
-  // which addresses have accounts. The password is trimmed: a copy from a
-  // chat app routinely carries a trailing space or newline, and the password
-  // never legitimately needs one.
-  const expected = Buffer.from(password());
-  const given = Buffer.from(givenPassword.trim());
-  const passwordOk = expected.length === given.length && timingSafeEqual(expected, given);
-  if (!user || !passwordOk) return "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
-
-  await db()`UPDATE admin_user SET last_login_at = now() WHERE id = ${user.id}`;
+  const result = await checkCredentials(email, givenPassword);
+  if (!result.ok) return result.error;
 
   const jar = await cookies();
-  jar.set(SESSION_COOKIE, mintToken(user.id), {
+  jar.set(SESSION_COOKIE, mintToken(result.userId), {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

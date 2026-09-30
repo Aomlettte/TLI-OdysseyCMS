@@ -11,7 +11,7 @@ docker compose up -d
 | | URL | what it is |
 |---|---|---|
 | Site | http://localhost:3000 | the public site (Next.js) |
-| Back office | http://localhost:3002 | edit content — `admin@odyssey.local` / `ADMIN_PASSWORD` from `.env` |
+| Back office | http://localhost:3002 | edit content — `admin@odyssey.local` / `odyssey-dev` (seed account) |
 | API | http://localhost:3001/api/home | the BFF the site reads from |
 | MinIO | http://localhost:9001 | stands in for the picture CDN |
 

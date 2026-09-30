@@ -12,7 +12,8 @@ import { expect, test } from "@playwright/test";
  *     pnpm --filter @odyssey/web test:e2e
  */
 const ADMIN = process.env["E2E_ADMIN_URL"];
-const PASSWORD = process.env["ADMIN_PASSWORD"] ?? "odyssey-dev";
+// The seed admin's password (data-model/seed.sql).
+const PASSWORD = process.env["E2E_ADMIN_PASSWORD"] ?? "odyssey-dev";
 const SLUG = "ai-adventurist-2026";
 
 test.describe("admin to site", () => {

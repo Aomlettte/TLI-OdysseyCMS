@@ -31,6 +31,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <NavLink href="/webtoon">Webtoon</NavLink>
           <NavLink href="/testimonials">Testimonials</NavLink>
           {user.role === "admin" && <NavLink href="/taxonomy">Taxonomy</NavLink>}
+          <NavLink href="/settings">Settings</NavLink>
         </nav>
 
         <div className="who">

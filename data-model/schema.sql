@@ -104,8 +104,24 @@ CREATE TABLE admin_user (
   created_at     timestamptz NOT NULL DEFAULT now(),
   updated_at     timestamptz NOT NULL DEFAULT now()
 );
-COMMENT ON TABLE admin_user IS 'People who log into the back office. Authentication (password/SSO) is handled outside this schema; this table is identity + role only.';
+COMMENT ON TABLE admin_user IS 'People who log into the back office: identity + role only. Their password lives in admin_credential, so SSO can replace it later without touching this table.';
 COMMENT ON COLUMN admin_user.role IS 'admin = everything incl. users & taxonomy; editor = create/edit/publish content & media; viewer = read-only preview.';
+
+-- One password per person. Kept apart from admin_user so identity and the way
+-- someone proves it stay separate: SSO later would drop this table, not change
+-- admin_user. The hash is scrypt with its own parameters, never the password.
+CREATE TABLE admin_credential (
+  admin_user_id    uuid PRIMARY KEY REFERENCES admin_user(id) ON DELETE CASCADE,
+  password_hash    text NOT NULL CHECK (password_hash ~ '^scrypt\$[0-9]+\$[0-9]+\$[0-9]+\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$'),
+  failed_attempts  int  NOT NULL DEFAULT 0 CHECK (failed_attempts >= 0),
+  locked_until     timestamptz,
+  created_at       timestamptz NOT NULL DEFAULT now(),
+  updated_at       timestamptz NOT NULL DEFAULT now()
+);
+COMMENT ON TABLE admin_credential IS 'Back-office password per admin_user, set and reset by an admin in Settings > Users. No row = cannot log in with a password.';
+COMMENT ON COLUMN admin_credential.password_hash IS 'scrypt$N$r$p$<salt base64>$<hash base64>. Never the password itself.';
+COMMENT ON COLUMN admin_credential.failed_attempts IS 'Wrong passwords in a row; reaching the limit sets locked_until and starts again from 0. A good login or a reset clears it.';
+COMMENT ON COLUMN admin_credential.locked_until IS 'No login until this time, even with the right password. A password reset clears it.';
 
 -- -----------------------------------------------------------------------------
 -- 3. Media library
@@ -491,6 +507,7 @@ CREATE TRIGGER post_slug_history AFTER INSERT OR UPDATE OF slug ON post
 
 -- 11f. updated_at maintenance
 CREATE TRIGGER admin_user_updated_at      BEFORE UPDATE ON admin_user      FOR EACH ROW EXECUTE FUNCTION set_updated_at();
+CREATE TRIGGER admin_credential_updated_at BEFORE UPDATE ON admin_credential FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 CREATE TRIGGER media_updated_at           BEFORE UPDATE ON media           FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 CREATE TRIGGER category_updated_at        BEFORE UPDATE ON category        FOR EACH ROW EXECUTE FUNCTION set_updated_at();
 CREATE TRIGGER author_updated_at          BEFORE UPDATE ON author          FOR EACH ROW EXECUTE FUNCTION set_updated_at();

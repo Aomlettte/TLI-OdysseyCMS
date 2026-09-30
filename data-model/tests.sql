@@ -78,6 +78,10 @@ SELECT pg_temp.expect_error('body rejects unknown block type',
 SELECT pg_temp.expect_error('slug must be lowercase-hyphen',
   $q$UPDATE post SET slug = 'AI Adventurist' WHERE slug = 'x3'$q$);
 
+SELECT pg_temp.expect_error('admin_credential stores a scrypt hash, never a plain password',
+  $q$UPDATE admin_credential SET password_hash = 'odyssey-dev'
+     WHERE admin_user_id = '00000000-0000-4000-8000-000000000001'$q$);
+
 SELECT pg_temp.expect_error('webtoon episode number is not negative (EP.0 is allowed)',
   $q$INSERT INTO webtoon_episode (series_id, episode_number, title, read_url)
      SELECT id, -1, '{"th":"x"}', 'https://example.com' FROM webtoon_series WHERE slug = 'the-boo-buddies'$q$);

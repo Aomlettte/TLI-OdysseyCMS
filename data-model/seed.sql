@@ -27,6 +27,11 @@ INSERT INTO admin_user (id, email, display_name, role) VALUES
   ('00000000-0000-4000-8000-000000000001', 'admin@odyssey.local',  'Odyssey Admin',  'admin'),
   ('00000000-0000-4000-8000-000000000002', 'editor@odyssey.local', 'Odyssey Editor', 'editor');
 
+-- Dev only: both seed accounts log in with the password "odyssey-dev".
+INSERT INTO admin_credential (admin_user_id, password_hash) VALUES
+  ('00000000-0000-4000-8000-000000000001', 'scrypt$16384$8$1$LyEKKeqjBiswpieXLUH2wg==$C7MYGSRPxNe2VejSiMCp1xoIDBW8sgpLKt+o/kqpeOCKVlOZCJCX1v2ov74GNyzwAH0+eUtTUN2J+Aru7LaBBQ=='),
+  ('00000000-0000-4000-8000-000000000002', 'scrypt$16384$8$1$LyEKKeqjBiswpieXLUH2wg==$C7MYGSRPxNe2VejSiMCp1xoIDBW8sgpLKt+o/kqpeOCKVlOZCJCX1v2ov74GNyzwAH0+eUtTUN2J+Aru7LaBBQ==');
+
 -- -----------------------------------------------------------------------------
 -- Media (placeholders)
 -- -----------------------------------------------------------------------------
