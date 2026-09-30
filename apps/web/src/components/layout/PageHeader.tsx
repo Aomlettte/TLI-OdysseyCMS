@@ -15,8 +15,9 @@ import { pageHeaders, type PageHeaderKey } from "@/config/page-headers";
  * Responsive: --u stops shrinking below 768px, and every piece is anchored to
  * the RIGHT edge (Figma places them there), so on a phone the art keeps a
  * usable size and simply crops off the right instead of turning into a speck.
- * Below 768px the copy comes first and the photo + orb stand on the band's
- * BOTTOM edge (as they do on the 160px desktop band) instead of floating.
+ * Below 768px the photo + orb stand on the band's BOTTOM edge (as they do on
+ * the 160px desktop band) behind the copy, and the description keeps to two
+ * lines, so the band stays as short as the copy.
  */
 const BAND = 160;
 export function PageHeader({ page }: { page: PageHeaderKey }) {
@@ -26,9 +27,6 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
   const fromRight = (left: number, width: number) => px(1440 - left - width);
   /* Distance from the band's bottom edge in Figma (negative = cropped there). */
   const fromBottom = (top: number, height: number) => px(BAND - top - height);
-  /* Below 768px the band grows to hold the copy and, under it, the photo down
-     to where the desktop band would crop it. */
-  const artShown = px(Math.min(art.top + art.height, BAND) - art.top);
 
   return (
     <section
@@ -36,7 +34,6 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
       style={
         {
           "--u": "calc(clamp(768px, min(100cqw, 1440px), 1440px) / 1440)",
-          "--art-shown": artShown,
         } as CSSProperties
       }
     >
@@ -91,12 +88,13 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
       </div>
 
       <div
-        className="container-page flex min-h-[120px] flex-col justify-center gap-(--space-4) pt-8 pb-[calc(var(--art-shown)+16px)] md:py-8 lg:h-[160px] lg:py-0"
+        // A halo in the band colour keeps the copy readable where the photo runs under it.
+        className="container-page flex min-h-[120px] flex-col justify-center gap-(--space-4) py-8 [text-shadow:0_0_10px_#e4e9ec,0_0_4px_#e4e9ec] lg:h-[160px] lg:py-0"
       >
         <h1 className="font-display text-[40px] leading-[1.1] font-bold text-fg md:text-[56px] lg:text-[72px] lg:leading-[48px]">
           {title}
         </h1>
-        <p className="font-display max-w-[60%] text-[16px] leading-[24px] text-fg sm:max-w-[65%] md:text-[20px] lg:text-[24px] lg:leading-[28px]">
+        <p className="font-display line-clamp-2 max-w-[62%] text-[16px] leading-[24px] text-fg md:max-w-[65%] md:line-clamp-none md:text-[20px] lg:text-[24px] lg:leading-[28px]">
           {description}
         </p>
       </div>
