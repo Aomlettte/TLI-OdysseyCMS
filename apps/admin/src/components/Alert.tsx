@@ -11,7 +11,12 @@ import { useState, type ReactNode } from "react";
  *
  * Errors and warnings are announced at once (role="alert"); info and success
  * politely (role="status"). Closing is local unless `onClose` is given, so a
- * parent can also clear the state that showed it.
+ * parent can also clear the state that showed it; `closeMode="parent"` leaves
+ * the unmounting to that parent too (the Toaster animates it out first).
+ *
+ * `countdown` (ms) closes it on its own: a strip along the bottom drains in
+ * the alert's icon colour, and stops while the pointer or keyboard focus is
+ * on the alert, so nobody loses a message they are still reading.
  */
 export type AlertType = "info" | "warning" | "error" | "success";
 
@@ -22,6 +27,8 @@ export function Alert({
   onClose,
   closable = true,
   action,
+  countdown,
+  closeMode = "local",
   className = "",
 }: {
   type?: AlertType;
@@ -30,13 +37,15 @@ export function Alert({
   onClose?: () => void;
   closable?: boolean;
   action?: { label: string; onClick?: () => void; href?: string };
+  countdown?: number;
+  closeMode?: "local" | "parent";
   className?: string;
 }) {
   const [open, setOpen] = useState(true);
   if (!open) return null;
 
   const close = () => {
-    setOpen(false);
+    if (closeMode === "local") setOpen(false);
     onClose?.();
   };
 
@@ -73,6 +82,14 @@ export function Alert({
           )}
         </div>
       )}
+      {countdown ? (
+        <span
+          className="alert-countdown"
+          style={{ ["--alert-countdown" as string]: `${countdown}ms` }}
+          onAnimationEnd={close}
+          aria-hidden
+        />
+      ) : null}
     </div>
   );
 }

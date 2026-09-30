@@ -174,7 +174,7 @@ function EpisodeForm({
               <label>ตอนที่</label>
               <input
                 type="number"
-                min={1}
+                min={0}
                 value={number}
                 onChange={(event) => setNumber(Number(event.target.value))}
               />

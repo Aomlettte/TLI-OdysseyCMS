@@ -2,19 +2,29 @@ import type { ReactNode } from "react";
 import type { SectionListing } from "@/lib/content";
 import { socialLinks } from "@/config/site";
 import { TikTokClip } from "@/components/content/TikTokClip";
+import { VlogPlayer } from "@/components/content/VlogPlayer";
 
-const TIKTOK = socialLinks.find((link) => link.icon === "tiktok")?.href ?? "https://www.tiktok.com/";
+const TIKTOK =
+  socialLinks.find((link) => link.icon === "tiktok")?.href ??
+  "https://www.tiktok.com/";
 
 /**
  * Figma 645:12071 "List vlog" — the Odyssey Vlog section page.
  *
  * A brand-blue band with the section's name and description, then "Our Vlog"
- * with the Follow-us box, then every clip as a 9:16 card that opens on
- * TikTok (four across at 1440: 295 + 32 gap). The grid is the section listing, so a
+ * with the Follow-us box, then every clip as a 9:16 card that plays in the
+ * VlogPlayer modal, next/previous through this page's clips (four across at
+ * 1440: 295 + 32 gap). The grid is the section listing, so a
  * clip published in the back office appears here; `pagination` is the shared
  * pager from the section route.
  */
-export function VlogListing({ listing, pagination }: { listing: SectionListing; pagination: ReactNode }) {
+export function VlogListing({
+  listing,
+  pagination,
+}: {
+  listing: SectionListing;
+  pagination: ReactNode;
+}) {
   return (
     <>
       {/* Figma 645:12719 — 295px band: texture at 15%, the wave line on top. */}
@@ -36,7 +46,9 @@ export function VlogListing({ listing, pagination }: { listing: SectionListing; 
         <div className="container-page flex min-h-[220px] flex-col items-center justify-center gap-(--space-2) py-(--space-48) text-center lg:h-[295px] lg:py-(--space-72)">
           <h1 className="type-heading-xl">{listing.section.name}</h1>
           {listing.section.description && (
-            <p className="type-label-l max-w-[900px] text-balance">{listing.section.description}</p>
+            <p className="type-label-l max-w-[900px] text-balance">
+              {listing.section.description}
+            </p>
           )}
         </div>
       </section>
@@ -51,17 +63,19 @@ export function VlogListing({ listing, pagination }: { listing: SectionListing; 
           {listing.clips.length === 0 ? (
             <p className="type-body-m text-fg-muted">ยังไม่มีคลิป</p>
           ) : (
-            <ul className="grid grid-cols-2 gap-x-(--space-16) gap-y-(--space-32) sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-(--space-32) lg:gap-y-(--space-72)">
-              {listing.clips.map((clip, index) => (
-                <li key={clip.id}>
-                  <TikTokClip
-                    clip={clip}
-                    priority={index < 4}
-                    sizes="(min-width: 1024px) 295px, (min-width: 640px) 33vw, 50vw"
-                  />
-                </li>
-              ))}
-            </ul>
+            <VlogPlayer clips={listing.clips}>
+              <ul className="grid grid-cols-2 gap-x-(--space-16) gap-y-(--space-32) sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-(--space-32) lg:gap-y-(--space-72)">
+                {listing.clips.map((clip, index) => (
+                  <li key={clip.id}>
+                    <TikTokClip
+                      clip={clip}
+                      priority={index < 4}
+                      sizes="(min-width: 1024px) 295px, (min-width: 640px) 33vw, 50vw"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </VlogPlayer>
           )}
 
           {pagination}
@@ -95,7 +109,10 @@ function FollowUs() {
           className="h-12 w-[111px] rounded-(--ds-sizing-8) border border-(--ds-brand-secondary-innovation-mist-000)"
         />
       </span>
-      <span aria-hidden className="h-6 w-px shrink-0 bg-(--ds-brand-secondary-innovation-mist-000)" />
+      <span
+        aria-hidden
+        className="h-6 w-px shrink-0 bg-(--ds-brand-secondary-innovation-mist-000)"
+      />
       <span className="flex items-center gap-(--space-8)">
         <span className="grid size-8 shrink-0 place-items-center rounded-circle bg-(--ds-brand-secondary-crystal-white)">
           {/* eslint-disable-next-line @next/next/no-img-element */}

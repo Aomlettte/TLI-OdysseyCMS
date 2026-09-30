@@ -24,7 +24,7 @@ fail=$(grep -c 'FAIL' <<<"$output" || true)
 
 echo
 echo "PASS: $pass   FAIL: $fail"
-if [ "$fail" -ne 0 ] || [ "$pass" -lt 27 ]; then
-  echo "test:db failed (expected 27 PASS, 0 FAIL)" >&2
+if [ "$fail" -ne 0 ] || [ "$pass" -lt 28 ]; then
+  echo "test:db failed (expected 28 PASS, 0 FAIL)" >&2
   exit 1
 fi

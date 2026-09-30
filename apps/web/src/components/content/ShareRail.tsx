@@ -8,39 +8,100 @@ import { useState } from "react";
  * It sits in the right margin on desktop and becomes a row under the title on
  * narrow screens, where there is no margin to sit in. The view count comes from
  * `post_stat`, which the backend writes; it is never an editor field.
+ *
+ * The first network is Instagram (the Figma glyph is the IG camera). Instagram
+ * has no web share URL, so on a phone it opens the system share sheet — where
+ * Instagram is one of the choices — and elsewhere it copies the link and opens
+ * Instagram for the reader to paste it.
  */
 
 const NETWORKS = [
-  { icon: "/icons/detail-share-x.svg", label: "X", href: (u: string, t: string) => `https://x.com/intent/tweet?url=${u}&text=${t}` },
-  { icon: "/icons/detail-share-facebook.svg", label: "Facebook", href: (u: string) => `https://www.facebook.com/sharer/sharer.php?u=${u}` },
-  { icon: "/icons/detail-share-linkedin.svg", label: "LinkedIn", href: (u: string) => `https://www.linkedin.com/sharing/share-offsite/?url=${u}` },
-  { icon: "/icons/detail-share-line.svg", label: "LINE", href: (u: string, t: string) => `https://social-plugins.line.me/lineit/share?url=${u}&text=${t}` },
+  {
+    icon: "/icons/detail-share-facebook.svg",
+    label: "Facebook",
+    href: (u: string) => `https://www.facebook.com/sharer/sharer.php?u=${u}`,
+  },
+  {
+    icon: "/icons/detail-share-linkedin.svg",
+    label: "LinkedIn",
+    href: (u: string) =>
+      `https://www.linkedin.com/sharing/share-offsite/?url=${u}`,
+  },
+  {
+    icon: "/icons/detail-share-line.svg",
+    label: "LINE",
+    href: (u: string, t: string) =>
+      `https://social-plugins.line.me/lineit/share?url=${u}&text=${t}`,
+  },
 ];
 
-export function ShareRail({ title, viewCount }: { title: string; viewCount: number }) {
-  const [copied, setCopied] = useState(false);
+export function ShareRail({
+  title,
+  viewCount,
+}: {
+  title: string;
+  viewCount: number;
+}) {
+  const [copied, setCopied] = useState<string | null>(null);
 
-  async function copyLink() {
+  async function copyLink(note = "คัดลอกแล้ว") {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+      setCopied(note);
+      setTimeout(() => setCopied(null), 2400);
+      return true;
     } catch {
       // Clipboard access can be refused; the address bar still has the URL.
+      return false;
     }
+  }
+
+  async function shareInstagram() {
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    if (touch && navigator.share) {
+      try {
+        await navigator.share({ title, url: window.location.href });
+      } catch {
+        // Dismissing the sheet is not an error worth showing.
+      }
+      return;
+    }
+    // Start the copy while this page still has focus, then open Instagram in
+    // the same click, before a popup blocker stops counting it as one.
+    const copying = copyLink("คัดลอกลิงก์แล้ว วางใน IG ได้เลย");
+    window.open("https://www.instagram.com/", "_blank", "noopener");
+    await copying;
   }
 
   // Built in the browser so it is the address the reader actually has, rather
   // than one the server guessed from a header.
   const share = (make: (url: string, text: string) => string) => () => {
     const url = encodeURIComponent(window.location.href);
-    window.open(make(url, encodeURIComponent(title)), "_blank", "noopener,width=640,height=560");
+    window.open(
+      make(url, encodeURIComponent(title)),
+      "_blank",
+      "noopener,width=640,height=560",
+    );
   };
 
   return (
     <aside className="flex flex-row items-center justify-center gap-(--space-24) bg-surface px-(--space-12) py-(--space-24) lg:flex-col lg:gap-(--space-32)">
       <div className="flex flex-row items-center justify-center gap-(--space-16) lg:flex-col lg:gap-(--space-24)">
         <p className="type-heading-s text-fg">Share</p>
+        <button
+          type="button"
+          onClick={shareInstagram}
+          title="แชร์ไปที่ Instagram"
+          aria-label="แชร์ไปที่ Instagram"
+          className="size-[24px] shrink-0 overflow-clip transition-opacity hover:opacity-60"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/icons/detail-share-instagram.svg"
+            alt=""
+            className="size-full"
+          />
+        </button>
         {NETWORKS.map((network) => (
           <button
             key={network.label}
@@ -56,15 +117,23 @@ export function ShareRail({ title, viewCount }: { title: string; viewCount: numb
         ))}
         <button
           type="button"
-          onClick={copyLink}
+          onClick={() => void copyLink()}
           title={copied ? "คัดลอกแล้ว" : "คัดลอกลิงก์"}
           aria-label="คัดลอกลิงก์"
           className="size-[24px] shrink-0 overflow-clip transition-opacity hover:opacity-60"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/detail-link-simple.svg" alt="" className="size-full" />
+          <img
+            src="/icons/detail-link-simple.svg"
+            alt=""
+            className="size-full"
+          />
         </button>
-        {copied && <span className="type-body-xs text-accent">คัดลอกแล้ว</span>}
+        {copied && (
+          <span role="status" className="type-body-xs text-accent">
+            {copied}
+          </span>
+        )}
       </div>
 
       <div className="h-[48.898px] w-px bg-[#bec9cf] lg:h-px lg:w-[48.898px]" />

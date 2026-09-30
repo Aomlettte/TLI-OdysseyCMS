@@ -34,6 +34,7 @@
 @import "../styles/ds/components/tab-scrollable-text.css";
 @import "../styles/ds/components/table-cell-item.css";
 @import "../styles/ds/components/alert.css";
+@import "../styles/ds/components/toast.css";
 @import "../styles/ds/components/icon-button.css";
 @import "../styles/ds/components/tertiary-button.css";
 @import "../styles/ds/components/file-upload.css";
@@ -1520,15 +1521,58 @@ textarea:has(+ .field-error),
 
 .toaster {
   position: fixed;
+  top: 24px;
   right: 24px;
-  bottom: 24px;
   z-index: 90;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  width: min(380px, calc(100vw - 32px));
+  width: min(var(--ds-toast-sizing-max-width, 400px), calc(100vw - 32px));
+  pointer-events: none;
 }
-.toaster .alert { margin: 0; box-shadow: var(--ds-shadow-lv3); }
+.toast { pointer-events: auto; animation: toast-in 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+.toast.leaving { animation: toast-out 0.18s ease-in forwards; }
+@keyframes toast-in { from { opacity: 0; translate: 16px 0; } }
+@keyframes toast-out { to { opacity: 0; translate: 16px 0; } }
+/* DS toast shadow: lv1 + lv2 from the toast component tokens. */
+.toaster .alert {
+  position: relative;
+  overflow: hidden;
+  max-width: none;
+  margin: 0;
+  animation: none;
+  box-shadow:
+    var(--ds-toast-shadow-lv1-position-x) var(--ds-toast-shadow-lv1-position-y) var(--ds-toast-shadow-lv1-blur)
+      var(--ds-toast-shadow-lv1-spread) var(--ds-toast-shadow-lv1-color),
+    var(--ds-toast-shadow-lv2-position-x) var(--ds-toast-shadow-lv2-position-y) var(--ds-toast-shadow-lv2-blur)
+      var(--ds-toast-shadow-lv2-spread) var(--ds-toast-shadow-lv2-color);
+}
+/* DS toast size M: 20px icon in a 32px-tall frame (the inline alert's is 16). */
+.toaster .alert-icon-frame { min-height: var(--ds-toast-sizing-size-m-icon-frame-height); width: var(--ds-toast-sizing-size-m-icon-frame-width); }
+.toaster .alert-icon { width: var(--ds-toast-sizing-size-m-icon-size); height: var(--ds-toast-sizing-size-m-icon-size); }
+.toaster .alert-top { align-items: flex-start; }
+.toaster .alert-content { padding-top: calc((var(--ds-toast-sizing-size-m-icon-frame-height) - 1lh) / 2); }
+/* The countdown: drains right to left in the alert's own icon colour. */
+.alert-countdown {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--alert-icon);
+  opacity: 0.6;
+  transform-origin: left center;
+  animation: alert-countdown var(--alert-countdown) linear forwards;
+}
+.alert:hover .alert-countdown,
+.alert:focus-within .alert-countdown { animation-play-state: paused; }
+@keyframes alert-countdown { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .toast, .toast.leaving { animation-duration: 1ms; }
+}
+@media (max-width: 600px) {
+  .toaster { top: 16px; right: 16px; left: 16px; width: auto; }
+}
 
 /* ------------------------------------------------------ date-time picker ---- */
 

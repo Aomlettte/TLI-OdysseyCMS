@@ -150,7 +150,11 @@ export type VlogClip = {
 /** Webtoon episode card (The Boo Buddies). */
 export type WebtoonEpisode = {
   slug: string;
+  /** "EP.21 คิดก่อนโพสต์ !" — the card heading. */
   label: string;
+  /** Number and title apart, for the list row "EP.21 : คิดก่อนโพสต์ !". */
+  number?: number;
+  title?: string;
   excerpt: string;
   publishedAt: string;
   cover: Media;

@@ -63,7 +63,7 @@ export const PostDetail = z.object({
 export type PostDetail = z.infer<typeof PostDetail>;
 
 export const WebtoonEpisode = z.object({
-  number: z.number().int().positive(),
+  number: z.number().int().nonnegative(),
   title: z.string(),
   preview: z.string().nullable(),
   readUrl: z.string(),

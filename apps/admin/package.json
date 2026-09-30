@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@odyssey/contract": "workspace:*",
+    "@vercel/blob": "^2.8.0",
     "image-size": "^1.2.0",
     "next": "16.3.5",
     "postgres": "^3.4.9",
@@ -20,12 +21,12 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@odyssey/content-source": "workspace:*",
     "@types/node": "^22.10.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "postgres": "^3.4.9",
     "typescript": "^5",
-    "vitest": "^2.1.8",
-    "@odyssey/content-source": "workspace:*",
-    "postgres": "^3.4.9"
+    "vitest": "^2.1.8"
   }
 }

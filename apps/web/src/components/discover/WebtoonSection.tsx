@@ -65,9 +65,11 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
                     className="flex items-center gap-(--space-8) rounded-[16px] bg-surface p-4 transition-colors hover:bg-surface-subtle"
                   >
                     <Icon name="book" className="shrink-0 text-fg" />
-                    <span className="type-heading-m shrink-0 text-fg">{episode.label} :</span>
+                    <span className="type-heading-m shrink-0 text-fg">
+                      {episode.number !== undefined ? `EP.${episode.number}` : episode.label} :
+                    </span>
                     <span className="font-display min-w-0 truncate text-[26px] leading-[32px] text-fg">
-                      {episode.excerpt}
+                      {episode.number !== undefined ? episode.title : episode.excerpt}
                     </span>
                     {episode.isNew && <NewTag />}
                   </a>

@@ -153,8 +153,8 @@ export async function saveEpisode(input: EpisodeInput, actorId: string): Promise
   if (!/^https:\/\//.test(input.readUrl.trim())) {
     return { ok: false, error: "ลิงก์อ่านตอนต้องขึ้นต้นด้วย https://" };
   }
-  if (!Number.isInteger(input.number) || input.number < 1) {
-    return { ok: false, error: "เลขตอนต้องเป็นจำนวนเต็มบวก" };
+  if (!Number.isInteger(input.number) || input.number < 0) {
+    return { ok: false, error: "เลขตอนต้องเป็นจำนวนเต็มตั้งแต่ 0 ขึ้นไป" };
   }
 
   const publishAt = input.publishAt ? fromLocalInput(input.publishAt) : null;

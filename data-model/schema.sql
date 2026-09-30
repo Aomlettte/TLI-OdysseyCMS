@@ -306,7 +306,7 @@ CREATE TABLE webtoon_series (
 CREATE TABLE webtoon_episode (
   id               uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   series_id        uuid NOT NULL REFERENCES webtoon_series(id) ON DELETE CASCADE,
-  episode_number   int  NOT NULL CHECK (episode_number > 0),
+  episode_number   int  NOT NULL CHECK (episode_number >= 0),  -- EP.0 is the series intro
   title            jsonb NOT NULL CHECK (is_localized_text(title) AND has_th(title)),
   preview          jsonb CHECK (is_localized_text(preview)),
   read_url         text NOT NULL CHECK (read_url ~ '^https://'),

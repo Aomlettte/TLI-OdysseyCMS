@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from "react";
 import { mediaPageAction } from "@/server/actions";
 import { MediaTile, Pager } from "./MediaTile";
 import { FileUpload } from "./FileUpload";
+import { uploadFile } from "@/lib/upload";
 import type { MediaItem } from "@/server/media";
 import { Alert } from "./Alert";
 
@@ -148,16 +149,13 @@ function MediaModal({
     let last: MediaItem | null = null;
     let duplicates = 0;
     for (const file of Array.from(files)) {
-      const body = new FormData();
-      body.append("file", file);
-      const response = await fetch("/api/media", { method: "POST", body });
-      const payload = await response.json();
-      if (!response.ok) {
-        setNote(`${file.name}: ${payload.error}`);
+      const result = await uploadFile(file);
+      if (!result.ok) {
+        setNote(`${file.name}: ${result.error}`);
         return;
       }
-      last = payload.item as MediaItem;
-      if (payload.duplicate) duplicates++;
+      last = result.item;
+      if (result.duplicate) duplicates++;
     }
 
     setNote(

@@ -1,12 +1,17 @@
+"use client";
+
 import Image from "next/image";
 import type { VlogClip } from "@/lib/content";
+import { useVlogPlayer } from "./VlogPlayer";
 
 /**
  * Figma 645:12071 — a vertical TikTok clip card (9:16, radius 16).
  *
- * The card is a link to the clip on TikTok, opened in a new tab; on a phone
- * with the app installed, TikTok's universal link opens it in the app. The
- * page itself loads nothing from TikTok: the cover is ours.
+ * Inside a <VlogPlayer> a click plays the clip right here, in the player
+ * modal. It stays a real link to TikTok underneath, so a middle-click, a
+ * clip that cannot be embedded, or a page without the player still opens it
+ * on TikTok. Nothing loads from TikTok until someone presses play: the cover
+ * is ours.
  *
  * Figma shows a like count in the corner; it is left out until there is a real
  * number to show. TikTok's public oEmbed does not expose likes (the Display API
@@ -22,12 +27,26 @@ export function TikTokClip({
   priority?: boolean;
 }) {
   const title = clip.title || "Odyssey Vlog";
+  const player = useVlogPlayer();
   return (
     <a
       href={clip.videoUrl ?? "https://www.tiktok.com/"}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`ดูบน TikTok: ${title} (เปิดในแท็บใหม่)`}
+      aria-label={
+        player ? `เล่นคลิป: ${title}` : `ดูบน TikTok: ${title} (เปิดในแท็บใหม่)`
+      }
+      aria-haspopup={player ? "dialog" : undefined}
+      onClick={(event) => {
+        if (
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.button !== 0
+        )
+          return;
+        if (player?.open(clip.id)) event.preventDefault();
+      }}
       className="group relative block aspect-[9/16] w-full overflow-hidden rounded-(--ds-sizing-16) bg-surface-inverse [container-type:inline-size] focus-visible:outline-offset-[-4px]"
     >
       <Image

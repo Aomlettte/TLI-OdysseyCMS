@@ -117,6 +117,8 @@ export function seriesToEpisodes(series: WebtoonSeries | null): WebtoonEpisode[]
       {
         slug: `${series.slug}-${episode.number}`,
         label: `EP.${episode.number} ${episode.title}`,
+        number: episode.number,
+        title: episode.title,
         excerpt: episode.preview ?? "",
         publishedAt: day(episode.publishAt),
         cover,

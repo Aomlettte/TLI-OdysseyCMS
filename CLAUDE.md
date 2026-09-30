@@ -32,7 +32,7 @@ replace `apps/admin` wholesale, not plug into it.
 ## Layout
 
 ```
-data-model/                schema, seed, reference queries, rule tests (27)
+data-model/                schema, seed, reference queries, rule tests (28)
 packages/contract/         zod schemas + types of every API response
 packages/content-source/   ContentReader interface + adapters + contract tests
 apps/bff/                  Hono API (read only, plus one write: the view counter)
@@ -51,7 +51,7 @@ scripts/                   test-db.sh, generate-fixtures.ts, seed-media.ts
 
 ```bash
 pnpm i
-pnpm test:db          # schema → seed → tests.sql on a throwaway PG; 27 PASS
+pnpm test:db          # schema → seed → tests.sql on a throwaway PG; 28 PASS
 pnpm test:contract    # every adapter, same assertions, plus "they agree"
 pnpm test:admin       # the back office write path against the real schema
 pnpm fixtures:generate # re-render fixtures/ from the seed database

@@ -78,6 +78,10 @@ SELECT pg_temp.expect_error('body rejects unknown block type',
 SELECT pg_temp.expect_error('slug must be lowercase-hyphen',
   $q$UPDATE post SET slug = 'AI Adventurist' WHERE slug = 'x3'$q$);
 
+SELECT pg_temp.expect_error('webtoon episode number is not negative (EP.0 is allowed)',
+  $q$INSERT INTO webtoon_episode (series_id, episode_number, title, read_url)
+     SELECT id, -1, '{"th":"x"}', 'https://example.com' FROM webtoon_series WHERE slug = 'the-boo-buddies'$q$);
+
 SELECT pg_temp.expect_error('webtoon episode number unique per series',
   $q$INSERT INTO webtoon_episode (series_id, episode_number, title, read_url)
      SELECT id, 20, '{"th":"dup"}', 'https://example.com' FROM webtoon_series WHERE slug = 'the-boo-buddies'$q$);

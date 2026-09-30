@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { deleteMediaAction, searchMediaAction, updateMediaAltAction } from "@/server/actions";
+import { uploadFile } from "@/lib/upload";
 import type { MediaItem, MediaUse } from "@/server/media";
 import { FileUpload } from "./FileUpload";
 import { Alert } from "./Alert";
@@ -35,15 +36,12 @@ export function MediaLibrary({ initial }: { initial: MediaItem[] }) {
     setNote(`กำลังอัปโหลด ${files.length} ไฟล์…`);
     let duplicates = 0;
     for (const file of Array.from(files)) {
-      const body = new FormData();
-      body.append("file", file);
-      const response = await fetch("/api/media", { method: "POST", body });
-      const payload = await response.json();
-      if (!response.ok) {
-        setNote(`${file.name}: ${payload.error}`);
+      const result = await uploadFile(file);
+      if (!result.ok) {
+        setNote(`${file.name}: ${result.error}`);
         return;
       }
-      if (payload.duplicate) duplicates++;
+      if (result.duplicate) duplicates++;
     }
     setNote(
       duplicates > 0
