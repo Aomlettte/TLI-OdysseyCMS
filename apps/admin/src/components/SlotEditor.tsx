@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { searchSlotCandidatesAction, setSlotItemsAction } from "@/server/actions";
 import type { Slot, SlotPick } from "@/server/slots";
 import { Alert } from "./Alert";
+import { notify } from "@/lib/toast";
 import { useCanPublish } from "./RoleContext";
 
 /**
@@ -19,7 +20,6 @@ export function SlotEditor({ slot }: { slot: Slot }) {
   const [items, setItems] = useState<SlotPick[]>(slot.items);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState<string | null>(null);
   const [pending, start] = useTransition();
   // A slot has no draft: whatever is saved is on the home page at once.
   const canPublish = useCanPublish();
@@ -33,7 +33,6 @@ export function SlotEditor({ slot }: { slot: Slot }) {
     const [moved] = next.splice(index, 1);
     next.splice(target, 0, moved!);
     setItems(next);
-    setSaved(null);
   }
 
   function save() {
@@ -44,7 +43,7 @@ export function SlotEditor({ slot }: { slot: Slot }) {
         items.map((item) => ({ postId: item.postId, episodeId: item.episodeId })),
       );
       if (result.ok) {
-        setSaved(new Date().toLocaleTimeString("th-TH"));
+        notify({ type: "success", title: `บันทึก ${slot.label} แล้ว`, body: "หน้าเว็บอัปเดตแล้ว" });
         router.refresh();
       } else {
         setError(result.error);
@@ -88,10 +87,6 @@ export function SlotEditor({ slot }: { slot: Slot }) {
         <Alert type="error" title="บันทึกไม่สำเร็จ">
           {error}
         </Alert>
-      ) : saved ? (
-        <Alert key={saved} type="success" title="บันทึกแล้ว">
-          บันทึกเมื่อ {saved}
-        </Alert>
       ) : null}
 
       {items.length === 0 ? (
@@ -130,7 +125,6 @@ export function SlotEditor({ slot }: { slot: Slot }) {
                   className="danger"
                   onClick={() => {
                     setItems(items.filter((_, i) => i !== index));
-                    setSaved(null);
                   }}
                 >
                   เอาออก
@@ -148,7 +142,6 @@ export function SlotEditor({ slot }: { slot: Slot }) {
           onClose={() => setOpen(false)}
           onPick={(pick) => {
             setItems([...items, pick]);
-            setSaved(null);
             setOpen(false);
           }}
         />

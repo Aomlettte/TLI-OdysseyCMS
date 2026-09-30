@@ -13,6 +13,7 @@ import { ReadingTime, SeoPanel } from "./SeoPanel";
 import { Dropdown } from "./Dropdown";
 import { formatLabel } from "@/lib/labels";
 import { Alert } from "./Alert";
+import { notify } from "@/lib/toast";
 import { StatusTag } from "./StatusTag";
 import { ConfirmButton } from "./ConfirmButton";
 import { DRAFT_ONLY_NOTE, LIVE_LOCKED_NOTE, useCanPublish } from "./RoleContext";
@@ -59,7 +60,6 @@ export function PostForm({
   const [status, setStatus] = useState(initial.status ?? "draft");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [locale, setLocale] = useState<"th" | "en">("th");
-  const [saved, setSaved] = useState<string | null>(null);
   const [pending, start] = useTransition();
   // An editor saves drafts; a live post (published or scheduled) is a publisher's.
   const canPublish = useCanPublish();
@@ -71,7 +71,6 @@ export function PostForm({
 
   function set<K extends keyof PostInput>(key: K, next: PostInput[K]) {
     setValue((current) => ({ ...current, [key]: next }));
-    setSaved(null);
   }
 
   /** The body of the tab being edited; the other locale is left untouched. */
@@ -88,7 +87,7 @@ export function PostForm({
         setErrors(result.errors);
         return;
       }
-      setSaved(new Date().toLocaleTimeString("th-TH"));
+      notify({ type: "success", title: savedTitle(action, status, value.publishAt, nowLocal) });
       if (!value.id) {
         // A new post now has an id; move to its own URL so a reload stays here.
         router.replace(`/posts/${result.id}`);
@@ -140,10 +139,6 @@ export function PostForm({
       ) : errorCount > 0 ? (
         <Alert key={`f-${errorCount}`} type="error" title="ยังบันทึกไม่ได้">
           มี {errorCount} ช่องที่ต้องแก้ — ดูข้อความสีแดงใต้ช่องนั้น
-        </Alert>
-      ) : saved ? (
-        <Alert key={saved} type="success" title="บันทึกแล้ว">
-          บันทึกเมื่อ {saved}
         </Alert>
       ) : null}
 
@@ -540,4 +535,13 @@ function ClipCoverButton({
       )}
     </div>
   );
+}
+
+/** The toast after a save says what happened on the site, not just "saved". */
+function savedTitle(action: SaveAction, status: string, publishAt: string | null, nowLocal: string): string {
+  if (action === "publish")
+    return publishAt && publishAt > nowLocal ? `ตั้งเวลาเผยแพร่แล้ว (${publishAt.replace("T", " ")})` : "เผยแพร่แล้ว";
+  if (action === "unpublish") return "เอาลงจากหน้าเว็บแล้ว";
+  if (action === "archive") return "เก็บเข้าคลังแล้ว";
+  return status === "published" ? "บันทึกแล้ว · หน้าเว็บอัปเดตแล้ว" : "บันทึกร่างแล้ว";
 }
