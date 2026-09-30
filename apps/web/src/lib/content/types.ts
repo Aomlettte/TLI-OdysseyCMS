@@ -248,6 +248,8 @@ export type PortfolioStep = {
 
 export type PortfolioItem = {
   slug: string;
+  /** The post's detail page (`/discover/portfolio/<slug>`). */
+  href: string;
   title: string;
   description: string;
   publishedAt: string;

@@ -138,6 +138,7 @@ export function cardToPortfolioItem(
   const crop = Object.entries(crops).find(([key]) => image.src.endsWith(`/${key}`))?.[1];
   return {
     slug: card.slug,
+    href: card.href,
     title: card.title,
     description: card.preview ?? "",
     publishedAt: day(card.publishAt),

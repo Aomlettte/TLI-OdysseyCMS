@@ -17,15 +17,24 @@ import { SubPageHeader } from "@/components/layout/SubPageHeader";
  * office shows a draft exactly as it will look: one component, so the preview
  * cannot drift from the page. Keep it free of server-only code for that reason.
  */
+/**
+ * Sections with a page of their own in the site menu lead back there, not to
+ * their Discover listing — the reader came from Portfolios, not from Discover.
+ */
+const OWN_PAGE: Record<string, { label: string; href: string }[]> = {
+  portfolio: [{ label: "Portfolios", href: "/portfolios" }],
+  "innovation-project": [{ label: "Innovation Projects", href: "/innovation" }],
+};
+const discoverTrail = (section: PostFull["section"]) => [
+  { label: "Discover", href: "/discover" },
+  { label: section.name, href: `/discover/${section.slug}` },
+];
+
 export function PostArticle({ post }: { post: PostFull }) {
   return (
     <>
       <SubPageHeader
-        trail={[
-          { label: "Discover", href: "/discover" },
-          { label: post.section.name, href: `/discover/${post.section.slug}` },
-          { label: post.title },
-        ]}
+        trail={[...(OWN_PAGE[post.section.slug] ?? discoverTrail(post.section)), { label: post.title }]}
       />
 
       {post.format === "video_interview" && post.videoUrl ? (

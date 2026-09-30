@@ -157,9 +157,9 @@ export function PortfolioGrid({ projects }: { projects: PortfolioPage["projects"
 }
 
 function PortfolioCard({ item }: { item: PortfolioItem }) {
-  const href = `/portfolios#${item.slug}`;
+  // The whole card opens the post: the title's link stretches over it.
   return (
-    <article id={item.slug} className="group flex scroll-mt-(--layout-nav-height) flex-col gap-(--space-24)">
+    <article id={item.slug} className="group relative flex scroll-mt-(--layout-nav-height) flex-col gap-(--space-24)">
       {/* Seeded covers keep Figma's hand crop (PortfolioItem.crop); anything an
           editor uploads covers the frame. */}
       <div className="relative aspect-[606/405] w-full overflow-hidden rounded-m bg-surface-subtle">
@@ -194,7 +194,10 @@ function PortfolioCard({ item }: { item: PortfolioItem }) {
         </p>
         <div className="flex flex-col gap-(--space-4)">
           <h3 className="type-heading-m">
-            <Link href={href} className="hover:text-accent">
+            <Link
+              href={item.href}
+              className="after:absolute after:inset-0 group-hover:text-accent"
+            >
               {item.title}
             </Link>
           </h3>
