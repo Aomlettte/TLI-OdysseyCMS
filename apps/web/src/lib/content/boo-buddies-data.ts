@@ -38,7 +38,8 @@ export const booBuddies: BooBuddiesChrome = {
       avatar: { src: `${P}/characters/pp.svg`, bg: "#ffd3af", box: { width: 90, height: 288, dx: 4, top: 9 } },
       card: `${P}/cards/pp.svg`,
       banner: `${P}/banners/pp.svg`,
-      chatHref: undefined, // e.g. "https://…/chat/pp"
+      chatHref:
+        "https://teams.microsoft.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Fapp%2Ff6405520-7907-4464-8f6e-9889e2fb7d8f%3FtemplateInstanceId%3D9aea777f-5484-4465-9aa7-62afef1520a6%26environment%3DDefault-d614f0f3-83bb-47a9-896b-7464a2fa52fe&type=app&deeplinkId=f82668d3-91bf-407d-99d1-a889ebb96351&directDl=true&msLaunch=true&enableMobilePage=true&suppressPrompt=true",
       tint: "#fcd9bc",
       profile: [
         { label: "อายุ", value: "28 ปี" },
@@ -53,7 +54,8 @@ export const booBuddies: BooBuddiesChrome = {
       avatar: { src: `${P}/characters/tawan.svg`, bg: "#c3efff", box: { width: 75, height: 259, dx: 1.5, top: 8 } },
       card: `${P}/cards/tawan.svg`,
       banner: `${P}/banners/tawan.svg`,
-      chatHref: undefined, // e.g. "https://…/chat/tawan"
+      chatHref:
+        "https://teams.microsoft.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Fapp%2Ff6405520-7907-4464-8f6e-9889e2fb7d8f%3Fsource%3Dapp-details-dialog%26templateInstanceId%3Da9b66619-1270-438e-96d5-9452739e1a1f%26environment%3DDefault-d614f0f3-83bb-47a9-896b-7464a2fa52fe&type=app&deeplinkId=3b63b573-ff71-45f2-9006-25f8b8679295&directDl=true&msLaunch=true&enableMobilePage=true&suppressPrompt=true",
       tint: "#ccebf8",
       profile: [
         { label: "อายุ", value: "28 ปี (ตอนยังมีชีวิต)" },
@@ -68,7 +70,8 @@ export const booBuddies: BooBuddiesChrome = {
       avatar: { src: `${P}/characters/eye.svg`, bg: "#e9d3ff", box: { width: 117, height: 299, dx: 7.5, top: 9 } },
       card: `${P}/cards/eye.svg`,
       banner: `${P}/banners/eye.svg`,
-      chatHref: undefined, // e.g. "https://…/chat/eye"
+      chatHref:
+        "https://teams.microsoft.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Fapp%2Ff6405520-7907-4464-8f6e-9889e2fb7d8f%3Fsource%3Dapp-details-dialog%26templateInstanceId%3D93fd5c55-7d1d-4101-aed8-96bdd0e01d69%26environment%3DDefault-d614f0f3-83bb-47a9-896b-7464a2fa52fe&type=app&deeplinkId=331d49c6-9d37-40cb-94b8-bb37c04dfb4d&directDl=true&msLaunch=true&enableMobilePage=true&suppressPrompt=true",
       tint: "#ebd8e2",
       profile: [
         { label: "อายุ", value: "28 ปี" },
@@ -83,7 +86,8 @@ export const booBuddies: BooBuddiesChrome = {
       avatar: { src: `${P}/characters/sun.svg`, bg: "#ffebb0", box: { width: 89, height: 290, dx: 2.5, top: 8 } },
       card: `${P}/cards/sun.svg`,
       banner: `${P}/banners/sun.svg`,
-      chatHref: undefined, // e.g. "https://…/chat/sun"
+      chatHref:
+        "https://teams.microsoft.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Fapp%2Ff6405520-7907-4464-8f6e-9889e2fb7d8f%3Fsource%3Dapp-details-dialog%26templateInstanceId%3D673a80c6-7316-447e-a118-33f5b61e06ef%26environment%3DDefault-d614f0f3-83bb-47a9-896b-7464a2fa52fe&type=app&deeplinkId=52638074-f445-4e0f-b5d6-44ef9bd81bbd&directDl=true&msLaunch=true&enableMobilePage=true&suppressPrompt=true",
       tint: "#ffedb5",
       profile: [
         { label: "อายุ", value: "34 ปี" },
@@ -98,7 +102,8 @@ export const booBuddies: BooBuddiesChrome = {
       avatar: { src: `${P}/characters/group.svg`, bg: "#c6ffc7", box: { width: 98.62, height: 333, dx: 4.31, top: 7 } },
       card: `${P}/cards/group.svg`,
       banner: `${P}/banners/group.svg`,
-      chatHref: undefined, // e.g. "https://…/chat/group"
+      chatHref:
+        "https://teams.microsoft.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Fapp%2Ff6405520-7907-4464-8f6e-9889e2fb7d8f%3Fsource%3Dapp-details-dialog%26templateInstanceId%3Dad1e19d9-9d64-4e4a-992c-729d4b9c96ba%26environment%3DDefault-d614f0f3-83bb-47a9-896b-7464a2fa52fe&type=app&deeplinkId=8d6151d5-a523-468e-8401-0fddc05f0cbb&directDl=true&msLaunch=true&enableMobilePage=true&suppressPrompt=true",
       tint: "#d1e5db",
       profile: [
         { label: "อายุ", value: "31 ปี" },
@@ -113,7 +118,8 @@ export const booBuddies: BooBuddiesChrome = {
       avatar: { src: `${P}/characters/ou.svg`, bg: "#cbcbcb", box: { width: 89, height: 262, dx: 6.5, top: 9 } },
       card: `${P}/cards/ou.svg`,
       banner: `${P}/banners/ou.svg`,
-      chatHref: undefined, // e.g. "https://…/chat/ou"
+      chatHref:
+        "https://teams.microsoft.com/dl/launcher/launcher.html?url=%2F_%23%2Fl%2Fapp%2Ff6405520-7907-4464-8f6e-9889e2fb7d8f%3Fsource%3Dapp-details-dialog%26templateInstanceId%3Dfde54168-3d1d-42c3-83c0-229ec50c25cf%26environment%3DDefault-d614f0f3-83bb-47a9-896b-7464a2fa52fe&type=app&deeplinkId=aa4e9e3d-5ea7-487a-a02e-e43c383cbbb4&directDl=true&msLaunch=true&enableMobilePage=true&suppressPrompt=true",
       tint: "#ece4d1",
       profile: [
         { label: "อายุ", value: "29 ปี" },

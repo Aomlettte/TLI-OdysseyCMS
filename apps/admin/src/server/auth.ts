@@ -78,9 +78,11 @@ export async function logIn(email: string, givenPassword: string): Promise<strin
   const user = rows[0];
 
   // One message for both failure modes, so this cannot be used to discover
-  // which addresses have accounts.
+  // which addresses have accounts. The password is trimmed: a copy from a
+  // chat app routinely carries a trailing space or newline, and the password
+  // never legitimately needs one.
   const expected = Buffer.from(password());
-  const given = Buffer.from(givenPassword);
+  const given = Buffer.from(givenPassword.trim());
   const passwordOk = expected.length === given.length && timingSafeEqual(expected, given);
   if (!user || !passwordOk) return "อีเมลหรือรหัสผ่านไม่ถูกต้อง";
 

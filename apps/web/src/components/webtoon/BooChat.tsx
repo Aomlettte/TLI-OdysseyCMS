@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { BooCharacter } from "@/lib/content";
+import { isTouchDevice, teamsLink, type TeamsLink } from "@/lib/teams";
 import { Reveal } from "./Reveal";
 
 /** Touch screens, and anything narrower than the desktop layout. */
@@ -9,6 +10,8 @@ const AUTO_QUERY = "(hover: none), (max-width: 1023px)";
 /** How long a bubble stays out, and the pause before the next one. */
 const SHOW_MS = 1800;
 const GAP_MS = 500;
+/** How long the "no Teams app?" line stays after a desktop click. */
+const HINT_MS = 12000;
 
 /**
  * Figma 834:28683 — the Chat row: six avatar tiles.
@@ -18,10 +21,28 @@ const GAP_MS = 500;
  * the bubbles pop out by themselves, one tile at a time: the first tile first,
  * then in random order (never the same tile twice running). Scrolling the row
  * out of view and back starts again from the first tile.
+ *
+ * A tile opens the character's chat in the Microsoft Teams app (lib/teams):
+ * on a desktop the browser asks "Open Microsoft Teams?" straight away, and a
+ * line under the row offers Teams on the web for anyone without the app; on a
+ * phone or tablet the link goes to the app directly.
  */
 export function BooChat({ characters }: { characters: BooCharacter[] }) {
   const row = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState<string | null>(null);
+  const [opening, setOpening] = useState<{ name: string; web: string } | null>(
+    null,
+  );
+  const hint = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(hint.current), []);
+
+  const openTeams = (name: string, link: TeamsLink) => {
+    window.location.href = link.app;
+    setOpening({ name, web: link.web });
+    clearTimeout(hint.current);
+    hint.current = setTimeout(() => setOpening(null), HINT_MS);
+  };
 
   useEffect(() => {
     const el = row.current;
@@ -40,7 +61,8 @@ export function BooChat({ characters }: { characters: BooCharacter[] }) {
     const next = () => {
       // The first tile always opens the round; after that, random.
       let i = last === -1 ? 0 : Math.floor(Math.random() * characters.length);
-      if (last !== -1 && characters.length > 1 && i === last) i = (i + 1) % characters.length;
+      if (last !== -1 && characters.length > 1 && i === last)
+        i = (i + 1) % characters.length;
       last = i;
       setActive(characters[i].id);
       timer = setTimeout(() => {
@@ -68,14 +90,38 @@ export function BooChat({ characters }: { characters: BooCharacter[] }) {
   }, [characters]);
 
   return (
-    <ul ref={row} className="grid grid-cols-2 gap-(--space-32) sm:grid-cols-6">
-      {characters.map((character, i) => (
-        // Staggered after the heading and description above.
-        <Reveal as="li" key={character.id} delay={240 + i * 70}>
-          <AvatarTile character={character} active={active === character.id} />
-        </Reveal>
-      ))}
-    </ul>
+    <>
+      <ul
+        ref={row}
+        className="grid grid-cols-2 gap-(--space-32) sm:grid-cols-6"
+      >
+        {characters.map((character, i) => (
+          // Staggered after the heading and description above.
+          <Reveal as="li" key={character.id} delay={240 + i * 70}>
+            <AvatarTile
+              character={character}
+              active={active === character.id}
+              onOpenTeams={openTeams}
+            />
+          </Reveal>
+        ))}
+      </ul>
+      <p role="status" className="type-body-s min-h-6 text-center text-fg">
+        {opening && (
+          <>
+            กำลังเปิด Microsoft Teams เพื่อคุยกับ{opening.name} · ไม่มีแอป?{" "}
+            <a
+              href={opening.web}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-2 hover:no-underline"
+            >
+              เปิดใน Teams บนเว็บ
+            </a>
+          </>
+        )}
+      </p>
+    </>
   );
 }
 
@@ -83,20 +129,49 @@ export function BooChat({ characters }: { characters: BooCharacter[] }) {
  * Figma 834:28684 — a 96×136 white tile: the character's drawing cropped to the
  * face in an 80px pastel square, the name under it.
  *
- * It opens the character's chat (`chatHref`, a Microsoft Teams chat link — new
- * tab). On hover, keyboard focus or `active` a doodle chat bubble pops out of
+ * It opens the character's chat (`chatHref`). A Teams link opens in the Teams
+ * app — see BooChat; anything else opens in a new tab. On hover, keyboard focus or `active` a doodle chat bubble pops out of
  * its top-right corner to say "you can chat". Until the link is set the tile
  * still reacts, but is an `<a>` with no href: not focusable, goes nowhere.
  */
-function AvatarTile({ character, active }: { character: BooCharacter; active: boolean }) {
+function AvatarTile({
+  character,
+  active,
+  onOpenTeams,
+}: {
+  character: BooCharacter;
+  active: boolean;
+  onOpenTeams: (name: string, link: TeamsLink) => void;
+}) {
   const { box } = character.avatar;
-  const href = character.chatHref;
+  const teams = teamsLink(character.chatHref);
+  // The https deep link, not the launcher page: a phone hands it to the app.
+  const href = teams?.web ?? character.chatHref;
   const external = Boolean(href && /^https?:\/\//.test(href));
   return (
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      aria-label={href ? `คุยกับ ${character.name}${external ? " (เปิดในแท็บใหม่)" : ""}` : undefined}
+      onClick={(event) => {
+        // Desktop: ask the browser to open the app now, no page in between.
+        // A modified click (new tab, new window) keeps the plain link.
+        if (!teams || isTouchDevice()) return;
+        if (
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          event.button !== 0
+        )
+          return;
+        event.preventDefault();
+        onOpenTeams(character.name, teams);
+      }}
+      aria-label={
+        href
+          ? `คุยกับ ${character.name}${teams ? " ใน Microsoft Teams" : external ? " (เปิดในแท็บใหม่)" : ""}`
+          : undefined
+      }
       data-active={active || undefined}
       className="group relative flex w-24 cursor-pointer flex-col items-center gap-(--space-4) rounded-(--ds-sizing-24) bg-surface p-(--space-8) transition-[box-shadow,translate] duration-200 hover:-translate-y-1 hover:shadow-(--ds-shadow-lv2) focus-visible:-translate-y-1 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
     >
@@ -128,7 +203,9 @@ function AvatarTile({ character, active }: { character: BooCharacter; active: bo
           }}
         />
       </span>
-      <span className="w-20 text-center font-display text-[26px] leading-[32px]">{character.name}</span>
+      <span className="w-20 text-center font-display text-[26px] leading-[32px]">
+        {character.name}
+      </span>
     </a>
   );
 }
