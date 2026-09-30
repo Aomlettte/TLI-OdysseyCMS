@@ -1,8 +1,6 @@
-import type { ReactNode } from "react";
 import type { SectionListing } from "@/lib/content";
 import { socialLinks } from "@/config/site";
-import { TikTokClip } from "@/components/content/TikTokClip";
-import { VlogPlayer } from "@/components/content/VlogPlayer";
+import { InfiniteVlogGrid } from "./InfiniteVlogGrid";
 
 const TIKTOK =
   socialLinks.find((link) => link.icon === "tiktok")?.href ??
@@ -15,16 +13,10 @@ const TIKTOK =
  * with the Follow-us box, then every clip as a 9:16 card that plays in the
  * VlogPlayer modal, next/previous through this page's clips (four across at
  * 1440: 295 + 32 gap). The grid is the section listing, so a
- * clip published in the back office appears here; `pagination` is the shared
- * pager from the section route.
+ * clip published in the back office appears here, nine at a time and more as
+ * you scroll (InfiniteVlogGrid).
  */
-export function VlogListing({
-  listing,
-  pagination,
-}: {
-  listing: SectionListing;
-  pagination: ReactNode;
-}) {
+export function VlogListing({ listing }: { listing: SectionListing }) {
   return (
     <>
       {/* Figma 645:12719 — 295px band: texture at 15%, the wave line on top. */}
@@ -63,22 +55,15 @@ export function VlogListing({
           {listing.clips.length === 0 ? (
             <p className="type-body-m text-fg-muted">ยังไม่มีคลิป</p>
           ) : (
-            <VlogPlayer clips={listing.clips}>
-              <ul className="grid grid-cols-2 gap-x-(--space-16) gap-y-(--space-32) sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-(--space-32) lg:gap-y-(--space-72)">
-                {listing.clips.map((clip, index) => (
-                  <li key={clip.id}>
-                    <TikTokClip
-                      clip={clip}
-                      priority={index < 4}
-                      sizes="(min-width: 1024px) 295px, (min-width: 640px) 33vw, 50vw"
-                    />
-                  </li>
-                ))}
-              </ul>
-            </VlogPlayer>
+            <InfiniteVlogGrid
+              key={listing.activeChip ?? ""}
+              section={listing.section.slug}
+              chip={listing.activeChip}
+              page={listing.page}
+              totalPages={listing.totalPages}
+              clips={listing.clips}
+            />
           )}
-
-          {pagination}
         </div>
       </section>
     </>

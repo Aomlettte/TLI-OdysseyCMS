@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getInnovationPage, listProjects } from "@/lib/content";
-import { ProjectShowcase } from "@/components/innovation/ProjectShowcase";
+import { InfiniteProjectShowcase } from "@/components/innovation/InfiniteProjectShowcase";
+import { SECTIONS } from "@/lib/content/categories";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 export const metadata: Metadata = { title: "Innovation Projects" };
 
 export default async function InnovationPage() {
-  const [projects, page] = await Promise.all([listProjects(), getInnovationPage()]);
+  const [list, page] = await Promise.all([listProjects(), getInnovationPage()]);
   const { showcase } = page;
 
   return (
@@ -35,7 +36,12 @@ export default async function InnovationPage() {
 
       <section className="bg-surface text-fg">
         <div className="container-page section-y">
-          <ProjectShowcase projects={projects} />
+          <InfiniteProjectShowcase
+            section={SECTIONS.innovation}
+            page={list.page}
+            totalPages={list.totalPages}
+            projects={list.projects}
+          />
         </div>
       </section>
     </>

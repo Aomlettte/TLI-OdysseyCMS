@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 import { cutCornerPolygon } from "@/lib/cut-corner";
-import { formatDate, type PortfolioItem, type PortfolioPage, type PortfolioStep } from "@/lib/content";
+import type { PortfolioPage, PortfolioStep } from "@/lib/content/types";
+import { InfinitePortfolioList } from "./InfinitePortfolioList";
 
 /*
  * Portfolios page sections (Figma 591:10155). Static content —
@@ -12,8 +12,9 @@ const P = "/images/portfolios";
 
 /**
  * OUR INNOVATION FRAMEWORK — dark band with five numbered badges joined by
- * arrows, and the step copy underneath. Below 1024px the steps stack and the
- * arrows are dropped.
+ * arrows, and the step copy underneath. Below 1024px the steps become one row
+ * you swipe sideways (the next step peeks in from the edge), so the page stays
+ * short and the content below is a flick away.
  */
 export function FrameworkSection({ framework }: { framework: PortfolioPage["framework"] }) {
   return (
@@ -42,9 +43,12 @@ export function FrameworkSection({ framework }: { framework: PortfolioPage["fram
         <h2 className="type-heading-xl text-center">{framework.title}</h2>
 
         {/* Figma 623:8067: inset 56px, five 191px columns 52px apart (5*191 + 4*52 = 1163). */}
-        <ul className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-5 lg:gap-x-[52px] lg:px-14">
+        <ul
+          aria-label={framework.title}
+          className="scrollbar-none -mx-(--layout-page-padding) flex snap-x snap-mandatory gap-(--space-24) overflow-x-auto px-(--layout-page-padding) scroll-px-(--layout-page-padding) lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-x-[52px] lg:overflow-visible lg:px-14"
+        >
           {framework.steps.map((step, i) => (
-            <li key={step.number} className="flex flex-col gap-(--space-16)">
+            <li key={step.number} className="flex w-[236px] shrink-0 snap-start flex-col gap-(--space-16) lg:w-auto">
               <div className="flex items-center justify-between gap-(--space-16)">
                 <StepBadge step={step} />
                 {i < framework.steps.length - 1 && (
@@ -53,7 +57,7 @@ export function FrameworkSection({ framework }: { framework: PortfolioPage["fram
                     src={`${P}/step-arrow.svg`}
                     alt=""
                     aria-hidden
-                    className="hidden h-[122px] w-12 shrink-0 lg:block"
+                    className="h-[122px] w-12 shrink-0"
                   />
                 )}
               </div>
@@ -139,71 +143,21 @@ function StepBadge({ step }: { step: PortfolioStep }) {
 }
 
 /** OUR PORTFOLIOS — 606×405 covers (radius 24) in two columns. */
-export function PortfolioGrid({ projects }: { projects: PortfolioPage["projects"] }) {
+export function PortfolioGrid({
+  projects,
+  page,
+  totalPages,
+}: {
+  projects: PortfolioPage["projects"];
+  page: number;
+  totalPages: number;
+}) {
   return (
     <section className="bg-surface text-fg">
       <div className="container-page section-y flex flex-col gap-(--space-32)">
         <h2 className="type-heading-xl">{projects.title}</h2>
-        <ul className="grid gap-x-(--space-32) gap-y-(--space-48) lg:grid-cols-2">
-          {projects.items.map((item) => (
-            <li key={item.slug}>
-              <PortfolioCard item={item} />
-            </li>
-          ))}
-        </ul>
+        <InfinitePortfolioList items={projects.items} page={page} totalPages={totalPages} />
       </div>
     </section>
-  );
-}
-
-function PortfolioCard({ item }: { item: PortfolioItem }) {
-  // The whole card opens the post: the title's link stretches over it.
-  return (
-    <article id={item.slug} className="group relative flex scroll-mt-(--layout-nav-height) flex-col gap-(--space-24)">
-      {/* Seeded covers keep Figma's hand crop (PortfolioItem.crop); anything an
-          editor uploads covers the frame. */}
-      <div className="relative aspect-[606/405] w-full overflow-hidden rounded-m bg-surface-subtle">
-        {item.crop ? (
-          <Image
-            src={item.image.src}
-            alt={item.image.alt}
-            width={item.image.width}
-            height={item.image.height}
-            sizes="(min-width: 1024px) 606px, 100vw"
-            className="absolute max-w-none transition-transform duration-500 group-hover:scale-[1.03]"
-            style={{
-              width: `${item.crop.width}%`,
-              height: `${item.crop.height}%`,
-              left: `${item.crop.left}%`,
-              top: `${item.crop.top}%`,
-            }}
-          />
-        ) : (
-          <Image
-            src={item.image.src}
-            alt={item.image.alt}
-            fill
-            sizes="(min-width: 1024px) 606px, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        )}
-      </div>
-      <div className="flex flex-col gap-(--space-8)">
-        <p className="type-body-s text-fg-subtle">
-          <time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
-        </p>
-        <div className="flex flex-col gap-(--space-4)">
-          <h3 className="type-heading-m">
-            <Link
-              href={item.href}
-              className="after:absolute after:inset-0 group-hover:text-accent"
-            >
-              {item.title}
-            </Link>
-          </h3>
-          <p className="type-body-m text-fg-muted">{item.description}</p>
-        </div>
-      </div>
-    </article>
   );
 }

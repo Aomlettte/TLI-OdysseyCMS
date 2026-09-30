@@ -5,7 +5,7 @@ import { SECTIONS } from "@/lib/content/categories";
 import { VlogListing } from "@/components/discover/VlogListing";
 import { SubPageHeader } from "@/components/layout/SubPageHeader";
 import { PageIntro } from "@/components/page/PageIntro";
-import { PostGrid } from "@/components/page/PostGrid";
+import { InfinitePostGrid } from "@/components/page/InfinitePostGrid";
 
 /**
  * Every section listing, from the CMS.
@@ -45,33 +45,6 @@ export default async function SectionPage({
   const base = `/discover/${listing.section.slug}`;
   const withChip = (slug?: string) => (slug ? `${base}?chip=${slug}` : base);
 
-  const pagination = listing.totalPages > 1 && (
-    <nav
-      className="mt-(--space-32) flex items-center gap-(--space-16)"
-      aria-label="หน้า"
-    >
-      {listing.page > 1 && (
-        <Link
-          className="type-body-m text-link hover:text-link-hover hover:underline active:text-link-press"
-          href={`${withChip(listing.activeChip ?? undefined)}${listing.activeChip ? "&" : "?"}page=${listing.page - 1}`}
-        >
-          ← ก่อนหน้า
-        </Link>
-      )}
-      <span className="type-body-s text-fg-subtle">
-        {listing.page} / {listing.totalPages}
-      </span>
-      {listing.page < listing.totalPages && (
-        <Link
-          className="type-body-m text-link hover:text-link-hover hover:underline active:text-link-press"
-          href={`${withChip(listing.activeChip ?? undefined)}${listing.activeChip ? "&" : "?"}page=${listing.page + 1}`}
-        >
-          ถัดไป →
-        </Link>
-      )}
-    </nav>
-  );
-
   // Figma 645:12071: the vlog section has its own page — a blue band and a
   // grid of 9:16 clips that open on TikTok.
   if (listing.section.slug === SECTIONS.vlog) {
@@ -83,7 +56,7 @@ export default async function SectionPage({
             { label: listing.section.name },
           ]}
         />
-        <VlogListing listing={listing} pagination={pagination} />
+        <VlogListing listing={listing} />
       </>
     );
   }
@@ -120,11 +93,17 @@ export default async function SectionPage({
           </nav>
         )}
 
+        {/* Nine to start with; the next nine load as the end comes into view. */}
         <div className="mt-(--space-32)">
-          <PostGrid posts={listing.posts} />
+          <InfinitePostGrid
+            key={listing.activeChip ?? ""}
+            section={listing.section.slug}
+            chip={listing.activeChip}
+            page={listing.page}
+            totalPages={listing.totalPages}
+            posts={listing.posts}
+          />
         </div>
-
-        {pagination}
       </PageIntro>
     </>
   );

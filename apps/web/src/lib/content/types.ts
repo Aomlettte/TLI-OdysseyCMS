@@ -9,7 +9,7 @@
  * Components depend only on these types, never on a CMS SDK, so changing where
  * content comes from means rewriting one adapter and no UI.
  */
-import type { Block } from "@odyssey/contract";
+import type { Block, Card } from "@odyssey/contract";
 
 export type { Block };
 
@@ -276,6 +276,8 @@ export type SectionListing = {
   posts: Post[];
   /** The same cards as vertical clips — filled for a vlog section only. */
   clips: VlogClip[];
+  /** The contract cards themselves, for lists that map them their own way (projects, portfolio). */
+  cards: Card[];
   page: number;
   totalPages: number;
   total: number;

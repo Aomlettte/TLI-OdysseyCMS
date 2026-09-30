@@ -356,6 +356,22 @@
   .ds-skeleton::after { display: none; }
 }
 
+/* components/ui/Loading: the DS loading (Figma 4744:13563) — seven frames,
+   one visible at a time, each for one --ds-loading-frame. */
+.ds-loading { --ds-loading-frame: 120ms; }
+.ds-loading-frame {
+  opacity: 0;
+  animation: ds-loading-frame calc(7 * var(--ds-loading-frame)) step-end infinite;
+}
+@keyframes ds-loading-frame {
+  0% { opacity: 1; }
+  14.2857% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-loading-frame { animation: none; }
+  .ds-loading-frame:nth-child(4) { opacity: 1; }
+}
+
 /* Boo Buddies hero chibis (HeroChibis): a hop on hover, a small bounce on click. */
 @keyframes boo-hop {
   30% {

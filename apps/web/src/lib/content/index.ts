@@ -149,6 +149,7 @@ export async function getSectionPage(
       .filter((card) => card.format === "vlog")
       .map(cardToVlogClip)
       .filter((clip) => clip !== null),
+    cards: page.cards,
     page: page.page,
     totalPages: page.totalPages,
     total: page.total,
@@ -180,9 +181,14 @@ export async function listPosts(section?: string): Promise<Post[]> {
  * This page lists the section, so a project added in the back office shows up
  * here without anyone having to pin it.
  */
-export async function listProjects(): Promise<Project[]> {
+/** The first page of innovation projects; the rest load as the reader scrolls. */
+export async function listProjects(): Promise<{ projects: Project[]; page: number; totalPages: number }> {
   const page = await bff.section(SECTIONS.innovation);
-  return page.cards.map(cardToProject).filter((project): project is Project => project !== null);
+  return {
+    projects: page.cards.map(cardToProject).filter((project): project is Project => project !== null),
+    page: page.page,
+    totalPages: page.totalPages,
+  };
 }
 
 /**
@@ -190,19 +196,19 @@ export async function listProjects(): Promise<Project[]> {
  * the `portfolio` section. The page has no pagination, so every page of the
  * listing is read.
  */
-export async function getPortfolioPage(): Promise<PortfolioPage> {
+/** The framework copy and the first page of portfolio items; the rest load on scroll. */
+export async function getPortfolioPage(): Promise<PortfolioPage & { page: number; totalPages: number }> {
   const first = await bff.section(SECTIONS.portfolio);
-  const rest = await Promise.all(
-    Array.from({ length: Math.max(0, first.totalPages - 1) }, (_, i) =>
-      bff.section(SECTIONS.portfolio, { page: String(i + 2) }),
-    ),
-  );
-  const items = [first, ...rest]
-    .flatMap((page) => page.cards)
+  const items = first.cards
     .map((card) => cardToPortfolioItem(card, portfolioCoverCrops))
     .filter((item): item is PortfolioItem => item !== null);
 
-  return { ...portfolioPage, projects: { ...portfolioPage.projects, items } };
+  return {
+    ...portfolioPage,
+    projects: { ...portfolioPage.projects, items },
+    page: first.page,
+    totalPages: first.totalPages,
+  };
 }
 
 /**

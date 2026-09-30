@@ -16,7 +16,7 @@ export default async function PortfoliosPage() {
     <>
       <PageHeader page="portfolios" />
       <FrameworkSection framework={page.framework} />
-      <PortfolioGrid projects={page.projects} />
+      <PortfolioGrid projects={page.projects} page={page.page} totalPages={page.totalPages} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { formatDate, postHref, type Project } from "@/lib/content";
+import { formatDate, postHref } from "@/lib/content/categories";
+import type { Project } from "@/lib/content/types";
 import { cutCornerPolygon } from "@/lib/cut-corner";
 import { ButtonLink } from "@/components/ui/Button";
 
