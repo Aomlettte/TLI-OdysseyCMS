@@ -27,7 +27,7 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
           align="start"
           title={webtoon.title}
           action={
-            <ButtonLink href={webtoon.href} variant="outline" arrow>
+            <ButtonLink href={webtoon.href} variant="outline" arrow compact>
               See More
             </ButtonLink>
           }

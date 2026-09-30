@@ -45,7 +45,7 @@ export function StorySection({ story }: { story: DiscoverPage["story"] }) {
           align="start"
           title={story.title}
           action={
-            <ButtonLink href={story.href} variant="outline" arrow>
+            <ButtonLink href={story.href} variant="outline" arrow compact>
               See More
             </ButtonLink>
           }

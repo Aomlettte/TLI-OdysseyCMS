@@ -12,7 +12,7 @@ export function KnowledgeSection({ knowledge }: { knowledge: DiscoverPage["knowl
           align="start"
           title={knowledge.title}
           action={
-            <ButtonLink href={knowledge.href} variant="outline" arrow>
+            <ButtonLink href={knowledge.href} variant="outline" arrow compact>
               See More
             </ButtonLink>
           }

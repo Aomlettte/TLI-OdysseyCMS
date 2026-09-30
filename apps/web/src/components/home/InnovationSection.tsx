@@ -8,7 +8,7 @@ import {
   StaggerItem,
 } from "@/components/motion/ScrollReveal";
 
-/** Figma: Content Inno projects section — 3 cards; swipeable row on mobile. */
+/** Figma: Content Inno projects section — 3 cards; stacked top to bottom on a phone. */
 export function InnovationSection({
   innovation,
 }: {
@@ -22,7 +22,7 @@ export function InnovationSection({
             align="start"
             title={innovation.title}
             action={
-              <ButtonLink href="/innovation" variant="outline" arrow>
+              <ButtonLink href="/innovation" variant="outline" arrow compact>
                 See More
               </ButtonLink>
             }
@@ -30,13 +30,12 @@ export function InnovationSection({
         </ScrollReveal>
         <Stagger
           as="ul"
-          className="scrollbar-none -mx-(--layout-page-padding) flex snap-x snap-mandatory gap-(--space-32) overflow-x-auto px-(--layout-page-padding) scroll-px-(--layout-page-padding) sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3"
+          className="grid gap-(--space-24) sm:grid-cols-2 sm:gap-(--space-32) lg:grid-cols-3"
         >
           {innovation.projects.map((project) => (
             <StaggerItem
               as="li"
               key={project.slug}
-              className="w-[80%] shrink-0 snap-start sm:w-auto"
             >
               <ProjectCard project={project} />
             </StaggerItem>

@@ -36,7 +36,7 @@ export function JourneyCta({ journey }: { journey: HomePage["journey"] }) {
       </div>
 
       <div className="flex max-w-[640px] flex-col items-center gap-(--space-24) text-center">
-        <p className="type-label-xl text-fg text-balance">{journey.message}</p>
+        <p className="type-label-xl text-fg text-balance uppercase">{journey.message}</p>
         <ButtonLink href={journey.cta.href} arrow>
           {journey.cta.label}
         </ButtonLink>

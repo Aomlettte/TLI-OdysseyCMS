@@ -11,6 +11,9 @@ import { Icon } from "./Icon";
  *            highlight — Odyssey aurora green. The design system has no green
  *            button, so only its focus ring comes from it.
  *   size     s (32px, DB Ozone Medium 18) | m (40px) | l (44px, the navigation bar)
+ *   compact  below `sm` only the arrow shows, in a round button — for a button
+ *            sharing a row with a heading on a phone. The label stays for
+ *            screen readers.
  */
 type Variant = "solid" | "outline";
 type Tone = "accent" | "invert" | "highlight";
@@ -79,6 +82,7 @@ type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "className" | "children
   tone?: Tone;
   size?: Size;
   arrow?: boolean;
+  compact?: boolean;
   className?: string;
   children: ReactNode;
 };
@@ -88,13 +92,15 @@ export function ButtonLink({
   tone = "accent",
   size = "m",
   arrow = false,
+  compact = false,
   className = "",
   children,
   ...props
 }: ButtonLinkProps) {
+  const square = compact && arrow ? "max-sm:aspect-square max-sm:px-0" : "";
   return (
-    <Link className={`${base} ${sizes[size]} ${styles[variant][tone]} ${className}`} {...props}>
-      {children}
+    <Link className={`${base} ${sizes[size]} ${styles[variant][tone]} ${square} ${className}`} {...props}>
+      {compact && arrow ? <span className="max-sm:sr-only">{children}</span> : children}
       {arrow && <Icon name="arrow-right" size={size === "s" ? 20 : "var(--button-icon-size)"} />}
     </Link>
   );

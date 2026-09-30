@@ -15,7 +15,7 @@ export function NewsSection({ news }: { news: DiscoverPage["news"] }) {
           align="start"
           title={news.title}
           action={
-            <ButtonLink href={news.href} variant="outline" arrow>
+            <ButtonLink href={news.href} variant="outline" arrow compact>
               See More
             </ButtonLink>
           }
