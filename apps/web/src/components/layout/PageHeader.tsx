@@ -90,10 +90,10 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
         // A halo in the band colour keeps the copy readable where the photo runs under it.
         className="container-page flex min-h-[120px] flex-col justify-center gap-(--space-4) py-8 [text-shadow:0_0_10px_#e4e9ec,0_0_4px_#e4e9ec] lg:h-[160px] lg:py-0"
       >
-        <h1 className="font-display text-[40px] leading-[1.1] font-bold text-fg md:text-[56px] lg:text-[72px] lg:leading-[48px]">
+        <h1 className="font-display text-[40px] leading-none font-bold text-fg md:text-[56px] lg:text-[72px] lg:leading-[48px]">
           {title}
         </h1>
-        <p className="font-display line-clamp-2 max-w-[62%] text-[16px] leading-[24px] text-fg md:max-w-[65%] md:line-clamp-none md:text-[20px] lg:text-[24px] lg:leading-[28px]">
+        <p className="font-display line-clamp-2 max-w-[62%] text-[16px] leading-[20px] text-fg md:max-w-[65%] md:line-clamp-none md:text-[20px] md:leading-[24px] lg:text-[24px] lg:leading-[28px]">
           {description}
         </p>
       </div>
