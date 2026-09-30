@@ -19,6 +19,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/knowledge/how-curiosity-shapes-better-ideas"
   },
   {
@@ -41,6 +42,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/knowledge/start-before-youre-ready"
   },
   {
@@ -63,6 +65,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/knowledge/how-failing-fast-leads-to-growth"
   }
 ]

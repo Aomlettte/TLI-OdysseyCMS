@@ -59,7 +59,7 @@ export function SlotEditor({ slot }: { slot: Slot }) {
           <div className="muted" style={{ fontSize: 12 }}>
             {slot.key} · สูงสุด {slot.maxItems} รายการ
             {slot.sectionName ? ` · เฉพาะหมวด ${slot.sectionName}` : " · ทุกหมวด"}
-            {slot.acceptsWebtoon ? " · ใส่ตอนเว็บตูนได้" : ""}
+            {slot.acceptsWebtoon ? " · ใส่เว็บตูนได้ (หน้าเว็บแสดงตอนล่าสุดของซีรีส์เสมอ)" : ""}
           </div>
           {slot.description && (
             <div className="muted" style={{ fontSize: 12 }}>{slot.description}</div>
@@ -114,7 +114,7 @@ export function SlotEditor({ slot }: { slot: Slot }) {
               <span className="slot-title">{item.title}</span>
               <span className="muted">
                 {item.label}
-                {item.episodeId ? " · เว็บตูน" : ""}
+                {item.episodeId ? " · เว็บตูน · หน้าเว็บแสดงตอนล่าสุด" : ""}
                 {item.publishAt ? ` · ${item.publishAt}` : ""}
               </span>
               {canPublish && <span className="slot-actions">

@@ -42,12 +42,19 @@ export function toCard(row: CardRow, media: MediaMap, locale: Locale): Card {
     linkUrl: row.link_url,
     likeCount: row.like_count,
     isNew: row.is_new,
+    episodeNumber: kind === "webtoon_episode" ? episodeNumberOf(row.slug) : null,
     // vlog and webtoon cards leave the site; everything else opens the article.
     href:
       kind === "webtoon_episode" || row.format === "vlog"
         ? (row.link_url ?? "#")
         : postHref(row.section_slug ?? "", row.slug),
   };
+}
+
+/** `v_card` names an episode card `<series>-ep-<number>`; the number is read back from there. */
+function episodeNumberOf(slug: string): number | null {
+  const match = /-ep-(\d+)$/.exec(slug);
+  return match ? Number(match[1]) : null;
 }
 
 /** Media ids a set of card rows needs resolved. */

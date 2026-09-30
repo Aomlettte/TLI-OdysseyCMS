@@ -19,6 +19,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/portfolio/process-automation"
   },
   {
@@ -41,6 +42,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/portfolio/smart-customer-insights"
   },
   {
@@ -63,6 +65,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/portfolio/ai-claims-assistant"
   }
 ]

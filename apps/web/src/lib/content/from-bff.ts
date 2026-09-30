@@ -41,15 +41,22 @@ export function cardToPost(card: Card, section: string): Post | null {
   // A card with no picture would break the layout; skip rather than render a hole.
   if (!cover) return null;
 
+  // A webtoon episode reads as Figma's "New! Episode: ตอนที่ 17", its own
+  // title underneath. A curated slot always serves the series' newest episode.
+  const episode = card.kind === "webtoon_episode" && card.episodeNumber !== null ? card.episodeNumber : null;
+
   return {
     slug: card.slug,
     category: section,
     label: card.label,
-    title: card.title,
+    title: episode === null ? card.title : `${card.isNew ? "New! " : ""}Episode: ตอนที่ ${episode}`,
     // video_interview cards show the interviewee where the preview would go.
-    excerpt: card.interviewee
-      ? [card.interviewee.name, card.interviewee.title].filter(Boolean).join(" · ")
-      : (card.preview ?? ""),
+    excerpt:
+      episode !== null
+        ? card.title
+        : card.interviewee
+          ? [card.interviewee.name, card.interviewee.title].filter(Boolean).join(" · ")
+          : (card.preview ?? ""),
     publishedAt: day(card.publishAt),
     cover,
     ...(card.linkUrl ? { videoUrl: card.linkUrl } : {}),

@@ -29,6 +29,8 @@ export const Card = z.object({
   likeCount: z.number().int().nonnegative().nullable(),
   /** "New!" badge — latest published episode of a series. */
   isNew: z.boolean(),
+  /** A webtoon episode's number ("ตอนที่ 22"); null for a post. */
+  episodeNumber: z.number().int().nonnegative().nullable(),
   /** Where the card navigates to: internal path, or `linkUrl` when external. */
   href: z.string(),
 });

@@ -27,6 +27,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/portfolio/voice-of-customer"
     },
     {
@@ -49,6 +50,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/portfolio/process-automation"
     },
     {
@@ -71,6 +73,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/portfolio/smart-customer-insights"
     },
     {
@@ -93,6 +96,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/portfolio/ai-claims-assistant"
     },
     {
@@ -115,6 +119,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/portfolio/paperless-operations"
     }
   ],

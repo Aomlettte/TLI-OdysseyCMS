@@ -14,6 +14,9 @@
 --     Discover › News/Vlog/Story/Knowledge)
 --     Editor picks come first by position; empty positions are filled with the
 --     latest items of the slot's section that were not already picked.
+--     A picked webtoon episode stands for its series: it is shown as the
+--     series' newest published episode, so the "New! Episode" card updates
+--     itself when an episode is published.
 -- ─────────────────────────────────────────────────────────────────────────────
 \set slot 'home.discover'
 WITH s AS (
@@ -21,7 +24,10 @@ WITH s AS (
 ), picked AS (
   SELECT 0 AS src, fi.position AS pos, c.*
   FROM featured_item fi
-  JOIN v_card c ON c.id = coalesce(fi.post_id, fi.webtoon_episode_id)
+  JOIN v_card c ON c.id = coalesce(fi.post_id, (
+    SELECT l.id FROM webtoon_episode e
+    JOIN v_webtoon_episode_public l ON l.series_id = e.series_id AND l.is_latest
+    WHERE e.id = fi.webtoon_episode_id))
   WHERE fi.slot_key = :'slot'
 ), fallback AS (
   SELECT 1 AS src, NULL::int AS pos, c.*

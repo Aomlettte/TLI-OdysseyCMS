@@ -19,6 +19,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/news-update/utility-green-tariff-ugt1"
   },
   {
@@ -41,6 +42,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/news-update/thai-life-bdms-partnership"
   },
   {
@@ -63,6 +65,7 @@
     "linkUrl": null,
     "likeCount": null,
     "isNew": false,
+    "episodeNumber": null,
     "href": "/discover/news-update/unfading-love-wins-5-awards"
   }
 ]

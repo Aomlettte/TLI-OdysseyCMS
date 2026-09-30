@@ -24,6 +24,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/knowledge/the-power-of-small-starts"
     },
     {
@@ -46,6 +47,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/knowledge/the-future-is-human"
     },
     {
@@ -68,6 +70,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/news-update/ai-adventurist-2026"
     }
   ]

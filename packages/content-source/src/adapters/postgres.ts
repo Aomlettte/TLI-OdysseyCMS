@@ -103,7 +103,12 @@ export class PostgresSource implements ContentReader {
       ), picked AS (
         SELECT 0 AS src, fi.position AS pos, c.*
         FROM featured_item fi
-        JOIN v_card c ON c.id = coalesce(fi.post_id, fi.webtoon_episode_id)
+        -- A picked episode stands for its series: the card is always the
+        -- newest published episode, so "New! Episode" never goes stale.
+        JOIN v_card c ON c.id = coalesce(fi.post_id, (
+          SELECT l.id FROM webtoon_episode e
+          JOIN v_webtoon_episode_public l ON l.series_id = e.series_id AND l.is_latest
+          WHERE e.id = fi.webtoon_episode_id))
         WHERE fi.slot_key = ${key}
       ), fallback AS (
         SELECT 1 AS src, NULL::int AS pos, c.*

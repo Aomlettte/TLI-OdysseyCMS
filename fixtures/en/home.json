@@ -20,17 +20,18 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/news-update/ai-adventurist-2026"
     },
     {
       "kind": "webtoon_episode",
-      "slug": "the-boo-buddies-ep-17",
+      "slug": "the-boo-buddies-ep-20",
       "format": "webtoon_episode",
-      "title": "ข้อมูลมีค่า อย่าปล่อยให้รั่วไหล",
-      "preview": "ข้อมูลมีค่า อย่าปล่อยให้รั่วไหล",
+      "title": "คาร์บอน คาใจ",
+      "preview": null,
       "interviewee": null,
       "label": "Knowledge",
-      "publishAt": "2026-07-18T02:00:00.000Z",
+      "publishAt": "2026-08-08T02:00:00.000Z",
       "cover": {
         "id": "2fbfc5b3-b0c2-c955-2673-92c4b1a89123",
         "url": "/media/sample/boo-buddies-ep17.jpg",
@@ -39,10 +40,11 @@
         "alt": "The Boo Buddies New Episode"
       },
       "hasPlayIcon": false,
-      "linkUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-17",
+      "linkUrl": "https://www.webtoons.com/example/the-boo-buddies/ep-20",
       "likeCount": null,
-      "isNew": false,
-      "href": "https://www.webtoons.com/example/the-boo-buddies/ep-17"
+      "isNew": true,
+      "episodeNumber": 20,
+      "href": "https://www.webtoons.com/example/the-boo-buddies/ep-20"
     },
     {
       "kind": "post",
@@ -67,6 +69,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/story/shaping-the-future-with-ai"
     }
   ],
@@ -91,6 +94,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/innovation-project/cleara"
     },
     {
@@ -113,6 +117,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/innovation-project/ai-platform"
     },
     {
@@ -135,6 +140,7 @@
       "linkUrl": null,
       "likeCount": null,
       "isNew": false,
+      "episodeNumber": null,
       "href": "/discover/innovation-project/athena"
     }
   ],
