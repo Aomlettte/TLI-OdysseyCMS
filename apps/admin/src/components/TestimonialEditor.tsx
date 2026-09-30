@@ -13,6 +13,7 @@ import { MediaPicker } from "./MediaPicker";
 import { Alert } from "./Alert";
 import { StatusTag } from "./StatusTag";
 import { ConfirmButton } from "./ConfirmButton";
+import { DRAFT_ONLY_NOTE, LIVE_LOCKED_NOTE, useCanPublish } from "./RoleContext";
 import { notify } from "@/lib/toast";
 
 /**
@@ -32,6 +33,8 @@ export function TestimonialEditor({
   const router = useRouter();
   const [editing, setEditing] = useState<Testimonial | "new" | null>(null);
   const [pending, start] = useTransition();
+  // The order is the carousel on the site, live the moment it changes.
+  const canPublish = useCanPublish();
   const known = new Map(media.map((item) => [item.id, item]));
 
   function move(index: number, by: number) {
@@ -83,8 +86,8 @@ export function TestimonialEditor({
                 <span className="muted quote-preview">{item.quoteTh}</span>
                 <StatusTag status={item.status} />
                 <span className="slot-actions">
-                  <button type="button" disabled={index === 0 || pending} onClick={() => move(index, -1)}>↑</button>
-                  <button type="button" disabled={index === items.length - 1 || pending} onClick={() => move(index, 1)}>↓</button>
+                  <button type="button" disabled={!canPublish || index === 0 || pending} onClick={() => move(index, -1)}>↑</button>
+                  <button type="button" disabled={!canPublish || index === items.length - 1 || pending} onClick={() => move(index, 1)}>↓</button>
                   <button type="button" onClick={() => setEditing(item)}>แก้ไข</button>
                 </span>
               </li>
@@ -123,6 +126,8 @@ function TestimonialForm({
   const [accentColor, setAccentColor] = useState(item?.accentColor ?? "");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const canPublish = useCanPublish();
+  const locked = !canPublish && item?.status === "published";
 
   function save(publish: boolean) {
     setError(null);
@@ -204,10 +209,13 @@ function TestimonialForm({
             </Alert>
           )}
 
+          {!canPublish && <p className="muted" style={{ margin: 0 }}>{locked ? LIVE_LOCKED_NOTE : DRAFT_ONLY_NOTE}</p>}
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="button" onClick={() => save(false)} disabled={pending}>บันทึกร่าง</button>
-            <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
-            {item && (
+            <button type="button" onClick={() => save(false)} disabled={pending || locked}>บันทึกร่าง</button>
+            {canPublish && (
+              <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
+            )}
+            {item && !locked && (
               <ConfirmButton
                 title={`ลบคำพูดของ ${item.personNameTh}?`}
                 message="คำพูดนี้จะหายจากหน้าแรก"

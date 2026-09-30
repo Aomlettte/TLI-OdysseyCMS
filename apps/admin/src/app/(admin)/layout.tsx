@@ -3,6 +3,7 @@ import { requireUser } from "@/server/auth";
 import { redirect } from "next/navigation";
 import { NavLink } from "@/components/NavLink";
 import { Toaster } from "@/components/Toaster";
+import { RoleProvider } from "@/components/RoleContext";
 
 /** Every page below this layout is behind a real session check, not just the cookie gate. */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -47,7 +48,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <button type="submit" className="ghost-invert">ออกจากระบบ</button>
         </form>
       </aside>
-      <main className="main">{children}</main>
+      <main className="main">
+        <RoleProvider role={user.role}>{children}</RoleProvider>
+      </main>
       <Toaster />
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireRole, requireUser, type AdminRole } from "./auth";
+import { NO_WRITE, canWrite, denyChange } from "./permissions";
 import { createUser, resetPassword, updateUser, type UserResult } from "./users";
 import { deleteMedia, listMedia, listMediaPage, updateMediaAlt, type DeleteResult, type MediaItem } from "./media";
 import { deletePost, savePost } from "./posts";
@@ -45,6 +46,7 @@ import { youTubeCover, type YouTubeCoverResult } from "./youtube";
  *
  * Each one re-checks the session: a server action is a public endpoint, and the
  * page having rendered is not proof that the request that follows is allowed.
+ * What each role may change is `permissions.ts`.
  */
 
 /** The picker's grid: one page, and the total for the pager. */
@@ -60,7 +62,8 @@ export async function searchMediaAction(query: string): Promise<MediaItem[]> {
 
 export async function savePostAction(input: PostInput, action: SaveAction): Promise<SaveResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, errors: { _: "role viewer แก้ไขไม่ได้" } };
+  const denied = await denyChange(user, { publishes: action !== "draft", table: "post", id: input.id });
+  if (denied) return { ok: false, errors: { _: denied } };
 
   const result = await savePost(input, action, user.id);
   if (result.ok) revalidatePath("/posts");
@@ -70,7 +73,7 @@ export async function savePostAction(input: PostInput, action: SaveAction): Prom
 /** The video's thumbnail from YouTube, stored in the library as a cover. */
 export async function youTubeCoverAction(videoUrl: string): Promise<YouTubeCoverResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, error: "role viewer แก้ไขไม่ได้" };
+  if (!canWrite(user.role)) return { ok: false, error: NO_WRITE };
   const result = await youTubeCover(videoUrl, user.id);
   if (result.ok && !result.reused) revalidatePath("/media");
   return result;
@@ -79,7 +82,7 @@ export async function youTubeCoverAction(videoUrl: string): Promise<YouTubeCover
 /** A TikTok clip's cover (stored in the library) and caption, via oEmbed. */
 export async function tikTokClipAction(url: string): Promise<TikTokClipResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, error: "role viewer แก้ไขไม่ได้" };
+  if (!canWrite(user.role)) return { ok: false, error: NO_WRITE };
   const result = await tikTokClip(url, user.id);
   if (result.ok && !result.reused) revalidatePath("/media");
   return result;
@@ -87,20 +90,22 @@ export async function tikTokClipAction(url: string): Promise<TikTokClipResult> {
 
 export async function deletePostAction(id: string): Promise<void> {
   const user = await requireUser();
-  if (user.role === "viewer") throw new Error("role viewer ลบไม่ได้");
+  const denied = await denyChange(user, { publishes: false, table: "post", id });
+  if (denied) throw new Error(denied);
   await deletePost(id, user.id);
   revalidatePath("/posts");
 }
 
 export async function updateMediaAltAction(id: string, altTh: string, altEn: string): Promise<void> {
-  await requireUser();
+  const user = await requireUser();
+  if (!canWrite(user.role)) throw new Error(NO_WRITE);
   await updateMediaAlt(id, altTh, altEn);
   revalidatePath("/media");
 }
 
 export async function deleteMediaAction(id: string): Promise<DeleteResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, usage: [] };
+  if (!canWrite(user.role)) return { ok: false, usage: [] };
   const result = await deleteMedia(id);
   if (result.ok) revalidatePath("/media");
   return result;
@@ -116,7 +121,9 @@ export async function setSlotItemsAction(
   picks: { postId: string | null; episodeId: string | null }[],
 ): Promise<SlotSaveResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, error: "role viewer แก้ไขไม่ได้" };
+  // A slot has no draft: every change is on the home page at once.
+  const denied = await denyChange(user, { publishes: true });
+  if (denied) return { ok: false, error: denied };
 
   const result = await setSlotItems(slotKey, picks, user.id);
   if (result.ok) revalidatePath("/slots");
@@ -145,7 +152,8 @@ export async function saveAuthorAction(input: AuthorInput): Promise<TaxonomyResu
 
 export async function saveEpisodeAction(input: EpisodeInput): Promise<WebtoonResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, error: "role viewer แก้ไขไม่ได้" };
+  const denied = await denyChange(user, { publishes: input.publish, table: "webtoon_episode", id: input.id });
+  if (denied) return { ok: false, error: denied };
   const result = await saveEpisode(input, user.id);
   if (result.ok) revalidatePath("/webtoon");
   return result;
@@ -153,14 +161,16 @@ export async function saveEpisodeAction(input: EpisodeInput): Promise<WebtoonRes
 
 export async function deleteEpisodeAction(id: string): Promise<void> {
   const user = await requireUser();
-  if (user.role === "viewer") throw new Error("role viewer ลบไม่ได้");
+  const denied = await denyChange(user, { publishes: false, table: "webtoon_episode", id });
+  if (denied) throw new Error(denied);
   await deleteEpisode(id, user.id);
   revalidatePath("/webtoon");
 }
 
 export async function saveSeriesAction(input: SeriesInput): Promise<WebtoonResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, error: "role viewer แก้ไขไม่ได้" };
+  const denied = await denyChange(user, { publishes: input.publish, table: "webtoon_series", id: input.id });
+  if (denied) return { ok: false, error: denied };
   const result = await saveSeries(input, user.id);
   if (result.ok) revalidatePath("/webtoon");
   return result;
@@ -168,7 +178,8 @@ export async function saveSeriesAction(input: SeriesInput): Promise<WebtoonResul
 
 export async function saveTestimonialAction(input: TestimonialInput): Promise<TestimonialResult> {
   const user = await requireUser();
-  if (user.role === "viewer") return { ok: false, error: "role viewer แก้ไขไม่ได้" };
+  const denied = await denyChange(user, { publishes: input.publish, table: "testimonial", id: input.id });
+  if (denied) return { ok: false, error: denied };
   const result = await saveTestimonial(input, user.id);
   if (result.ok) revalidatePath("/testimonials");
   return result;
@@ -176,14 +187,17 @@ export async function saveTestimonialAction(input: TestimonialInput): Promise<Te
 
 export async function reorderTestimonialsAction(ids: string[]): Promise<void> {
   const user = await requireUser();
-  if (user.role === "viewer") throw new Error("role viewer แก้ไขไม่ได้");
+  // The order is the carousel on the site; there is no draft of it.
+  const denied = await denyChange(user, { publishes: true });
+  if (denied) throw new Error(denied);
   await reorderTestimonials(ids, user.id);
   revalidatePath("/testimonials");
 }
 
 export async function deleteTestimonialAction(id: string): Promise<void> {
   const user = await requireUser();
-  if (user.role === "viewer") throw new Error("role viewer ลบไม่ได้");
+  const denied = await denyChange(user, { publishes: false, table: "testimonial", id });
+  if (denied) throw new Error(denied);
   await deleteTestimonial(id, user.id);
   revalidatePath("/testimonials");
 }

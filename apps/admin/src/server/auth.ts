@@ -22,7 +22,7 @@ import { SESSION_HOURS } from "./security";
 
 export { SESSION_COOKIE };
 
-export type AdminRole = "admin" | "editor" | "viewer";
+export type AdminRole = "admin" | "publisher" | "editor" | "viewer";
 export type AdminUser = { id: string; email: string; displayName: string; role: AdminRole };
 
 type Payload = { sub: string; exp: number };
@@ -116,6 +116,3 @@ export async function requireRole(...roles: AdminRole[]): Promise<AdminUser> {
   return user;
 }
 
-export function canWrite(user: AdminUser): boolean {
-  return user.role === "admin" || user.role === "editor";
-}

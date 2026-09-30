@@ -36,7 +36,7 @@ CREATE TYPE post_format AS ENUM (
 );
 
 CREATE TYPE media_kind  AS ENUM ('image', 'video', 'file');
-CREATE TYPE admin_role  AS ENUM ('admin', 'editor', 'viewer');
+CREATE TYPE admin_role  AS ENUM ('admin', 'publisher', 'editor', 'viewer');
 
 -- -----------------------------------------------------------------------------
 -- 1. Validation helpers (used by CHECK constraints)
@@ -105,7 +105,7 @@ CREATE TABLE admin_user (
   updated_at     timestamptz NOT NULL DEFAULT now()
 );
 COMMENT ON TABLE admin_user IS 'People who log into the back office: identity + role only. Their password lives in admin_credential, so SSO can replace it later without touching this table.';
-COMMENT ON COLUMN admin_user.role IS 'admin = everything incl. users & taxonomy; editor = create/edit/publish content & media; viewer = read-only preview.';
+COMMENT ON COLUMN admin_user.role IS 'admin = everything incl. users & taxonomy; publisher = create/edit/publish/take down content, curate slots; editor = drafts only, never a published row; viewer = read-only preview.';
 
 -- One password per person. Kept apart from admin_user so identity and the way
 -- someone proves it stay separate: SSO later would drop this table, not change

@@ -1680,6 +1680,7 @@ button.dtp-done { margin-left: auto; min-height: 36px; }
   box-shadow: 0 -8px 8px -4px var(--ds-color-shadow-01), 0 -4px 6px -4px var(--ds-color-shadow-01);
 }
 .sticky-actions-group { display: flex; gap: var(--ds-sticky-container-sizing-gap-vertical-button-group); margin-left: auto; }
+.sticky-actions-note { align-self: center; font-size: 14px; }
 .sticky-actions button { min-width: 120px; }
 @media (max-width: 860px) { .sticky-actions { margin: 24px -16px -48px; } }
 

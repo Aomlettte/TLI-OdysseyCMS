@@ -23,11 +23,13 @@ import { Dropdown } from "./Dropdown";
  */
 const ROLES: { value: AdminRole; label: string }[] = [
   { value: "admin", label: "Admin — ทุกอย่าง รวมถึง Settings" },
-  { value: "editor", label: "Editor — สร้าง แก้ เผยแพร่เนื้อหา" },
+  { value: "publisher", label: "Publisher — แก้ เผยแพร่ เอาลง จัด slot" },
+  { value: "editor", label: "Editor — เขียนร่าง (เผยแพร่ไม่ได้)" },
   { value: "viewer", label: "Viewer — ดูอย่างเดียว" },
 ];
 const ROLE_SHORT: Record<AdminRole, string> = {
   admin: "Admin",
+  publisher: "Publisher",
   editor: "Editor",
   viewer: "Viewer",
 };

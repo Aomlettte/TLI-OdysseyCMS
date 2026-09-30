@@ -104,6 +104,11 @@ Needs Node 22, pnpm, Docker.
   domain after the "@"); on Vercel an unset value refuses every login rather
   than allowing any domain. 5 wrong passwords lock an account 15 minutes; a
   reset lifts it. The logic is `server/credentials.ts` and `server/users.ts`.
+- Roles: admin (everything) › publisher (publish, take down, curate slots,
+  edit live rows) › editor (drafts only — never a row that is published,
+  since saving one keeps it live) › viewer. The rule is
+  `apps/admin/src/server/permissions.ts`, called by every server action;
+  `RoleProvider` only hides the buttons.
 - Hiding a nav link is not a permission check. Admin-only pages call
   `requireRole("admin")` themselves.
 - Never `INSERT` into `slug_redirect`: the `post_slug_history` trigger owns it,

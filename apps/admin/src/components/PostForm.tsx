@@ -15,6 +15,7 @@ import { formatLabel } from "@/lib/labels";
 import { Alert } from "./Alert";
 import { StatusTag } from "./StatusTag";
 import { ConfirmButton } from "./ConfirmButton";
+import { DRAFT_ONLY_NOTE, LIVE_LOCKED_NOTE, useCanPublish } from "./RoleContext";
 import { DateTimePicker } from "./DateTimePicker";
 
 /**
@@ -60,6 +61,9 @@ export function PostForm({
   const [locale, setLocale] = useState<"th" | "en">("th");
   const [saved, setSaved] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  // An editor saves drafts; a live post (published or scheduled) is a publisher's.
+  const canPublish = useCanPublish();
+  const locked = !canPublish && status === "published";
 
   const known = useMemo(() => new Map(media.map((item) => [item.id, item])), [media]);
   const category = categories.find((option) => option.id === value.categoryId);
@@ -397,7 +401,7 @@ export function PostForm({
 
       {/* DS sticky_container: the form's actions stay in reach at the bottom of the page. */}
       <div className="sticky-actions" role="toolbar" aria-label="การกระทำของโพสต์">
-          {value.id && (
+          {value.id && !locked && (
             <ConfirmButton
                 title="ลบโพสต์นี้?"
                 message="ซ่อนจากทุกที่ แต่ประวัติการแก้ไขยังอยู่"
@@ -414,11 +418,14 @@ export function PostForm({
               </ConfirmButton>
           )}
         <div className="sticky-actions-group">
-          <button type="button" onClick={() => submit("draft")} disabled={pending}>
+          {!canPublish && (
+            <span className="muted sticky-actions-note">{locked ? LIVE_LOCKED_NOTE : DRAFT_ONLY_NOTE}</span>
+          )}
+          <button type="button" onClick={() => submit("draft")} disabled={pending || locked}>
             <span className="btn-icon" style={{ ["--glyph" as string]: "url(/brand/ic/floppy-disk.svg)" }} aria-hidden />
             บันทึก
           </button>
-          {status === "published" ? (
+          {!canPublish ? null : status === "published" ? (
             <ConfirmButton
               className=""
               title="เอาโพสต์นี้ลงจากหน้าเว็บ?"

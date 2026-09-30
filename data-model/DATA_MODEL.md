@@ -180,7 +180,7 @@ L-text = `{"th": string, "en"?: string}` ส่วน L-blocks = `{"th": Block[]
 | `testimonial` | การ์ดคนใน Home: ชื่อ, ทีม, คำพูด, รูป, สีพื้นหลังรูป (`accent_color`) |
 | `featured_slot` | รายการ "ช่องที่ editor เลือกของขึ้นได้" dev เป็นคนกำหนด ดูหัวข้อ 6 |
 | `featured_item` | ของที่ editor วางในแต่ละช่อง (post หรือ webtoon episode) |
-| `admin_user` | คนที่เข้าหลังบ้านและ role (admin / editor / viewer) เก็บแค่ตัวตนกับสิทธิ์ |
+| `admin_user` | คนที่เข้าหลังบ้านและ role (admin / publisher / editor / viewer) เก็บแค่ตัวตนกับสิทธิ์ |
 | `admin_credential` | รหัสผ่านของแต่ละคน เก็บเป็นแฮช scrypt ไม่ใช่ตัวรหัส admin ตั้ง/รีเซ็ตในหน้า Settings › ผู้ใช้งาน นับครั้งใส่ผิดและเวลาล็อก ไม่มีแถว = เข้าด้วยรหัสไม่ได้ ถ้าวันหน้าใช้ SSO ก็เลิกใช้ตารางนี้ได้โดยไม่แตะ `admin_user` |
 | `content_revision` | snapshot ทุกครั้งที่บันทึก ใช้ดูประวัติและย้อนกลับ API เป็นคนเขียนลงตารางนี้ |
 | `slug_redirect` | slug เก่าของโพสต์ที่เคย publish แล้ว trigger เป็นคนเขียน ไม่ต้องมีหน้าจอหลังบ้าน (ดูหัวข้อ 6.1) |
@@ -331,6 +331,7 @@ L-text = `{"th": string, "en"?: string}` ส่วน L-blocks = `{"th": Block[]
 | 24 ก.ย. | Slug redirect | **ใช้วิธีตามหัวข้อ 6.1** | เพิ่มตาราง `slug_redirect`, trigger `post_slug_history` และ query Q9 |
 | 30 ก.ย. | Webtoon ตอนที่ 0 | **มี EP.0 (ตอนแนะนำตัวละคร)** | `webtoon_episode.episode_number` เปลี่ยนเป็น `>= 0` |
 | 1 ต.ค. | Login หลังบ้าน | **รหัสผ่านรายคน admin เป็นคนแจก ไม่มีระบบลืมรหัส (admin รีเซ็ตให้) รับเฉพาะ @thailife.com** | เพิ่มตาราง `admin_credential` (additive) เลิกใช้รหัสกลาง `ADMIN_PASSWORD` |
+| 1 ต.ค. | Role publisher | **Editor เขียนร่างได้อย่างเดียว Publisher เป็นคนเผยแพร่/เอาลง/จัด slot** | `admin_role` เพิ่มค่า `publisher` (additive) กฎอยู่ที่ `apps/admin/src/server/permissions.ts` |
 
 **Migration v0.1 → v0.2** (ถ้ามีฐานข้อมูล v0.1 ที่ใส่ข้อมูลจริงไปแล้ว)
 1. สร้าง chip ใน Knowledge ให้ครบทุก tag เดิม

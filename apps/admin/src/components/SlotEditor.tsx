@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { searchSlotCandidatesAction, setSlotItemsAction } from "@/server/actions";
 import type { Slot, SlotPick } from "@/server/slots";
 import { Alert } from "./Alert";
+import { useCanPublish } from "./RoleContext";
 
 /**
  * One curated slot: what an editor has pinned, in order.
@@ -20,6 +21,8 @@ export function SlotEditor({ slot }: { slot: Slot }) {
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  // A slot has no draft: whatever is saved is on the home page at once.
+  const canPublish = useCanPublish();
 
   const dirty = JSON.stringify(items.map(key)) !== JSON.stringify(slot.items.map(key));
 
@@ -64,17 +67,20 @@ export function SlotEditor({ slot }: { slot: Slot }) {
           )}
         </div>
         <div style={{ marginLeft: "auto", display: "flex", gap: 8, alignItems: "center" }}>
-          <button
+          {!canPublish && (
+            <span className="muted" style={{ fontSize: 14 }}>ขึ้นหน้าเว็บทันที · publisher หรือ admin เป็นคนแก้</span>
+          )}
+          {canPublish && <button
             type="button"
             onClick={() => setOpen(true)}
             disabled={items.length >= slot.maxItems}
             title={items.length >= slot.maxItems ? "เต็มแล้ว เอาออกก่อน" : undefined}
           >
             + เลือกเนื้อหา
-          </button>
-          <button type="button" className="primary" onClick={save} disabled={!dirty || pending}>
+          </button>}
+          {canPublish && <button type="button" className="primary" onClick={save} disabled={!dirty || pending}>
             บันทึก
-          </button>
+          </button>}
         </div>
       </header>
 
@@ -116,7 +122,7 @@ export function SlotEditor({ slot }: { slot: Slot }) {
                 {item.episodeId ? " · เว็บตูน" : ""}
                 {item.publishAt ? ` · ${item.publishAt}` : ""}
               </span>
-              <span className="slot-actions">
+              {canPublish && <span className="slot-actions">
                 <button type="button" onClick={() => move(index, -1)} disabled={index === 0}>↑</button>
                 <button type="button" onClick={() => move(index, 1)} disabled={index === items.length - 1}>↓</button>
                 <button
@@ -129,7 +135,7 @@ export function SlotEditor({ slot }: { slot: Slot }) {
                 >
                   เอาออก
                 </button>
-              </span>
+              </span>}
             </li>
           ))}
         </ol>

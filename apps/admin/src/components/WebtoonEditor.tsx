@@ -11,6 +11,7 @@ import { Dropdown } from "./Dropdown";
 import { Alert } from "./Alert";
 import { StatusTag } from "./StatusTag";
 import { ConfirmButton } from "./ConfirmButton";
+import { DRAFT_ONLY_NOTE, LIVE_LOCKED_NOTE, useCanPublish } from "./RoleContext";
 import { notify } from "@/lib/toast";
 import { DateTimePicker } from "./DateTimePicker";
 
@@ -136,6 +137,8 @@ function EpisodeForm({
   const [publishAt, setPublishAt] = useState(episode?.publishAt ?? "");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const canPublish = useCanPublish();
+  const locked = !canPublish && episode?.status === "published";
 
   function save(publish: boolean) {
     setError(null);
@@ -223,10 +226,13 @@ function EpisodeForm({
             </Alert>
           )}
 
+          {!canPublish && <p className="muted" style={{ margin: 0 }}>{locked ? LIVE_LOCKED_NOTE : DRAFT_ONLY_NOTE}</p>}
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="button" onClick={() => save(false)} disabled={pending}>บันทึกร่าง</button>
-            <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
-            {episode && (
+            <button type="button" onClick={() => save(false)} disabled={pending || locked}>บันทึกร่าง</button>
+            {canPublish && (
+              <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
+            )}
+            {episode && !locked && (
               <ConfirmButton
                 title={`ลบตอนที่ ${episode.number}?`}
                 message="ลบตอนนี้ออกจากซีรีส์ หน้าเว็บจะไม่แสดงอีก"
@@ -272,6 +278,8 @@ function SeriesForm({
   const [categoryId, setCategoryId] = useState(series?.categoryId ?? "");
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
+  const canPublish = useCanPublish();
+  const locked = !canPublish && series?.status === "published";
 
   function save(publish: boolean) {
     setError(null);
@@ -350,9 +358,12 @@ function SeriesForm({
             </Alert>
           )}
 
+          {!canPublish && <p className="muted" style={{ margin: 0 }}>{locked ? LIVE_LOCKED_NOTE : DRAFT_ONLY_NOTE}</p>}
           <div style={{ display: "flex", gap: 8 }}>
-            <button type="button" onClick={() => save(false)} disabled={pending}>บันทึกร่าง</button>
-            <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
+            <button type="button" onClick={() => save(false)} disabled={pending || locked}>บันทึกร่าง</button>
+            {canPublish && (
+              <button type="button" className="primary" onClick={() => save(true)} disabled={pending}>เผยแพร่</button>
+            )}
           </div>
         </div>
       </div>
