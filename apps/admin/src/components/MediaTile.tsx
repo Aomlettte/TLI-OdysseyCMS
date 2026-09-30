@@ -3,7 +3,9 @@ import type { MediaItem } from "@/server/media";
 /**
  * One picture in a media grid: a square frame the whole picture fits inside
  * (contain, not crop — so its real shape shows), its pixel size and
- * orientation in a corner badge, the filename under it.
+ * orientation in a corner badge, the filename under it — cut short, and
+ * written out in full on hover or focus. No `title`: the browser's tooltip
+ * stays put while the grid scrolls, so it ends up over another picture.
  */
 export function MediaTile({ item, onClick, selected }: { item: MediaItem; onClick?: () => void; selected?: boolean }) {
   const size = item.width && item.height ? `${item.width}×${item.height}` : null;
@@ -21,7 +23,6 @@ export function MediaTile({ item, onClick, selected }: { item: MediaItem; onClic
       className="media-tile"
       aria-pressed={selected}
       onClick={onClick}
-      title={`${item.filename}${size ? ` · ${size}` : ""}`}
     >
       <span className="media-tile-frame">
         {item.kind === "image" ? (
@@ -37,7 +38,9 @@ export function MediaTile({ item, onClick, selected }: { item: MediaItem; onClic
           </span>
         )}
       </span>
-      <span className="media-tile-name">{item.filename}</span>
+      <span className="media-tile-name" data-full={item.filename}>
+        {item.filename}
+      </span>
     </button>
   );
 }
