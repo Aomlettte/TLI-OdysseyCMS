@@ -17,8 +17,8 @@ import {
   cardToProject,
   cardToVlogClip,
   cardsToPosts,
+  detailToPostFull,
   seriesToEpisodes,
-  toMedia,
   toTestimonial,
 } from "./from-bff";
 import { booBuddies } from "./boo-buddies-data";
@@ -157,35 +157,7 @@ export async function getSectionPage(
 
 export async function getPost(section: string, slug: string): Promise<PostFull | undefined> {
   const [post, related] = await Promise.all([bff.post(slug, section), bff.related(slug)]);
-  const cover = toMedia(post.cover, post.title);
-  if (!cover) return undefined;
-
-  return {
-    slug: post.slug,
-    format: post.format,
-    category: post.section.slug,
-    section: post.section,
-    label: post.label,
-    title: post.title,
-    excerpt: post.preview ?? "",
-    publishedAt: post.publishAt.slice(0, 10),
-    cover,
-    href: post.href,
-    body: post.body,
-    gallery: post.gallery.flatMap((ref) => {
-      const media = toMedia(ref);
-      return media ? [media] : [];
-    }),
-    tags: post.tags,
-    author: post.author
-      ? { name: post.author.name, avatar: toMedia(post.author.avatar) }
-      : null,
-    viewCount: post.viewCount,
-    ...(post.videoUrl ? { videoUrl: post.videoUrl } : {}),
-    interviewee: post.interviewee,
-    seo: post.seo,
-    related: cardsToPosts(related, post.section.slug),
-  };
+  return detailToPostFull(post, related) ?? undefined;
 }
 
 export async function listPosts(section?: string): Promise<Post[]> {

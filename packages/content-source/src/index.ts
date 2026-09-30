@@ -11,7 +11,8 @@
  */
 export type { ContentReader, PostResolution, SectionQuery, WebtoonQuery, LocaleOptions } from "./reader";
 export { NotImplementedError, SectionNotFound } from "./reader";
-export { pickLocale, toMediaRef, postHref } from "./localized";
+export { pickLocale, toMediaRef, mediaOf, postHref } from "./localized";
+export { toBody, bodyMediaIds } from "./adapters/body";
 export type { LocalizedText, MediaRow, MediaMap } from "./localized";
 
 export { createContentReader, type ContentSourceEnv } from "./factory";

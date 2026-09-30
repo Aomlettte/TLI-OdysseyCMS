@@ -2231,3 +2231,80 @@ button.file-upload-btn {
 .reveal-box dt { color: var(--muted); }
 .reveal-box dd { margin: 0; word-break: break-all; }
 .reveal-password { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 20px; letter-spacing: 0.04em; }
+
+/* -------------------------------------------------------- preview modal ---- */
+
+/* PreviewModal: the site's /preview framed full screen, desktop or phone. */
+.preview-modal {
+  width: calc(100vw - 32px);
+  max-width: none;
+  height: calc(100dvh - 32px);
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ds-color-neutral-bg-darker);
+  box-shadow: var(--ds-shadow-lv4);
+}
+.preview-modal[open] { display: flex; flex-direction: column; animation: alert-in 0.16s ease-out; }
+.preview-modal::backdrop { background: rgb(3 8 25 / 70%); backdrop-filter: blur(3px); }
+.preview-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 12px 16px 12px 24px;
+  background: var(--ds-modal-modal-confirm-color-bg-color);
+  border-bottom: 1px solid var(--ds-color-neutral-border-primary, #d1d9dd);
+}
+.preview-bar .tabs { margin: 0; }
+.preview-bar-title { flex: 1; min-width: 220px; display: flex; flex-direction: column; }
+.preview-bar-title h2 { margin: 0; font-size: var(--ds-heading-s-font-size); line-height: var(--ds-heading-s-line-height); }
+.preview-bar-title .muted { font-size: 14px; }
+.preview-error { padding: 16px 24px 0; }
+.preview-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.preview-screen { transform-origin: top left; background: #fff; }
+.preview-screen iframe, .preview-phone iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.preview-stage[data-device="mobile"] { display: grid; place-items: center; padding: 24px; overflow: auto; }
+.preview-phone {
+  width: 390px;
+  height: min(844px, 100%);
+  padding: 10px;
+  border-radius: 44px;
+  background: #0b0f22;
+  box-shadow: 0 24px 48px rgb(3 8 25 / 30%), inset 0 0 0 2px rgb(255 255 255 / 12%);
+}
+.preview-phone iframe { border-radius: 34px; clip-path: inset(0 round 34px); }
+.preview-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  background: var(--ds-color-neutral-bg-darker);
+  color: var(--muted);
+}
+/* DS loading: four dots in the Odyssey blue ramp. */
+.loading-dots { display: flex; gap: 8px; }
+.loading-dots i { width: 12px; height: 12px; border-radius: 50%; animation: loading-dot 1s ease-in-out infinite; }
+.loading-dots i:nth-child(1) { background: var(--ds-loading-color-dot-1); }
+.loading-dots i:nth-child(2) { background: var(--ds-loading-color-dot-2); animation-delay: 0.12s; }
+.loading-dots i:nth-child(3) { background: var(--ds-loading-color-dot-3); animation-delay: 0.24s; }
+.loading-dots i:nth-child(4) { background: var(--ds-loading-color-dot-4); animation-delay: 0.36s; }
+@keyframes loading-dot { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .loading-dots i { animation: none; } }
+@media (max-width: 640px) {
+  .preview-modal { width: 100vw; height: 100dvh; border-radius: 0; }
+  .preview-bar { padding: 12px 16px; }
+  .preview-stage[data-device="mobile"] { padding: 0; }
+  .preview-phone { width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; }
+  .preview-phone iframe { border-radius: 0; }
+}

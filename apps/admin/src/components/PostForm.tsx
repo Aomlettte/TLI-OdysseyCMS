@@ -16,6 +16,7 @@ import { Alert } from "./Alert";
 import { notify } from "@/lib/toast";
 import { StatusTag } from "./StatusTag";
 import { ConfirmButton } from "./ConfirmButton";
+import { PreviewModal } from "./PreviewModal";
 import { DRAFT_ONLY_NOTE, LIVE_LOCKED_NOTE, useCanPublish } from "./RoleContext";
 import { DateTimePicker } from "./DateTimePicker";
 
@@ -61,6 +62,7 @@ export function PostForm({
   const [errors, setErrors] = useState<FieldErrors>({});
   const [locale, setLocale] = useState<"th" | "en">("th");
   const [pending, start] = useTransition();
+  const [previewing, setPreviewing] = useState(false);
   // An editor saves drafts; a live post (published or scheduled) is a publisher's.
   const canPublish = useCanPublish();
   const locked = !canPublish && status === "published";
@@ -119,10 +121,15 @@ export function PostForm({
         <h2>{value.id ? "แก้ไขโพสต์" : "สร้างโพสต์"}</h2>
         <StatusTag status={status} />
         <div style={{ marginLeft: "auto", display: "flex", gap: 8 }}>
-          {publicHref && (
+          <button type="button" onClick={() => setPreviewing(true)}>
+            <span className="btn-icon" style={{ ["--glyph" as string]: "url(/brand/ic/eye.svg)" }} aria-hidden />
+            ดูตัวอย่าง
+          </button>
+          {/* Only a published post has a page to go to; a draft's link is a 404. */}
+          {publicHref && status === "published" && (
             <a href={publicHref} target="_blank" rel="noreferrer">
               <button type="button">
-                ดูหน้าจริง
+                ไปยังเนื้อหานี้
                 <span className="ext-icon" aria-hidden />
                 <span className="sr-only">(เปิดในแท็บใหม่)</span>
               </button>
@@ -130,6 +137,9 @@ export function PostForm({
           )}
         </div>
       </header>
+      {previewing && (
+        <PreviewModal value={value} webBaseUrl={webBaseUrl} onClose={() => setPreviewing(false)} />
+      )}
 
       {/* One summary above the form; each field still shows its own message beside it. */}
       {errors["_"] ? (

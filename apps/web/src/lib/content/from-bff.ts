@@ -1,10 +1,11 @@
-import type { Card, MediaRef, Testimonial as ApiTestimonial, WebtoonSeries } from "@odyssey/contract";
+import type { Card, MediaRef, PostDetail, Testimonial as ApiTestimonial, WebtoonSeries } from "@odyssey/contract";
 import type {
   AvatarTone,
   ImageCrop,
   Media,
   PortfolioItem,
   Post,
+  PostFull,
   Project,
   Testimonial,
   VlogClip,
@@ -60,6 +61,43 @@ export function cardToPost(card: Card, section: string): Post | null {
 
 export const cardsToPosts = (cards: Card[], section: string): Post[] =>
   cards.map((card) => cardToPost(card, section)).filter((post): post is Post => post !== null);
+
+/**
+ * A post as the detail page shows it. Shared by the page and the back office's
+ * preview, so the preview cannot drift from what gets published. `cover`
+ * stands in when the post has none (only a draft can: publishing needs one).
+ */
+export function detailToPostFull(
+  post: PostDetail,
+  related: Card[],
+  cover: Media | null = toMedia(post.cover, post.title),
+): PostFull | null {
+  if (!cover) return null;
+  return {
+    slug: post.slug,
+    format: post.format,
+    category: post.section.slug,
+    section: post.section,
+    label: post.label,
+    title: post.title,
+    excerpt: post.preview ?? "",
+    publishedAt: day(post.publishAt),
+    cover,
+    href: post.href,
+    body: post.body,
+    gallery: post.gallery.flatMap((ref) => {
+      const media = toMedia(ref);
+      return media ? [media] : [];
+    }),
+    tags: post.tags,
+    author: post.author ? { name: post.author.name, avatar: toMedia(post.author.avatar) } : null,
+    viewCount: post.viewCount,
+    ...(post.videoUrl ? { videoUrl: post.videoUrl } : {}),
+    interviewee: post.interviewee,
+    seo: post.seo,
+    related: cardsToPosts(related, post.section.slug),
+  };
+}
 
 export function cardToVlogClip(card: Card): VlogClip | null {
   const thumb = toMedia(card.cover, card.title);

@@ -38,6 +38,8 @@ import {
   type SlotSaveResult,
 } from "./slots";
 import type { PostInput, SaveAction, SaveResult } from "./types";
+import { buildPreview, type PreviewResult } from "./preview";
+import type { Locale } from "@odyssey/contract";
 import { tikTokClip, type TikTokClipResult } from "./tiktok";
 import { youTubeCover, type YouTubeCoverResult } from "./youtube";
 
@@ -68,6 +70,12 @@ export async function savePostAction(input: PostInput, action: SaveAction): Prom
   const result = await savePost(input, action, user.id);
   if (result.ok) revalidatePath("/posts");
   return result;
+}
+
+/** The form as the site would show it, for the preview modal — saved or not. */
+export async function previewPostAction(input: PostInput, locale: Locale): Promise<PreviewResult> {
+  await requireUser();
+  return buildPreview(input, locale);
 }
 
 /** The video's thumbnail from YouTube, stored in the library as a cover. */
