@@ -33,6 +33,8 @@ export function PostCard({
   // Figma cover shape: diagonal cut at the bottom-right, all corners rounded 24px.
   const clipPath = cutCornerPolygon(featured ? "var(--card-cut-l)" : "var(--card-cut-s)");
 
+  const href = postHref(post);
+  const external = /^https?:\/\//.test(href);
   return (
     <article className="group relative flex flex-col gap-(--space-16)">
       <div
@@ -65,9 +67,15 @@ export function PostCard({
         <PostMeta post={post} variant={meta} />
         <div className="flex flex-col gap-(--space-4)">
           <h3 className="type-heading-m line-clamp-2 text-fg">
-            <Link href={postHref(post)} className="after:absolute after:inset-0 hover:text-accent">
+            {/* A webtoon episode (or a vlog's TikTok) lives on another site: new tab. */}
+            <Link
+              href={href}
+              className="after:absolute after:inset-0 hover:text-accent"
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
               {post.isClip && <span className="sr-only">วิดีโอ: </span>}
               {post.title}
+              {external && <span className="sr-only"> (เปิดในแท็บใหม่)</span>}
             </Link>
           </h3>
           <p className="type-body-m line-clamp-2 text-fg-muted">{post.excerpt}</p>
