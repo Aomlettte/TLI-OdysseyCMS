@@ -35,6 +35,7 @@
 @import "../styles/ds/components/table-cell-item.css";
 @import "../styles/ds/components/alert.css";
 @import "../styles/ds/components/toast.css";
+@import "../styles/ds/components/helper.css";
 @import "../styles/ds/components/icon-button.css";
 @import "../styles/ds/components/tertiary-button.css";
 @import "../styles/ds/components/file-upload.css";
@@ -1446,6 +1447,20 @@ button.tool:disabled { background: transparent; color: var(--ds-icon-button-colo
 .small-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .small-modal input[aria-invalid="true"] { border-color: var(--ds-color-error-border-primary); box-shadow: inset 0 0 0 1px var(--ds-color-error-border-primary); }
 .small-modal p { margin: 6px 0 0; }
+/* A form inside a small modal: DS text_field stacks (label, control, helper)
+   with room between them, so each field reads as one unit. */
+.modal-form { display: flex; flex-direction: column; gap: 20px; }
+.modal-form .small-modal-head { margin-bottom: 0; }
+.modal-form .small-modal-actions { margin-top: 8px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+.form-field label { margin: 0; }
+.small-modal .field-helper {
+  margin: 0;
+  font-family: var(--ds-typography-helper-font-family);
+  font-size: var(--ds-typography-helper-font-size);
+  line-height: var(--ds-typography-helper-line-height);
+  color: var(--ds-helper-color-default-text-color);
+}
 /* DS tertiary_button: text only, no frame; .danger.text is the delete trigger. */
 button.text {
   min-width: 0;

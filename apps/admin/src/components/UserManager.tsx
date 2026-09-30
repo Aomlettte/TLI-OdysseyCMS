@@ -22,11 +22,18 @@ import { Dropdown } from "./Dropdown";
  * off (another admin does that), and the server refuses to leave no admin.
  */
 const ROLES: { value: AdminRole; label: string }[] = [
-  { value: "admin", label: "Admin — ทุกอย่าง รวมถึง Settings" },
-  { value: "publisher", label: "Publisher — แก้ เผยแพร่ เอาลง จัด slot" },
-  { value: "editor", label: "Editor — เขียนร่าง (เผยแพร่ไม่ได้)" },
-  { value: "viewer", label: "Viewer — ดูอย่างเดียว" },
+  { value: "admin", label: "Admin" },
+  { value: "publisher", label: "Publisher" },
+  { value: "editor", label: "Editor" },
+  { value: "viewer", label: "Viewer" },
 ];
+/** Under the role picker: what the chosen role may do. */
+const ROLE_HELP: Record<AdminRole, string> = {
+  admin: "ทำได้ทุกอย่าง รวมถึงจัดการผู้ใช้และ Taxonomy",
+  publisher: "แก้ เผยแพร่ เอาลง และจัด Curated slots ได้",
+  editor: "เขียนและแก้ได้เฉพาะร่าง ต้องให้ Publisher เผยแพร่",
+  viewer: "ดูได้อย่างเดียว แก้ไขไม่ได้",
+};
 const ROLE_SHORT: Record<AdminRole, string> = {
   admin: "Admin",
   publisher: "Publisher",
@@ -135,10 +142,7 @@ export function UserManager({
                   ) : (
                     <Dropdown
                       label={`สิทธิ์ของ ${user.displayName}`}
-                      options={ROLES.map((role) => ({
-                        value: role.value,
-                        label: ROLE_SHORT[role.value],
-                      }))}
+                      options={ROLES}
                       value={user.role}
                       disabled={pending || !user.isActive}
                       onChange={(role) =>
@@ -289,6 +293,7 @@ function AddUserDialog({
       }}
     >
       <form
+        className="modal-form"
         onSubmit={(event) => {
           event.preventDefault();
           setError(null);
@@ -318,32 +323,52 @@ function AddUserDialog({
             <span aria-hidden />
           </button>
         </header>
-        <label htmlFor="add-user-email">อีเมล</label>
-        <input
-          id="add-user-email"
-          type="email"
-          required
-          autoFocus
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder={domains ? `ชื่อ@${domains[0]}` : "name@company.com"}
-        />
-        <label htmlFor="add-user-name">ชื่อที่แสดง</label>
-        <input
-          id="add-user-name"
-          required
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          placeholder="เช่น สมชาย ใจดี"
-        />
-        <Dropdown
-          label="สิทธิ์"
-          options={ROLES}
-          value={role}
-          onChange={(value) => setRole(value as AdminRole)}
-        />
+        <div className="form-field">
+          <label htmlFor="add-user-email">อีเมล</label>
+          <input
+            id="add-user-email"
+            type="email"
+            required
+            autoFocus
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder={domains ? `ชื่อ@${domains[0]}` : "name@company.com"}
+            aria-describedby="add-user-email-help"
+          />
+          <p id="add-user-email-help" className="field-helper">
+            {domains
+              ? `ใช้ได้เฉพาะอีเมล ${domains.map((d) => `@${d}`).join(", ")}`
+              : "ใช้เข้าสู่ระบบหลังบ้าน"}
+          </p>
+        </div>
+        <div className="form-field">
+          <label htmlFor="add-user-name">ชื่อที่แสดง</label>
+          <input
+            id="add-user-name"
+            required
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="เช่น สมชาย ใจดี"
+            aria-describedby="add-user-name-help"
+          />
+          <p id="add-user-name-help" className="field-helper">
+            แสดงในหลังบ้านและประวัติการแก้ไข
+          </p>
+        </div>
+        <div className="form-field">
+          <label htmlFor="add-user-role">สิทธิ์</label>
+          <Dropdown
+            id="add-user-role"
+            options={ROLES}
+            value={role}
+            onChange={(value) => setRole(value as AdminRole)}
+          />
+          <p className="field-helper" aria-live="polite">
+            {ROLE_HELP[role]}
+          </p>
+        </div>
         {error && (
-          <p className="error" role="alert">
+          <p className="field-error" role="alert">
             {error}
           </p>
         )}
