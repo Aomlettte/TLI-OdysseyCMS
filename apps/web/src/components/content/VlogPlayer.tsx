@@ -14,19 +14,20 @@ import type { VlogClip } from "@/lib/content";
 import { Icon } from "@/components/ui/Icon";
 
 /**
- * Plays Odyssey Vlog clips on the site instead of sending people to TikTok.
+ * Plays Odyssey Vlog clips on the site, laid out like TikTok's own web player
+ * so it works the way people already expect:
  *
- * Wrap a list of clips in <VlogPlayer clips={...}>; every TikTokClip inside
- * then opens this full-screen viewer on its clip — a dark stage like a story
- * viewer: one segment per clip along the top, the clip as large as the screen
- * allows, the neighbouring covers peeking at the sides (desktop), and DS
- * carousel navigation (invert) beside it. ←/→ (or ↑/↓) step, Esc closes, and
- * a clip that finishes moves on to the next one.
+ *   - a black full-screen stage, the clip as tall as the screen allows
+ *   - close at the top left, ↑ / ↓ on the right to move through the clips
+ *   - the account, a Follow button and the caption at the bottom left
+ *   - a panel of every clip on the right (desktop), the playing one marked —
+ *     where TikTok shows comments, which its embed does not give out
  *
- * The video is TikTok's own embed player (tiktok.com/player/v1/<id>), so
- * nothing is re-hosted and TikTok still counts the view. A clip whose URL has
- * no video id (a vm.tiktok.com short link, say) cannot be embedded, and its
- * card keeps linking out.
+ * ↑/↓ (and ←/→), the mouse wheel over the stage and a clip that finishes all
+ * move to the next or previous clip; Esc closes. The video is TikTok's own
+ * embed player (tiktok.com/player/v1/<id>), so nothing is re-hosted and TikTok
+ * still counts the view. A clip whose URL has no video id (a vm.tiktok.com
+ * short link, say) cannot be embedded, and its card keeps linking out.
  */
 type Player = { open: (clipId: string) => boolean };
 
@@ -43,12 +44,19 @@ export function tiktokVideoId(url: string | undefined): string | null {
   );
 }
 
+/** "@thailifeinsurance" from a clip URL, for the account line. */
+const handleOf = (url: string | undefined) =>
+  url?.match(/tiktok\.com\/(@[^/?#]+)/)?.[1] ?? null;
+
 const playerSrc = (id: string) =>
   `https://www.tiktok.com/player/v1/${id}?autoplay=1&music_info=1&description=1&rel=0&loop=0`;
 
-/** DS carousel/navigation, invert (on the dark stage), size L. */
-const NAV =
-  "grid size-12 shrink-0 place-items-center rounded-circle border-(length:--ds-carousel-navigation-sizing-default-size-l-border-width) border-(--ds-carousel-navigation-color-default-border-color-invert) bg-(--ds-carousel-navigation-color-default-bg-color-invert) text-(--ds-carousel-navigation-color-default-icon-color-invert) shadow-(--ds-shadow-lv2) transition-colors [--focus-ring:var(--ds-focus-ring-color-invert)] hover:bg-(--ds-carousel-navigation-color-on-hover-bg-color-invert) active:bg-(--ds-carousel-navigation-color-on-press-bg-color-invert)";
+/** How long the wheel is ignored after it moved one clip, as TikTok does. */
+const WHEEL_COOLDOWN_MS = 700;
+
+/** Round dark button on the black stage (TikTok's close and ↑/↓). */
+const STAGE_BUTTON =
+  "grid size-12 shrink-0 place-items-center rounded-circle bg-white/15 text-white transition-colors [--focus-ring:var(--ds-focus-ring-color-invert)] hover:bg-white/25 active:bg-white/35 disabled:pointer-events-none disabled:opacity-30";
 
 export function VlogPlayer({
   clips,
@@ -61,6 +69,7 @@ export function VlogPlayer({
   const [index, setIndex] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const wheelAt = useRef(0);
 
   const open = useCallback(
     (clipId: string) => {
@@ -127,172 +136,169 @@ export function VlogPlayer({
   const close = () => setIndex(null);
   const clip = index === null ? null : playable[index];
   const id = tiktokVideoId(clip?.videoUrl);
-  const prev = index !== null && index > 0 ? playable[index - 1] : null;
-  const next = index !== null && index < last ? playable[index + 1] : null;
+  const handle = handleOf(clip?.videoUrl);
+  const hasPrev = index !== null && index > 0;
+  const hasNext = index !== null && index < last;
+  const title = clip?.title || "Odyssey Vlog";
 
   return (
     <PlayerContext.Provider value={{ open }}>
       {children}
       <dialog
         ref={dialog}
-        aria-label={clip?.title || "Odyssey Vlog"}
+        aria-label={title}
         onClose={() => {
           document.documentElement.style.overflow = "";
           setIndex(null);
         }}
         onKeyDown={(event) => {
-          const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+          const by = {
+            ArrowRight: 1,
+            ArrowDown: 1,
+            ArrowLeft: -1,
+            ArrowUp: -1,
+          }[event.key];
           if (!by) return;
           event.preventDefault();
           step(by);
         }}
-        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-fg-invert backdrop:bg-(--ds-color-accent-bg-overlay) backdrop:backdrop-blur-md"
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-black p-0 text-white backdrop:bg-black"
       >
         {clip && id && index !== null && (
-          <div
-            ref={stage}
-            tabIndex={-1}
-            onClick={(event) => {
-              // Empty stage around the clip closes, as a backdrop would.
-              if (event.target === event.currentTarget) close();
-            }}
-            className="relative flex size-full flex-col items-center justify-center gap-(--space-16) bg-black/70 px-(--space-16) pt-[76px] pb-(--space-16) outline-none sm:py-(--space-24)"
-          >
-            <button
-              type="button"
-              onClick={close}
-              aria-label="ปิด"
-              className="absolute top-(--space-16) right-(--space-16) z-10 grid size-12 place-items-center rounded-circle bg-white/10 text-(--ds-icon-button-color-ghost-default-icon-color-invert) transition-colors [--focus-ring:var(--ds-focus-ring-color-invert)] hover:bg-(--ds-icon-button-color-ghost-on-hover-bg-color-invert) active:bg-(--ds-icon-button-color-ghost-on-press-bg-color-invert) sm:top-(--space-24) sm:right-(--space-24)"
+          <div className="flex size-full">
+            {/* The stage: the clip, close, ↑/↓, account and caption. */}
+            <div
+              ref={stage}
+              tabIndex={-1}
+              onWheel={(event) => {
+                if (Math.abs(event.deltaY) < 30) return;
+                const now = Date.now();
+                if (now - wheelAt.current < WHEEL_COOLDOWN_MS) return;
+                wheelAt.current = now;
+                step(event.deltaY > 0 ? 1 : -1);
+              }}
+              className="relative flex min-w-0 flex-1 flex-col items-center outline-none lg:justify-center"
             >
-              <Icon name="x" size={24} />
-            </button>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="ปิด"
+                className={`${STAGE_BUTTON} absolute top-(--space-16) left-(--space-16) z-10 lg:top-(--space-24) lg:left-(--space-24)`}
+              >
+                <Icon name="x" size={24} />
+              </button>
 
-            {/* The clip, one segment per clip above it, the neighbours at the sides. */}
-            <div className="pointer-events-none flex w-full items-center justify-center gap-(--space-24) lg:gap-(--space-32)">
-              <Peek clip={prev} onClick={() => step(-1)} side="prev" />
-              <div className="pointer-events-auto hidden w-12 sm:block">
-                {prev && (
+              <div className="relative mt-(--space-16) aspect-[9/16.8] h-[calc(100dvh-104px)] max-w-[calc(100%-32px)] overflow-hidden rounded-(--ds-sizing-12) bg-black lg:mt-0 lg:h-[calc(100dvh-48px)] lg:max-w-[calc(100%-240px)]">
+                <iframe
+                  key={id}
+                  src={playerSrc(id)}
+                  title={title}
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 size-full border-0"
+                />
+              </div>
+
+              {/* ↑ / ↓ at the right of the stage, as on TikTok (desktop). */}
+              <div className="absolute top-1/2 right-(--space-24) hidden -translate-y-1/2 flex-col gap-(--space-16) lg:flex">
+                <button
+                  type="button"
+                  aria-label="คลิปก่อนหน้า"
+                  onClick={() => step(-1)}
+                  disabled={!hasPrev}
+                  className={STAGE_BUTTON}
+                >
+                  <Icon name="arrow-up" size={24} />
+                </button>
+                <button
+                  type="button"
+                  aria-label="คลิปถัดไป"
+                  onClick={() => step(1)}
+                  disabled={!hasNext}
+                  className={STAGE_BUTTON}
+                >
+                  <Icon name="arrow-down" size={24} />
+                </button>
+              </div>
+
+              {/* Account, Follow and caption, bottom left (wide screens). */}
+              <div className="absolute bottom-(--space-32) left-(--space-24) hidden w-[calc((100%-(100dvh-48px)*9/16.8)/2-48px)] max-w-[360px] flex-col gap-(--space-12) 2xl:flex">
+                <AccountLine handle={handle} />
+                <p className="type-body-s line-clamp-3 text-white/90">
+                  {title}
+                </p>
+                <OpenOnTikTok href={clip.videoUrl} />
+              </div>
+
+              {/* Phones and tablets: the same controls in a row under the clip. */}
+              <div className="flex h-[72px] w-full max-w-[calc((100dvh-104px)*9/16.8)] items-center justify-between gap-(--space-12) px-(--space-16) lg:hidden">
+                <OpenOnTikTok href={clip.videoUrl} />
+                <span className="flex gap-(--space-12)">
                   <button
                     type="button"
                     aria-label="คลิปก่อนหน้า"
                     onClick={() => step(-1)}
-                    className={NAV}
+                    disabled={!hasPrev}
+                    className={STAGE_BUTTON}
                   >
-                    <Icon
-                      name="caret-left"
-                      size="var(--ds-carousel-navigation-sizing-default-size-l-icon-size)"
-                    />
+                    <Icon name="arrow-up" size={24} />
                   </button>
-                )}
-              </div>
-
-              <div className="pointer-events-auto flex w-[min(100%,calc((100dvh-290px)*9/16.8),440px)] sm:w-[min(100%,calc((100dvh-200px)*9/16.8),440px)] flex-col gap-(--space-12)">
-                {playable.length > 1 && (
-                  <div
-                    className="flex gap-(--space-4)"
-                    role="tablist"
-                    aria-label="คลิป"
-                  >
-                    {playable.map((item, at) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={at === index}
-                        aria-label={`คลิปที่ ${at + 1}: ${item.title || "Odyssey Vlog"}`}
-                        onClick={() => go(at)}
-                        className="group flex h-4 flex-1 items-center [--focus-ring:var(--ds-focus-ring-color-invert)]"
-                      >
-                        <span
-                          className={`h-[3px] w-full rounded-full transition-colors ${
-                            at <= index
-                              ? "bg-white"
-                              : "bg-white/30 group-hover:bg-white/60"
-                          }`}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                <div className="relative aspect-[9/16.8] w-full overflow-hidden rounded-(--ds-sizing-16) bg-black shadow-(--ds-shadow-lv3)">
-                  <iframe
-                    key={id}
-                    src={playerSrc(id)}
-                    title={clip.title || "Odyssey Vlog"}
-                    allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                    allowFullScreen
-                    className="absolute inset-0 size-full border-0"
-                  />
-                </div>
-
-                <div className="flex items-start justify-between gap-(--space-12)">
-                  <p className="type-label-m min-w-0 line-clamp-2 text-fg-invert/90">
-                    {clip.title || "Odyssey Vlog"}
-                  </p>
-                  <a
-                    href={clip.videoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="type-label-m-strong inline-flex shrink-0 items-center gap-(--space-4) rounded-(--ds-sizing-8) px-(--space-8) py-(--space-2) text-(--ds-tertiary-button-color-default-text-color-invert) transition-colors [--focus-ring:var(--ds-focus-ring-color-invert)] hover:bg-white/10"
-                  >
-                    <Icon name="tiktok" size={16} />
-                    เปิดใน TikTok
-                  </a>
-                </div>
-
-                {/* Phones: no room beside the clip, so the controls sit under it. */}
-                <div className="flex items-center justify-between sm:hidden">
-                  <button
-                    type="button"
-                    aria-label="คลิปก่อนหน้า"
-                    onClick={() => step(-1)}
-                    disabled={!prev}
-                    className={`${NAV} disabled:invisible`}
-                  >
-                    <Icon
-                      name="caret-left"
-                      size="var(--ds-carousel-navigation-sizing-default-size-l-icon-size)"
-                    />
-                  </button>
-                  <span
-                    className="type-label-m tabular-nums"
-                    aria-live="polite"
-                  >
-                    {index + 1} / {playable.length}
-                  </span>
                   <button
                     type="button"
                     aria-label="คลิปถัดไป"
                     onClick={() => step(1)}
-                    disabled={!next}
-                    className={`${NAV} disabled:invisible`}
+                    disabled={!hasNext}
+                    className={STAGE_BUTTON}
                   >
-                    <Icon
-                      name="caret-right"
-                      size="var(--ds-carousel-navigation-sizing-default-size-l-icon-size)"
-                    />
+                    <Icon name="arrow-down" size={24} />
                   </button>
-                </div>
+                </span>
               </div>
-
-              <div className="pointer-events-auto hidden w-12 sm:block">
-                {next && (
-                  <button
-                    type="button"
-                    aria-label="คลิปถัดไป"
-                    onClick={() => step(1)}
-                    className={NAV}
-                  >
-                    <Icon
-                      name="caret-right"
-                      size="var(--ds-carousel-navigation-sizing-default-size-l-icon-size)"
-                    />
-                  </button>
-                )}
-              </div>
-              <Peek clip={next} onClick={() => step(1)} side="next" />
             </div>
+
+            {/* Every clip, the playing one marked — where TikTok has comments. */}
+            <aside
+              aria-label="คลิปทั้งหมด"
+              className="my-(--space-24) mr-(--space-24) hidden w-[400px] shrink-0 flex-col overflow-hidden rounded-(--ds-sizing-16) bg-(--ds-color-neutral-bg-lv1) text-fg lg:flex"
+            >
+              <div className="flex items-end gap-(--space-24) border-b border-(--ds-color-neutral-border-quaternary) px-(--space-24) pt-(--space-24)">
+                <span className="type-label-m-strong border-b-2 border-fg pb-(--space-12)">
+                  คลิปทั้งหมด
+                </span>
+                <span className="type-label-m pb-(--space-12) text-fg-subtle">
+                  {playable.length} คลิป
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-(--space-12) px-(--space-24) py-(--space-16) 2xl:hidden">
+                <AccountLine handle={handle} dark />
+              </div>
+              <ul className="grid flex-1 auto-rows-max grid-cols-3 gap-(--space-8) overflow-y-auto px-(--space-24) pb-(--space-24) 2xl:pt-(--space-16)">
+                {playable.map((item, at) => (
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => go(at)}
+                      aria-current={at === index ? "true" : undefined}
+                      aria-label={`เล่นคลิป: ${item.title || "Odyssey Vlog"}`}
+                      className="group relative block aspect-[9/16] w-full overflow-hidden rounded-(--ds-sizing-8) bg-(--ds-color-neutral-bg-lv2) aria-[current]:outline-2 aria-[current]:outline-offset-2 aria-[current]:outline-(--ds-color-accent-action-bg-based)"
+                    >
+                      <Image
+                        src={item.thumb.src}
+                        alt=""
+                        fill
+                        sizes="120px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      {at === index && (
+                        <span className="type-label-s absolute inset-x-0 bottom-0 bg-black/60 py-(--space-4) text-center text-white">
+                          กำลังเล่น
+                        </span>
+                      )}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         )}
       </dialog>
@@ -300,36 +306,49 @@ export function VlogPlayer({
   );
 }
 
-/** The neighbouring clip's cover, dimmed, at the side of the stage (desktop). */
-function Peek({
-  clip,
-  onClick,
-  side,
+/** "(avatar) @handle  [Follow]" — Follow opens the account on TikTok. */
+function AccountLine({
+  handle,
+  dark = false,
 }: {
-  clip: VlogClip | null;
-  onClick: () => void;
-  side: "prev" | "next";
+  handle: string | null;
+  dark?: boolean;
 }) {
+  if (!handle) return null;
   return (
-    <div className="hidden w-[180px] shrink-0 lg:block">
-      {clip && (
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden
-          onClick={onClick}
-          className="pointer-events-auto relative block aspect-[9/16] w-full overflow-hidden rounded-(--ds-sizing-12) opacity-50 transition-opacity hover:opacity-80"
-          title={side === "prev" ? "คลิปก่อนหน้า" : "คลิปถัดไป"}
-        >
-          <Image
-            src={clip.thumb.src}
-            alt=""
-            fill
-            sizes="180px"
-            className="object-cover"
-          />
-        </button>
-      )}
+    <div className="flex items-center gap-(--space-8)">
+      <span
+        className={`grid size-9 shrink-0 place-items-center rounded-circle ${dark ? "bg-fg text-white" : "bg-white text-black"}`}
+      >
+        <Icon name="tiktok" size={18} />
+      </span>
+      <span
+        className={`type-label-m-strong min-w-0 truncate ${dark ? "text-fg" : "text-white"}`}
+      >
+        {handle}
+      </span>
+      <a
+        href={`https://www.tiktok.com/${handle}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="type-label-m-strong shrink-0 rounded-(--ds-sizing-8) bg-[#fe2c55] px-(--space-16) py-(--space-4) text-white transition-opacity hover:opacity-90"
+      >
+        Follow
+      </a>
     </div>
+  );
+}
+
+function OpenOnTikTok({ href }: { href: string | undefined }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="type-label-m-strong inline-flex w-fit items-center gap-(--space-4) rounded-(--ds-sizing-8) py-(--space-4) text-white/90 transition-colors hover:text-white"
+    >
+      <Icon name="tiktok" size={16} />
+      เปิดใน TikTok
+    </a>
   );
 }
