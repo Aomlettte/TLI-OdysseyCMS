@@ -15,9 +15,11 @@ import { pageHeaders, type PageHeaderKey } from "@/config/page-headers";
  * Responsive: --u stops shrinking below 768px, and every piece is anchored to
  * the RIGHT edge (Figma places them there), so on a phone the art keeps a
  * usable size and simply crops off the right instead of turning into a speck.
- * Below 768px the photo + orb stand on the band's BOTTOM edge (as they do on
- * the 160px desktop band) behind the copy, and the description keeps to two
- * lines, so the band stays as short as the copy.
+ * The photo and orb are placed from the band's BOTTOM edge — the same spot as
+ * Figma at 1440, and at any other width (or when the copy makes the band
+ * taller than 160px) they still stand on it instead of floating. Below 768px
+ * they sit behind the copy, a little smaller and further right, and the
+ * description keeps to two lines so the band stays as short as the copy.
  */
 const BAND = 160;
 export function PageHeader({ page }: { page: PageHeaderKey }) {
@@ -45,32 +47,28 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
           className="absolute max-w-none -rotate-[17.13deg]"
           style={{ right: fromRight(118, 1368.542), top: px(-319), width: px(1368.542), height: px(874.675) }}
         />
+        {/* On a phone: scaled toward the bottom-right corner — smaller, further right, still standing. */}
+        <div className="absolute inset-0 max-md:origin-bottom-right max-md:scale-[0.8]">
         <img
           src={orb.src}
           alt=""
-          className="absolute top-(--y) max-w-none -rotate-[17.95deg] max-md:top-auto max-md:bottom-(--yb)"
-          style={
-            {
-              right: fromRight(orb.left + 11.6, 89.423),
-              "--y": px(orb.top + 11.6),
-              "--yb": fromBottom(orb.top + 11.6, 89.423),
-              width: px(89.423),
-              height: px(89.423),
-            } as CSSProperties
-          }
+          className="absolute max-w-none -rotate-[17.95deg]"
+          style={{
+            right: fromRight(orb.left + 11.6, 89.423),
+            bottom: fromBottom(orb.top + 11.6, 89.423),
+            width: px(89.423),
+            height: px(89.423),
+          }}
         />
         <div
-          className="absolute top-(--y) overflow-hidden max-md:top-auto max-md:bottom-(--yb)"
-          style={
-            {
-              right: fromRight(art.left, art.width),
-              "--y": px(art.top),
-              "--yb": fromBottom(art.top, art.height),
-              width: px(art.width),
-              height: px(art.height),
-              transform: art.transform,
-            } as CSSProperties
-          }
+          className="absolute overflow-hidden"
+          style={{
+            right: fromRight(art.left, art.width),
+            bottom: fromBottom(art.top, art.height),
+            width: px(art.width),
+            height: px(art.height),
+            transform: art.transform,
+          }}
         >
           <img
             src={art.src}
@@ -83,6 +81,7 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
               height: `${art.inner?.height ?? 100}%`,
             }}
           />
+        </div>
         </div>
         {/* eslint-enable @next/next/no-img-element */}
       </div>
