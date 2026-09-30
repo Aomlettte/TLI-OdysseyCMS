@@ -1596,6 +1596,9 @@ button.file-upload-btn { min-height: 32px; padding: 4px 16px; gap: 8px; border-r
 .file-upload-icon { width: 20px; height: 20px; background: currentColor; mask: url(/brand/ic/upload-simple.svg) center / contain no-repeat; }
 .file-upload-desc { color: var(--ds-file-upload-color-default-description-color); }
 .modal-upload { padding: 16px 20px 0; }
+/* A note under the upload box: same gutter, full width of the modal. */
+.modal-note { padding: 12px 20px 0; }
+.modal-note .alert { max-width: none; margin: 0; }
 .modal-upload .file-upload { margin: 0; }
 
 /* ------------------------------------------------------ form validation ---- */

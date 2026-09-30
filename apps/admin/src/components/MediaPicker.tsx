@@ -124,7 +124,7 @@ function MediaModal({
   const [page, setPage] = useState(1);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const [pending, start] = useTransition();
-  const [note, setNote] = useState<string | null>(null);
+  const [note, setNote] = useState<{ type: "info" | "error"; text: string } | null>(null);
   const [dragging, setDragging] = useState(false);
 
   const load = (q: string, p: number) =>
@@ -144,14 +144,14 @@ function MediaModal({
 
   async function upload(files: FileList | null) {
     if (!files || files.length === 0) return;
-    setNote(`กำลังอัปโหลด ${files.length} ไฟล์…`);
+    setNote({ type: "info", text: `กำลังอัปโหลด ${files.length} ไฟล์…` });
 
     let last: MediaItem | null = null;
     let duplicates = 0;
     for (const file of Array.from(files)) {
       const result = await uploadFile(file);
       if (!result.ok) {
-        setNote(`${file.name}: ${result.error}`);
+        setNote({ type: "error", text: `${file.name}: ${result.error}` });
         return;
       }
       last = result.item;
@@ -160,7 +160,7 @@ function MediaModal({
 
     setNote(
       duplicates > 0
-        ? `อัปโหลดแล้ว — ${duplicates} ไฟล์ซ้ำกับที่มีอยู่ เก็บเป็นไฟล์ใหม่ให้แยกกัน`
+        ? { type: "info", text: `อัปโหลดแล้ว — ${duplicates} ไฟล์ซ้ำกับที่มีอยู่ เก็บเป็นไฟล์ใหม่ให้แยกกัน` }
         : null,
     );
     // One file: that is clearly the one they wanted, so take it and close.
@@ -203,10 +203,12 @@ function MediaModal({
           <FileUpload onFiles={upload} />
         </div>
         {note && (
-        <Alert key={note} type="info">
-          {note}
-        </Alert>
-      )}
+          <div className="modal-note">
+            <Alert key={note.text} type={note.type}>
+              {note.text}
+            </Alert>
+          </div>
+        )}
         {!loaded || (pending && items.length === 0) ? (
           <p className="empty">กำลังโหลด…</p>
         ) : items.length === 0 ? (
