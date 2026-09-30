@@ -37,14 +37,16 @@ export function HeroBanner({ hero }: { hero: HomePage["hero"] }) {
         </Reveal>
       </ParallaxLayer>
 
-      {/* Artwork: centre crop on mobile, full Figma frame on desktop */}
-      <div className="relative -z-10 -mt-6 aspect-[900/730] overflow-hidden md:aspect-[1440/730] xl:absolute xl:inset-0 xl:mt-0 xl:aspect-auto xl:overflow-visible">
+      {/* Artwork: centre crop on mobile, full Figma frame on desktop. Below xl
+          the artwork itself fades out (a mask, not a colour over it), so it
+          melts into the hero gradient whatever colour that is at this point. */}
+      <div className="relative -z-10 -mt-6 aspect-[900/730] overflow-hidden [mask-image:linear-gradient(to_bottom,transparent_0%,#000_8%,#000_52%,transparent_96%)] md:aspect-[1440/730] xl:absolute xl:inset-0 xl:mt-0 xl:aspect-auto xl:overflow-visible xl:[mask-image:none]">
         <HeroArt className="absolute top-0 left-[-33.333%] w-[160%] md:left-0 md:w-full xl:top-auto xl:bottom-0 xl:left-1/2 xl:max-w-[1440px] xl:-translate-x-1/2" />
       </div>
 
       <ParallaxLayer
         depth={COPY_DEPTH}
-        className="container-page pb-12 xl:absolute xl:inset-x-0 xl:bottom-[108px] xl:pb-0"
+        className="container-page relative -mt-[14vw] pb-12 md:-mt-[9vw] xl:absolute xl:inset-x-0 xl:bottom-[108px] xl:mt-0 xl:pb-0"
       >
         <Reveal
           from="top"

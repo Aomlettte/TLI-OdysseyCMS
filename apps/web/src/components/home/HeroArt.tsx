@@ -253,9 +253,11 @@ export function HeroArt({ className = "" }: { className?: string }) {
         />
       </Front>
 
-      {/* Bottom fade — static, spans the full viewport so wide screens have no seam. */}
+      {/* Bottom fade — static, spans the full viewport so wide screens have no seam.
+          Desktop only: below xl the artwork is cropped off-centre, so this box
+          would end mid-screen; HeroBanner masks the artwork out instead. */}
       <div
-        className="absolute bottom-0 left-1/2 w-screen -translate-x-1/2"
+        className="absolute bottom-0 left-1/2 hidden w-screen -translate-x-1/2 xl:block"
         style={{ height: px(270), background: "var(--gradient-hero-fade)" }}
       />
 
