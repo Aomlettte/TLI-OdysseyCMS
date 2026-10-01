@@ -19,6 +19,7 @@ export function InnovationSection({
       <div className="container-page section-y flex flex-col gap-(--space-42)">
         <ScrollReveal>
           <SectionHeading
+            reveal={false}
             align="start"
             title={innovation.title}
             action={
@@ -33,10 +34,7 @@ export function InnovationSection({
           className="grid gap-(--space-24) sm:grid-cols-2 sm:gap-(--space-32) lg:grid-cols-3"
         >
           {innovation.projects.map((project) => (
-            <StaggerItem
-              as="li"
-              key={project.slug}
-            >
+            <StaggerItem as="li" key={project.slug}>
               <ProjectCard project={project} />
             </StaggerItem>
           ))}

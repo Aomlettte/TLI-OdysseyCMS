@@ -7,7 +7,7 @@ import { Skeleton, SubHeaderSkeleton } from "@/components/ui/Skeleton";
  */
 export default function Loading() {
   return (
-    <div role="status" aria-label="กำลังโหลด">
+    <div role="status" aria-label="กำลังโหลด" className="skeleton-delayed">
       <SubHeaderSkeleton />
       <div className="container-page py-(--space-48) lg:py-(--space-72)">
         <div className="mx-auto flex max-w-[1058px] flex-col items-center gap-(--space-32)">

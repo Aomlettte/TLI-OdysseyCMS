@@ -35,7 +35,7 @@ export function InfinitePortfolioList({
   });
   return (
     <>
-      <ul className="grid gap-x-(--space-32) gap-y-(--space-48) lg:grid-cols-2">
+      <ul data-reveal-group className="grid gap-x-(--space-32) gap-y-(--space-48) lg:grid-cols-2">
         {list.items.map((item) => (
           <li key={item.slug}>
             <PortfolioCard item={item} />

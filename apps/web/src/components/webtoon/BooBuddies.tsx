@@ -49,7 +49,7 @@ export function BooBuddies({ page }: { page: BooBuddiesPage }) {
           {page.episodes.length === 0 ? (
             <p className="type-body-m text-fg-muted">ยังไม่มีตอน</p>
           ) : (
-            <ol className="flex flex-col gap-(--space-24)">
+            <ol data-reveal-group className="flex flex-col gap-(--space-24)">
               {page.episodes.map((episode) => (
                 <li key={episode.number}>
                   <a

@@ -51,7 +51,7 @@ export function StorySection({ story }: { story: DiscoverPage["story"] }) {
           }
         />
 
-        <div className="grid gap-(--space-48) lg:grid-cols-[622fr_590fr] lg:items-start lg:gap-x-16">
+        <div data-reveal-group className="grid gap-(--space-48) lg:grid-cols-[622fr_590fr] lg:items-start lg:gap-x-16">
           {/* Interview video */}
           <article className="flex flex-col gap-(--space-24)">
             {/* Opens the interview page, where the clip plays on the site —

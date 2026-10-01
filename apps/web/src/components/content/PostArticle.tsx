@@ -131,7 +131,7 @@ export function PostArticle({ post }: { post: PostFull }) {
         <section className="bg-surface-subtle text-fg">
           <div className="container-page flex flex-col gap-(--space-32) py-(--space-72)">
             <h2 className="type-heading-xl text-fg">Related</h2>
-            <ul className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
+            <ul data-reveal-group className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
               {post.related.slice(0, 3).map((item) => (
                 <li key={`${item.category}/${item.slug}`}>
                   <PostCard

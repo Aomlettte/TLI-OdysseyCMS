@@ -67,7 +67,7 @@ export function DnaMission({ mission }: { mission: DnaPage["mission"] }) {
     <section className="bg-surface text-fg">
       <div className="container-page section-y flex flex-col items-center gap-(--space-32)">
         <h2 className="type-heading-xl">{mission.label}</h2>
-        <ul className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-reveal-group className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
           {mission.items.map((item) => (
             <li key={item.title} className="flex flex-col items-center gap-(--space-24)">
               <div className="relative aspect-square w-full max-w-[295px]">
@@ -190,7 +190,7 @@ export function DnaTeam({ team }: { team: DnaPage["team"] }) {
           </div>
         </div>
 
-        <ul className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-reveal-group className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
           {team.traits.map((trait) => (
             <li key={trait.title} className="flex flex-col gap-(--space-12) p-(--space-24)">
               <div className="flex items-center gap-(--space-8)">

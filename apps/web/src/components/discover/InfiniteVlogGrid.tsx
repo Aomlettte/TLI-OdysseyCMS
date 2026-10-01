@@ -29,7 +29,7 @@ export function InfiniteVlogGrid({
   return (
     <>
       <VlogPlayer clips={list.items}>
-        <ul className="grid grid-cols-2 gap-x-(--space-16) gap-y-(--space-32) sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-(--space-32) lg:gap-y-(--space-72)">
+        <ul data-reveal-group className="grid grid-cols-2 gap-x-(--space-16) gap-y-(--space-32) sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-(--space-32) lg:gap-y-(--space-72)">
           {list.items.map((clip, index) => (
             <li key={clip.id}>
               <TikTokClip
