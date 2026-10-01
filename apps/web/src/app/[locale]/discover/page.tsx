@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getDiscoverPage } from "@/lib/content";
+import { toLocale } from "@/i18n";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { KnowledgeSection } from "@/components/discover/KnowledgeSection";
 import { NewsSection } from "@/components/discover/NewsSection";
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
   description: "Advancing innovation — powered by every step we take together.",
 };
 
-export default async function DiscoverPage() {
-  const page = await getDiscoverPage();
+export default async function DiscoverPage({ params }: PageProps<"/[locale]/discover">) {
+  const page = await getDiscoverPage(toLocale((await params).locale));
 
   return (
     <>

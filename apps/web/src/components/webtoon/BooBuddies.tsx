@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { BooBuddiesPage, BooCharacter } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { T } from "@/i18n/LocaleProvider";
 import { BooCharacters } from "./BooCharacters";
 import { BooChat } from "./BooChat";
 import { BooHero } from "./BooHero";
@@ -47,7 +48,7 @@ export function BooBuddies({ page }: { page: BooBuddiesPage }) {
         <section className="flex min-w-0 flex-col gap-(--space-24)">
           <h2 className="font-display text-[30px] leading-[36px] font-bold">Episodes</h2>
           {page.episodes.length === 0 ? (
-            <p className="type-body-m text-fg-muted">ยังไม่มีตอน</p>
+            <p className="type-body-m text-fg-muted"><T k="noEpisodes" /></p>
           ) : (
             <ol data-reveal-group className="flex flex-col gap-(--space-24)">
               {page.episodes.map((episode) => (
@@ -60,9 +61,13 @@ export function BooBuddies({ page }: { page: BooBuddiesPage }) {
                   >
                     <Icon name="book" className="shrink-0" />
                     <span className="min-w-0 font-display">
-                      <span className="text-[30px] leading-[36px] font-bold">ตอนที่ {episode.number} : </span>
+                      <span className="text-[30px] leading-[36px] font-bold">
+                        <T k="episodeRow" args={[episode.number]} />
+                      </span>
                       <span className="text-[26px] leading-[32px]">{episode.title}</span>
-                      <span className="sr-only"> (เปิดในแท็บใหม่)</span>
+                      <span className="sr-only">
+                        <T k="newTab" />
+                      </span>
                     </span>
                     {episode.isNew && <NewTag />}
                   </a>

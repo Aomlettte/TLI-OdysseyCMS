@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/i18n/LocaleProvider";
 
 /**
  * Figma 170:9315 "Content detail share" — the rail beside the article.
@@ -42,9 +43,10 @@ export function ShareRail({
   title: string;
   viewCount: number;
 }) {
+  const t = useT();
   const [copied, setCopied] = useState<string | null>(null);
 
-  async function copyLink(note = "คัดลอกแล้ว") {
+  async function copyLink(note = t.copied) {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(note);
@@ -68,7 +70,7 @@ export function ShareRail({
     }
     // Start the copy while this page still has focus, then open Instagram in
     // the same click, before a popup blocker stops counting it as one.
-    const copying = copyLink("คัดลอกลิงก์แล้ว วางใน IG ได้เลย");
+    const copying = copyLink(t.copiedForInstagram);
     window.open("https://www.instagram.com/", "_blank", "noopener");
     await copying;
   }
@@ -91,8 +93,8 @@ export function ShareRail({
         <button
           type="button"
           onClick={shareInstagram}
-          title="แชร์ไปที่ Instagram"
-          aria-label="แชร์ไปที่ Instagram"
+          title={t.shareTo("Instagram")}
+          aria-label={t.shareTo("Instagram")}
           className="size-[24px] shrink-0 overflow-clip transition-opacity hover:opacity-60"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -107,8 +109,8 @@ export function ShareRail({
             key={network.label}
             type="button"
             onClick={share(network.href)}
-            title={`แชร์ไปที่ ${network.label}`}
-            aria-label={`แชร์ไปที่ ${network.label}`}
+            title={t.shareTo(network.label)}
+            aria-label={t.shareTo(network.label)}
             className="size-[24px] shrink-0 overflow-clip transition-opacity hover:opacity-60"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -118,8 +120,8 @@ export function ShareRail({
         <button
           type="button"
           onClick={() => void copyLink()}
-          title={copied ? "คัดลอกแล้ว" : "คัดลอกลิงก์"}
-          aria-label="คัดลอกลิงก์"
+          title={copied ? t.copied : t.copyLink}
+          aria-label={t.copyLink}
           className="size-[24px] shrink-0 overflow-clip transition-opacity hover:opacity-60"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

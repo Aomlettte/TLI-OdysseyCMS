@@ -1,6 +1,7 @@
 import type { SectionListing } from "@/lib/content";
 import { socialLinks } from "@/config/site";
 import { InfiniteVlogGrid } from "./InfiniteVlogGrid";
+import { T } from "@/i18n/LocaleProvider";
 
 const TIKTOK =
   socialLinks.find((link) => link.icon === "tiktok")?.href ??
@@ -53,7 +54,7 @@ export function VlogListing({ listing }: { listing: SectionListing }) {
           </div>
 
           {listing.clips.length === 0 ? (
-            <p className="type-body-m text-fg-muted">ยังไม่มีคลิป</p>
+            <p className="type-body-m text-fg-muted"><T k="noClips" /></p>
           ) : (
             <InfiniteVlogGrid
               key={listing.activeChip ?? ""}

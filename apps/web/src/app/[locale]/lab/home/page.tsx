@@ -3,7 +3,7 @@ import { CardList } from "@/lab/CardList";
 
 export const dynamic = "force-dynamic";
 
-export default async function LabHome({ searchParams }: PageProps<"/lab/home">) {
+export default async function LabHome({ searchParams }: PageProps<"/[locale]/lab/home">) {
   const { locale } = await searchParams;
   const home = await api.home(typeof locale === "string" ? locale : undefined);
 

@@ -3,6 +3,7 @@ import {
   Skeleton,
   SubHeaderSkeleton,
 } from "@/components/ui/Skeleton";
+import { LoadingStatus } from "@/components/ui/LoadingStatus";
 
 /**
  * A section listing on its way (News & Update, Knowledge, Story, …), drawn
@@ -11,7 +12,7 @@ import {
  */
 export default function Loading() {
   return (
-    <div role="status" aria-label="กำลังโหลด" className="skeleton-delayed">
+    <LoadingStatus>
       <SubHeaderSkeleton />
       <div className="container-page flex flex-col gap-(--space-32) py-(--space-48) lg:py-(--space-72)">
         <div className="flex flex-col gap-(--space-8)">
@@ -29,6 +30,6 @@ export default function Loading() {
         </div>
         <CardGridSkeleton count={6} />
       </div>
-    </div>
+    </LoadingStatus>
   );
 }

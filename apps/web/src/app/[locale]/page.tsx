@@ -4,9 +4,10 @@ import { InnovationSection } from "@/components/home/InnovationSection";
 import { PillarsSection } from "@/components/home/PillarsSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { getHomePage } from "@/lib/content";
+import { toLocale } from "@/i18n";
 
-export default async function HomePage() {
-  const page = await getHomePage();
+export default async function HomePage({ params }: PageProps<"/[locale]">) {
+  const page = await getHomePage(toLocale((await params).locale));
 
   return (
     <>

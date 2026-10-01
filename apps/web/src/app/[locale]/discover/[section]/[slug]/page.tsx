@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPost } from "@/lib/content";
+import { toLocale } from "@/i18n";
 import { PostArticle } from "@/components/content/PostArticle";
 import { ViewBeacon } from "@/components/content/ViewBeacon";
 
@@ -16,9 +17,9 @@ import { ViewBeacon } from "@/components/content/ViewBeacon";
 
 export async function generateMetadata({
   params,
-}: PageProps<"/discover/[section]/[slug]">): Promise<Metadata> {
-  const { section, slug } = await params;
-  const post = await getPost(section, slug);
+}: PageProps<"/[locale]/discover/[section]/[slug]">): Promise<Metadata> {
+  const { locale, section, slug } = await params;
+  const post = await getPost(toLocale(locale), section, slug);
   if (!post) return {};
   // The canonical URL uses the post's own section, whatever section the link
   // that brought the reader here named.
@@ -43,9 +44,9 @@ export async function generateMetadata({
 
 export default async function PostPage({
   params,
-}: PageProps<"/discover/[section]/[slug]">) {
-  const { section, slug } = await params;
-  const post = await getPost(section, slug);
+}: PageProps<"/[locale]/discover/[section]/[slug]">) {
+  const { locale, section, slug } = await params;
+  const post = await getPost(toLocale(locale), section, slug);
   if (!post) notFound();
 
   return (

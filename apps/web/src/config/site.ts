@@ -33,7 +33,6 @@ export const socialLinks = [
 
 export const footer = {
   copyright: "© All right Reserve by Thailife",
-  ownerPrefix: "สงวนสิทธิ์โดย",
-  owner: { label: "บริษัท ไทยประกันชีวิต จำกัด (มหาชน)", href: "http://www.thailife.com/" },
-  address: "123 ถนนรัชดาภิเษก ดินแดง กรุงเทพฯ 10400 โทร. 02 247 0247",
+  // The owner's name and the address are in each language: src/i18n (footer*).
+  ownerHref: "http://www.thailife.com/",
 };

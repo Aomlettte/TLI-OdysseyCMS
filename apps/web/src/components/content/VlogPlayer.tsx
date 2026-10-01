@@ -12,6 +12,7 @@ import {
 } from "react";
 import type { VlogClip } from "@/lib/content";
 import { Icon } from "@/components/ui/Icon";
+import { useT } from "@/i18n/LocaleProvider";
 
 /**
  * Plays Odyssey Vlog clips on the site, laid out like TikTok's own web player
@@ -65,6 +66,7 @@ export function VlogPlayer({
   clips: VlogClip[];
   children: ReactNode;
 }) {
+  const t = useT();
   const playable = clips.filter((clip) => tiktokVideoId(clip.videoUrl));
   const [index, setIndex] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -182,7 +184,7 @@ export function VlogPlayer({
               <button
                 type="button"
                 onClick={close}
-                aria-label="ปิด"
+                aria-label={t.close}
                 className={`${STAGE_BUTTON} absolute top-(--space-16) left-(--space-16) z-10 lg:top-(--space-24) lg:left-(--space-24)`}
               >
                 <Icon name="x" size={24} />
@@ -203,7 +205,7 @@ export function VlogPlayer({
               <div className="absolute top-1/2 right-(--space-24) hidden -translate-y-1/2 flex-col gap-(--space-16) lg:flex">
                 <button
                   type="button"
-                  aria-label="คลิปก่อนหน้า"
+                  aria-label={t.prevClip}
                   onClick={() => step(-1)}
                   disabled={!hasPrev}
                   className={STAGE_BUTTON}
@@ -212,7 +214,7 @@ export function VlogPlayer({
                 </button>
                 <button
                   type="button"
-                  aria-label="คลิปถัดไป"
+                  aria-label={t.nextClip}
                   onClick={() => step(1)}
                   disabled={!hasNext}
                   className={STAGE_BUTTON}
@@ -236,7 +238,7 @@ export function VlogPlayer({
                 <span className="flex gap-(--space-12)">
                   <button
                     type="button"
-                    aria-label="คลิปก่อนหน้า"
+                    aria-label={t.prevClip}
                     onClick={() => step(-1)}
                     disabled={!hasPrev}
                     className={STAGE_BUTTON}
@@ -245,7 +247,7 @@ export function VlogPlayer({
                   </button>
                   <button
                     type="button"
-                    aria-label="คลิปถัดไป"
+                    aria-label={t.nextClip}
                     onClick={() => step(1)}
                     disabled={!hasNext}
                     className={STAGE_BUTTON}
@@ -258,15 +260,15 @@ export function VlogPlayer({
 
             {/* Every clip, the playing one marked — where TikTok has comments. */}
             <aside
-              aria-label="คลิปทั้งหมด"
+              aria-label={t.allClips}
               className="my-(--space-24) mr-(--space-24) hidden w-[400px] shrink-0 flex-col overflow-hidden rounded-(--ds-sizing-16) bg-(--ds-color-neutral-bg-lv1) text-fg lg:flex"
             >
               <div className="flex items-end justify-between gap-(--space-24) border-b border-(--ds-color-neutral-border-quaternary) px-(--space-24) pt-(--space-24)">
                 <span className="type-label-m-strong border-b-2 border-fg pb-(--space-12)">
-                  คลิปทั้งหมด
+                  {t.allClips}
                 </span>
                 <span className="type-label-m pb-(--space-12) text-fg-subtle">
-                  {playable.length} คลิป
+                  {t.clipCount(playable.length)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-(--space-12) px-(--space-24) py-(--space-16) 2xl:hidden">
@@ -279,7 +281,7 @@ export function VlogPlayer({
                       type="button"
                       onClick={() => go(at)}
                       aria-current={at === index ? "true" : undefined}
-                      aria-label={`เล่นคลิป: ${item.title || "Odyssey Vlog"}`}
+                      aria-label={t.playClip(item.title || "Odyssey Vlog")}
                       // The list scrolls, so anything drawn outside a tile
                       // (an outline, a focus ring) is cut off at its edge:
                       // both are drawn inside the tile instead.
@@ -296,7 +298,7 @@ export function VlogPlayer({
                         <>
                           <span className="pointer-events-none absolute inset-0 rounded-(--ds-sizing-8) border-[3px] border-(--ds-color-accent-action-bg-based)" />
                           <span className="type-label-s absolute inset-x-[3px] bottom-[3px] rounded-b-[5px] bg-black/60 py-(--space-4) text-center text-white">
-                            กำลังเล่น
+                            {t.nowPlaying}
                           </span>
                         </>
                       )}
@@ -346,6 +348,7 @@ function AccountLine({
 }
 
 function OpenOnTikTok({ href }: { href: string | undefined }) {
+  const t = useT();
   return (
     <a
       href={href}
@@ -354,7 +357,7 @@ function OpenOnTikTok({ href }: { href: string | undefined }) {
       className="type-label-m-strong inline-flex w-fit items-center gap-(--space-4) rounded-(--ds-sizing-8) py-(--space-4) text-white/90 transition-colors hover:text-white"
     >
       <Icon name="tiktok" size={16} />
-      เปิดใน TikTok
+      {t.openInTikTok}
     </a>
   );
 }

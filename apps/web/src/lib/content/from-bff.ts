@@ -11,6 +11,7 @@ import type {
   VlogClip,
   WebtoonEpisode,
 } from "./types";
+import { dictionary, type Locale } from "@/i18n";
 
 /**
  * Contract shapes -> the shapes the Figma components already take.
@@ -36,12 +37,13 @@ export function toMedia(ref: MediaRef | null, fallbackAlt = ""): Media | null {
 /** ISO timestamp -> the `YYYY-MM-DD` the cards format. */
 const day = (iso: string) => iso.slice(0, 10);
 
-export function cardToPost(card: Card, section: string): Post | null {
+export function cardToPost(card: Card, section: string, locale: Locale): Post | null {
   const cover = toMedia(card.cover, card.title);
   // A card with no picture would break the layout; skip rather than render a hole.
   if (!cover) return null;
 
-  // A webtoon episode reads as Figma's "New! Episode: ตอนที่ 17", its own
+  // A webtoon episode reads as Figma's "New! Episode: ตอนที่ 17" ("New! Episode
+  // 17" in English), its own
   // title underneath. A curated slot always serves the series' newest episode.
   const episode = card.kind === "webtoon_episode" && card.episodeNumber !== null ? card.episodeNumber : null;
 
@@ -49,7 +51,7 @@ export function cardToPost(card: Card, section: string): Post | null {
     slug: card.slug,
     category: section,
     label: card.label,
-    title: episode === null ? card.title : `${card.isNew ? "New! " : ""}Episode: ตอนที่ ${episode}`,
+    title: episode === null ? card.title : dictionary(locale).episodeCard(episode, card.isNew),
     // video_interview cards show the interviewee where the preview would go.
     excerpt:
       episode !== null
@@ -66,8 +68,8 @@ export function cardToPost(card: Card, section: string): Post | null {
   };
 }
 
-export const cardsToPosts = (cards: Card[], section: string): Post[] =>
-  cards.map((card) => cardToPost(card, section)).filter((post): post is Post => post !== null);
+export const cardsToPosts = (cards: Card[], section: string, locale: Locale): Post[] =>
+  cards.map((card) => cardToPost(card, section, locale)).filter((post): post is Post => post !== null);
 
 /**
  * A post as the detail page shows it. Shared by the page and the back office's
@@ -77,6 +79,7 @@ export const cardsToPosts = (cards: Card[], section: string): Post[] =>
 export function detailToPostFull(
   post: PostDetail,
   related: Card[],
+  locale: Locale,
   cover: Media | null = toMedia(post.cover, post.title),
 ): PostFull | null {
   if (!cover) return null;
@@ -102,7 +105,7 @@ export function detailToPostFull(
     ...(post.videoUrl ? { videoUrl: post.videoUrl } : {}),
     interviewee: post.interviewee,
     seo: post.seo,
-    related: cardsToPosts(related, post.section.slug),
+    related: cardsToPosts(related, post.section.slug, locale),
   };
 }
 

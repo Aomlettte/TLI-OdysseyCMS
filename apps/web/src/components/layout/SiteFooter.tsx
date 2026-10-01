@@ -1,12 +1,14 @@
 import { footer, socialLinks } from "@/config/site";
 import { Icon } from "@/components/ui/Icon";
+import { dictionary, type Locale } from "@/i18n";
 
 /**
  * Figma: Footer (601:15265) — socials, copyright/address, back-to-top, on the
  * design system: icons in color/neutral/icon/secondary, the back-to-top an
  * icon_button (ghost, invert, size L).
  */
-export function SiteFooter() {
+export function SiteFooter({ locale }: { locale: Locale }) {
+  const t = dictionary(locale);
   return (
     <footer className="bg-surface-inverse text-fg-invert">
       <div className="container-page grid grid-cols-1 items-start gap-6 py-(--space-24) md:grid-cols-[1fr_auto_1fr]">
@@ -29,17 +31,17 @@ export function SiteFooter() {
         <div className="flex max-w-[576px] flex-col items-center gap-1 text-center">
           <p className="font-body text-(length:--body-s-size) leading-[1.4] font-semibold">{footer.copyright}</p>
           <p className="type-body-xs">
-            {footer.ownerPrefix}{" "}
+            {t.footerOwnerPrefix}{" "}
             <a
-              href={footer.owner.href}
+              href={footer.ownerHref}
               target="_blank"
               rel="noopener noreferrer"
               className="text-(--ds-brand-primary-skyline-blue-000) underline"
             >
-              {footer.owner.label}
+              {t.footerOwner}
             </a>
             <br />
-            {footer.address}
+            {t.footerAddress}
           </p>
         </div>
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { BooCharacter } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { useT } from "@/i18n/LocaleProvider";
 
 /**
  * Figma 834:28831 "Who's in The Boo Buddies" + 834:29917 modal_default.
@@ -15,6 +16,7 @@ import { Icon } from "@/components/ui/Icon";
  * button that opened it.
  */
 export function BooCharacters({ title, characters }: { title: string; characters: BooCharacter[] }) {
+  const t = useT();
   const [open, setOpen] = useState<BooCharacter | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -47,7 +49,7 @@ export function BooCharacters({ title, characters }: { title: string; characters
               aria-haspopup="dialog"
               className="absolute top-28 left-4 hover:shadow-(--ds-shadow-lv2) focus-visible:shadow-(--ds-shadow-lv2)"
             >
-              รู้จักกับ {character.name}
+              {t.meet(character.name)}
             </Button>
           </li>
         ))}
@@ -68,13 +70,13 @@ export function BooCharacters({ title, characters }: { title: string; characters
               id="boo-profile-title"
               className="flex-1 font-display text-[30px] leading-[36px] font-bold text-(--ds-modal-modal-default-color-title-color)"
             >
-              รู้จักกับ {open.name}
+              {t.meet(open.name)}
             </h2>
             <button
               ref={close}
               type="button"
               onClick={() => dialog.current?.close()}
-              aria-label="ปิด"
+              aria-label={t.close}
               className="grid size-10 shrink-0 place-items-center rounded-(--ds-sizing-8) text-(--ds-icon-button-color-ghost-default-icon-color) transition-colors hover:bg-(--ds-icon-button-color-ghost-on-hover-bg-color)"
             >
               <Icon name="x" />

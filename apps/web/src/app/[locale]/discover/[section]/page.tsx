@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getSectionPage } from "@/lib/content";
+import { dictionary, toLocale } from "@/i18n";
 import { SECTIONS } from "@/lib/content/categories";
 import { VlogListing } from "@/components/discover/VlogListing";
 import { SubPageHeader } from "@/components/layout/SubPageHeader";
@@ -19,9 +20,9 @@ import { InfinitePostGrid } from "@/components/page/InfinitePostGrid";
 
 export async function generateMetadata({
   params,
-}: PageProps<"/discover/[section]">): Promise<Metadata> {
-  const { section } = await params;
-  const page = await getSectionPage(section);
+}: PageProps<"/[locale]/discover/[section]">): Promise<Metadata> {
+  const { locale, section } = await params;
+  const page = await getSectionPage(toLocale(locale), section);
   return {
     title: page.section.name,
     ...(page.section.description
@@ -33,13 +34,14 @@ export async function generateMetadata({
 export default async function SectionPage({
   params,
   searchParams,
-}: PageProps<"/discover/[section]">) {
-  const { section } = await params;
+}: PageProps<"/[locale]/discover/[section]">) {
+  const { section, ...rest } = await params;
+  const locale = toLocale(rest.locale);
   const query = await searchParams;
   const chip = typeof query.chip === "string" ? query.chip : undefined;
   const pageParam = typeof query.page === "string" ? query.page : undefined;
 
-  const listing = await getSectionPage(section, { chip, page: pageParam });
+  const listing = await getSectionPage(locale, section, { chip, page: pageParam });
   const base = `/discover/${listing.section.slug}`;
   const withChip = (slug?: string) => (slug ? `${base}?chip=${slug}` : base);
 
@@ -74,7 +76,7 @@ export default async function SectionPage({
         {listing.chips.length > 0 && (
           <nav
             className="mt-(--space-24) flex flex-wrap gap-(--space-8)"
-            aria-label="กรองตามหมวดย่อย"
+            aria-label={dictionary(locale).filterByTopic}
           >
             <ChipLink href={withChip()} active={!listing.activeChip}>
               All

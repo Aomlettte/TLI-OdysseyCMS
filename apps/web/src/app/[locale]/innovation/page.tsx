@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getInnovationPage, listProjects } from "@/lib/content";
+import { toLocale } from "@/i18n";
 import { InfiniteProjectShowcase } from "@/components/innovation/InfiniteProjectShowcase";
 import { SECTIONS } from "@/lib/content/categories";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 export const metadata: Metadata = { title: "Innovation Projects" };
 
-export default async function InnovationPage() {
-  const [list, page] = await Promise.all([listProjects(), getInnovationPage()]);
+export default async function InnovationPage({ params }: PageProps<"/[locale]/innovation">) {
+  const locale = toLocale((await params).locale);
+  const [list, page] = await Promise.all([listProjects(locale), getInnovationPage()]);
   const { showcase } = page;
 
   return (

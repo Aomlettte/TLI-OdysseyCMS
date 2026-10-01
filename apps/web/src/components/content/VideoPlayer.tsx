@@ -6,6 +6,7 @@ import { preconnect } from "react-dom";
 import { youTubeId, youTubeStart } from "@odyssey/contract";
 import type { Media } from "@/lib/content";
 import { announcePlay, onOtherPlay } from "@/lib/clip-bus";
+import { useT } from "@/i18n/LocaleProvider";
 
 /**
  * Figma 658:14798 — the interview clip, played on this page.
@@ -40,6 +41,7 @@ export function VideoPlayer({
   priority?: boolean;
   sizes?: string;
 }) {
+  const t = useT();
   const id = youTubeId(videoUrl);
   const start = youTubeStart(videoUrl);
   const [playing, setPlaying] = useState(false);
@@ -82,7 +84,7 @@ export function VideoPlayer({
           href={id ? `https://www.youtube.com/watch?v=${id}` : videoUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`เล่นวิดีโอ: ${title}`}
+          aria-label={t.playVideo(title)}
           onPointerEnter={warm}
           onFocus={warm}
           onClick={(event) => {
