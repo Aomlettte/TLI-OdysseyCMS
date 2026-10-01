@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntentLink } from "@/components/ui/IntentLink";
 import { Icon } from "@/components/ui/Icon";
 
 export type Crumb = { label: string; href?: string };
@@ -23,12 +23,12 @@ export function Breadcrumb({ items }: { items: Crumb[] }) {
                   {item.label}
                 </span>
               ) : (
-                <Link
+                <IntentLink
                   href={item.href}
                   className="type-label-s leading-[22px] text-breadcrumb transition-colors hover:text-breadcrumb-hover active:text-breadcrumb-active"
                 >
                   {item.label}
-                </Link>
+                </IntentLink>
               )}
             </li>
           );

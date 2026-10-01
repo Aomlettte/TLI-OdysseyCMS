@@ -1,4 +1,5 @@
-import Link from "next/link";
+import type Link from "next/link";
+import { IntentLink } from "./IntentLink";
 import type { ComponentProps, ReactNode } from "react";
 import { Icon } from "./Icon";
 
@@ -99,10 +100,10 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const square = compact && arrow ? "max-sm:aspect-square max-sm:px-0" : "";
   return (
-    <Link className={`${base} ${sizes[size]} ${styles[variant][tone]} ${square} ${className}`} {...props}>
+    <IntentLink className={`${base} ${sizes[size]} ${styles[variant][tone]} ${square} ${className}`} {...props}>
       {compact && arrow ? <span className="max-sm:sr-only">{children}</span> : children}
       {arrow && <Icon name="arrow-right" size={size === "s" ? 20 : "var(--button-icon-size)"} />}
-    </Link>
+    </IntentLink>
   );
 }
 

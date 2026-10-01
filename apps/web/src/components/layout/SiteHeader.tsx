@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IntentLink } from "@/components/ui/IntentLink";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { employeeLink, mainNav } from "@/config/site";
@@ -43,7 +43,7 @@ export function SiteHeader() {
                 const active = isActive(pathname, item.href);
                 return (
                   <li key={item.href}>
-                    <Link
+                    <IntentLink
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className="group type-label-m flex min-h-(--ds-nav-menu-item-sizing-min-height) items-center gap-(--ds-nav-menu-item-sizing-gap-vertical) rounded-(--ds-nav-menu-item-sizing-corner-radius-top-left) bg-(--ds-nav-menu-item-color-default-bg-color) px-(--ds-nav-menu-item-sizing-padding-left) py-(--ds-nav-menu-item-sizing-padding-top) whitespace-nowrap text-(--ds-nav-menu-item-color-default-text-color) transition-colors hover:bg-(--ds-nav-menu-item-color-default-bg-color-hover) hover:text-(--ds-nav-menu-item-color-default-text-color-hover)"
@@ -56,7 +56,7 @@ export function SiteHeader() {
                         />
                       )}
                       {item.label}
-                    </Link>
+                    </IntentLink>
                   </li>
                 );
               })}
@@ -108,7 +108,7 @@ export function SiteHeader() {
           {mainNav.map((item) => {
             const active = isActive(pathname, item.href);
             return (
-              <Link
+              <IntentLink
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
@@ -119,7 +119,7 @@ export function SiteHeader() {
                   <Icon name="sparkle" className="text-(--ds-nav-menu-item-color-default-icon-color)" />
                 )}
                 {item.label}
-              </Link>
+              </IntentLink>
             );
           })}
           <div className="mt-6 flex gap-(--space-8) sm:hidden">
