@@ -482,3 +482,12 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* PageHeader's band (and anything else tagged vt-still) never moves. */
+::view-transition-group(.vt-still),
+::view-transition-old(.vt-still),
+::view-transition-new(.vt-still) {
+  animation: none;
+}
+::view-transition-old(.vt-still) {
+  display: none;
+}
