@@ -3,6 +3,7 @@ import Link from "next/link";
 import { categoryLabel, formatDate, postHref } from "@/lib/content/categories";
 import type { Post } from "@/lib/content/types";
 import { cutCornerPolygon } from "@/lib/cut-corner";
+import { T } from "@/i18n/LocaleProvider";
 
 /**
  * Figma: Blog Post (image + Blog Post Text Container).
@@ -73,9 +74,9 @@ export function PostCard({
               className="after:absolute after:inset-0 hover:text-accent"
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
-              {post.isClip && <span className="sr-only">วิดีโอ: </span>}
+              {post.isClip && <span className="sr-only"><T k="video" /></span>}
               {post.title}
-              {external && <span className="sr-only"> (เปิดในแท็บใหม่)</span>}
+              {external && <span className="sr-only"><T k="newTab" /></span>}
             </Link>
           </h3>
           <p className="type-body-m line-clamp-2 text-fg-muted">{post.excerpt}</p>

@@ -7,7 +7,7 @@
  */
 const FRAMES = 7;
 
-export function Loading({ label = "กำลังโหลด", className = "" }: { label?: string; className?: string }) {
+export function Loading({ label, className = "" }: { label: string; className?: string }) {
   return (
     <span role="status" className={`ds-loading relative inline-block size-11 ${className}`}>
       {Array.from({ length: FRAMES }, (_, i) => (

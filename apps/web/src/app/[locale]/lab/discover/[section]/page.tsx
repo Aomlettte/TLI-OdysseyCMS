@@ -5,7 +5,7 @@ import { CardList } from "@/lab/CardList";
 export const dynamic = "force-dynamic";
 
 /** Section listing: chips filter, 9 per page (queries.sql Q2 + Q3). */
-export default async function LabSection({ params, searchParams }: PageProps<"/lab/discover/[section]">) {
+export default async function LabSection({ params, searchParams }: PageProps<"/[locale]/lab/discover/[section]">) {
   const { section } = await params;
   const { chip, page: pageParam, locale } = await searchParams;
 

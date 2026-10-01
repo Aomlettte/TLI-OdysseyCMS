@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { VlogClip } from "@/lib/content";
 import { useVlogPlayer } from "./VlogPlayer";
+import { useT } from "@/i18n/LocaleProvider";
 
 /**
  * Figma 645:12071 — a vertical TikTok clip card (9:16, radius 16).
@@ -26,6 +27,7 @@ export function TikTokClip({
   sizes: string;
   priority?: boolean;
 }) {
+  const t = useT();
   const title = clip.title || "Odyssey Vlog";
   const player = useVlogPlayer();
   return (
@@ -34,7 +36,7 @@ export function TikTokClip({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={
-        player ? `เล่นคลิป: ${title}` : `ดูบน TikTok: ${title} (เปิดในแท็บใหม่)`
+        player ? t.playClip(title) : t.watchOnTikTok(title)
       }
       aria-haspopup={player ? "dialog" : undefined}
       onClick={(event) => {

@@ -7,6 +7,7 @@
  * in the files next to this one, because no table stands behind them.
  */
 import "server-only";
+import type { Locale } from "@/i18n";
 import { bff } from "./bff";
 import { SECTIONS } from "./categories";
 import { contactPage } from "./contact-data";
@@ -46,15 +47,15 @@ export { categories, categoryLabel, formatDate, postHref, sectionHref, SECTIONS 
 
 // --------------------------------------------------------------- pages ----
 
-export async function getHomePage(): Promise<HomePage> {
-  const page = await bff.home();
+export async function getHomePage(locale: Locale): Promise<HomePage> {
+  const page = await bff.home(locale);
 
   return {
     ...homeChrome,
     discover: {
       ...homeChrome.discover,
       // The curated slot decides these three, falling back to the newest posts.
-      posts: cardsToPosts(page.discover, SECTIONS.news),
+      posts: cardsToPosts(page.discover, SECTIONS.news, locale),
     },
     innovation: {
       ...homeChrome.innovation,
@@ -74,15 +75,15 @@ export async function getHomePage(): Promise<HomePage> {
   };
 }
 
-export async function getDiscoverPage(): Promise<DiscoverPage> {
-  const page = await bff.discover();
+export async function getDiscoverPage(locale: Locale): Promise<DiscoverPage> {
+  const page = await bff.discover(locale);
 
-  const storyPosts = cardsToPosts(page.story, SECTIONS.story);
+  const storyPosts = cardsToPosts(page.story, SECTIONS.story, locale);
   const [feature, teaser] = storyPosts;
   const episodes = seriesToEpisodes(page.webtoon);
 
   return {
-    news: { ...discoverChrome.news, posts: cardsToPosts(page.news, SECTIONS.news) },
+    news: { ...discoverChrome.news, posts: cardsToPosts(page.news, SECTIONS.news, locale) },
     vlog: {
       ...discoverChrome.vlog,
       clips: page.vlog.map(cardToVlogClip).filter((clip) => clip !== null),
@@ -115,7 +116,7 @@ export async function getDiscoverPage(): Promise<DiscoverPage> {
     },
     knowledge: {
       ...discoverChrome.knowledge,
-      posts: cardsToPosts(page.knowledge, SECTIONS.knowledge),
+      posts: cardsToPosts(page.knowledge, SECTIONS.knowledge, locale),
     },
     webtoon: {
       ...discoverChrome.webtoon,
@@ -136,15 +137,16 @@ function splitInterviewee(
 
 /** A section listing page: chips, cards and paging, straight from the BFF. */
 export async function getSectionPage(
+  locale: Locale,
   section: string,
   params: { chip?: string; page?: string } = {},
 ): Promise<SectionListing> {
-  const page = await bff.section(section, params);
+  const page = await bff.section(locale, section, params);
   return {
     section: page.section,
     chips: page.chips,
     activeChip: page.activeChip,
-    posts: cardsToPosts(page.cards, page.section.slug),
+    posts: cardsToPosts(page.cards, page.section.slug, locale),
     clips: page.cards
       .filter((card) => card.format === "vlog")
       .map(cardToVlogClip)
@@ -156,22 +158,22 @@ export async function getSectionPage(
   };
 }
 
-export async function getPost(section: string, slug: string): Promise<PostFull | undefined> {
-  const [post, related] = await Promise.all([bff.post(slug, section), bff.related(slug)]);
-  return detailToPostFull(post, related) ?? undefined;
+export async function getPost(locale: Locale, section: string, slug: string): Promise<PostFull | undefined> {
+  const [post, related] = await Promise.all([bff.post(locale, slug, section), bff.related(locale, slug)]);
+  return detailToPostFull(post, related, locale) ?? undefined;
 }
 
-export async function listPosts(section?: string): Promise<Post[]> {
+export async function listPosts(locale: Locale, section?: string): Promise<Post[]> {
   if (!section) {
     // Only used for sitemaps and prefetching; the Discover sections cover it.
-    const page = await bff.discover();
+    const page = await bff.discover(locale);
     return [
-      ...cardsToPosts(page.news, SECTIONS.news),
-      ...cardsToPosts(page.knowledge, SECTIONS.knowledge),
-      ...cardsToPosts(page.story, SECTIONS.story),
+      ...cardsToPosts(page.news, SECTIONS.news, locale),
+      ...cardsToPosts(page.knowledge, SECTIONS.knowledge, locale),
+      ...cardsToPosts(page.story, SECTIONS.story, locale),
     ];
   }
-  return (await getSectionPage(section)).posts;
+  return (await getSectionPage(locale, section)).posts;
 }
 
 /**
@@ -182,8 +184,10 @@ export async function listPosts(section?: string): Promise<Post[]> {
  * here without anyone having to pin it.
  */
 /** The first page of innovation projects; the rest load as the reader scrolls. */
-export async function listProjects(): Promise<{ projects: Project[]; page: number; totalPages: number }> {
-  const page = await bff.section(SECTIONS.innovation);
+export async function listProjects(
+  locale: Locale,
+): Promise<{ projects: Project[]; page: number; totalPages: number }> {
+  const page = await bff.section(locale, SECTIONS.innovation);
   return {
     projects: page.cards.map(cardToProject).filter((project): project is Project => project !== null),
     page: page.page,
@@ -197,8 +201,10 @@ export async function listProjects(): Promise<{ projects: Project[]; page: numbe
  * listing is read.
  */
 /** The framework copy and the first page of portfolio items; the rest load on scroll. */
-export async function getPortfolioPage(): Promise<PortfolioPage & { page: number; totalPages: number }> {
-  const first = await bff.section(SECTIONS.portfolio);
+export async function getPortfolioPage(
+  locale: Locale,
+): Promise<PortfolioPage & { page: number; totalPages: number }> {
+  const first = await bff.section(locale, SECTIONS.portfolio);
   const items = first.cards
     .map((card) => cardToPortfolioItem(card, portfolioCoverCrops))
     .filter((item): item is PortfolioItem => item !== null);
@@ -216,8 +222,8 @@ export async function getPortfolioPage(): Promise<PortfolioPage & { page: number
  * episodes and links are the webtoon series in the CMS. Every episode, not the
  * few the Discover block shows; each one opens on the reader's site.
  */
-export async function getBooBuddiesPage(): Promise<BooBuddiesPage> {
-  const series = await bff.webtoon(BOO_BUDDIES);
+export async function getBooBuddiesPage(locale: Locale): Promise<BooBuddiesPage> {
+  const series = await bff.webtoon(locale, BOO_BUDDIES);
   return {
     ...booBuddies,
     title: series?.title ?? "The Boo Buddies",

@@ -68,8 +68,9 @@ export function PreviewModal({
   }, [siteOrigin]);
 
   useEffect(() => {
-    if (ready && post) frame.current?.contentWindow?.postMessage({ type: POST, post }, siteOrigin);
-  }, [ready, post, siteOrigin]);
+    // The language goes too: the site's own words around the draft follow it.
+    if (ready && post) frame.current?.contentWindow?.postMessage({ type: POST, post, locale }, siteOrigin);
+  }, [ready, post, locale, siteOrigin]);
 
   useLayoutEffect(() => {
     const element = stage.current;

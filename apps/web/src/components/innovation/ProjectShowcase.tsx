@@ -3,6 +3,7 @@ import { formatDate, postHref } from "@/lib/content/categories";
 import type { Project } from "@/lib/content/types";
 import { cutCornerPolygon } from "@/lib/cut-corner";
 import { ButtonLink } from "@/components/ui/Button";
+import { T } from "@/i18n/LocaleProvider";
 
 /**
  * Figma 170:9566 — the Innovation Projects list.
@@ -14,7 +15,7 @@ import { ButtonLink } from "@/components/ui/Button";
  */
 export function ProjectShowcase({ projects }: { projects: Project[] }) {
   if (projects.length === 0) {
-    return <p className="type-body-m text-fg-muted">ยังไม่มีโปรเจกต์</p>;
+    return <p className="type-body-m text-fg-muted"><T k="noProjects" /></p>;
   }
 
   return (

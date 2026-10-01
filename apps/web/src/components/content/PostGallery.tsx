@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Media } from "@/lib/content";
 import { Icon } from "@/components/ui/Icon";
+import { useT } from "@/i18n/LocaleProvider";
 
 /**
  * Figma 170:9316 — the strip of pictures under the article.
@@ -26,6 +27,7 @@ import { Icon } from "@/components/ui/Icon";
 const useMeasureEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 export function PostGallery({ items }: { items: Media[] }) {
+  const t = useT();
   const track = useRef<HTMLUListElement>(null);
   const [page, setPage] = useState(0);
   const [pages, setPages] = useState(1);
@@ -114,7 +116,7 @@ export function PostGallery({ items }: { items: Media[] }) {
             <button
               key={index}
               type="button"
-              aria-label={`หน้า ${index + 1} ของ ${pages}`}
+              aria-label={t.galleryPage(index + 1, pages)}
               aria-current={index === page ? "true" : undefined}
               onClick={() => go(index)}
               className={
@@ -140,12 +142,13 @@ function Arrow({
   disabled: boolean;
   onClick: () => void;
 }) {
+  const t = useT();
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label={side === "left" ? "รูปก่อนหน้า" : "รูปถัดไป"}
+      aria-label={side === "left" ? t.prevImage : t.nextImage}
       // Figma `icon_button`, outline size S (170:9324): 1px border, fully
       // rounded, a 20px glyph centred in 32px. Disabled keeps its place so the
       // row does not jump when you reach either end.

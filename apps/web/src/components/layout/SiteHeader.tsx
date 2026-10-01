@@ -1,12 +1,13 @@
 "use client";
 
 import { IntentLink } from "@/components/ui/IntentLink";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { employeeLink, mainNav } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/motion/Reveal";
+import { usePagePath } from "@/i18n/LocaleProvider";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
 
 function isActive(pathname: string, href: string) {
@@ -15,7 +16,7 @@ function isActive(pathname: string, href: string) {
 
 /** Figma: Navigation — sticky white bar, 80px desktop. */
 export function SiteHeader() {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -66,9 +67,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-(--space-8)">
             <div className="hidden items-center gap-(--space-8) sm:flex">
               {/* Figma nav_button_group: secondary + primary, size L. */}
-              <ButtonLink href="/" variant="outline" size="l" aria-label="Language: English">
-                EN
-              </ButtonLink>
+              <LanguageSwitch />
               <ButtonLink href={employeeLink.href} size="l" arrow>
                 {employeeLink.label}
               </ButtonLink>
@@ -123,9 +122,7 @@ export function SiteHeader() {
             );
           })}
           <div className="mt-6 flex gap-(--space-8) sm:hidden">
-            <ButtonLink href="/" variant="outline" size="l" onClick={() => setOpen(false)}>
-              EN
-            </ButtonLink>
+            <LanguageSwitch onClick={() => setOpen(false)} />
             <ButtonLink href={employeeLink.href} size="l" arrow onClick={() => setOpen(false)}>
               {employeeLink.label}
             </ButtonLink>

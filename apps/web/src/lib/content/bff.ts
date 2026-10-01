@@ -1,5 +1,6 @@
 import "server-only";
 import { notFound, permanentRedirect } from "next/navigation";
+import type { Locale } from "@/i18n";
 import type {
   Card,
   DiscoverPage as ApiDiscoverPage,
@@ -18,15 +19,16 @@ import type {
  */
 const BFF_URL = (process.env["BFF_URL"] ?? "http://localhost:3001").replace(/\/+$/, "");
 
-type Options = { locale?: string; searchParams?: Record<string, string | undefined> };
+type Options = { locale: Locale; searchParams?: Record<string, string | undefined> };
 
 /** Every BFF response carries this tag; /api/revalidate expires it. */
 export const CONTENT_TAG = "content";
 const REVALIDATE_SECONDS = 300;
 
-async function get<T>(path: string, options: Options = {}): Promise<T> {
+async function get<T>(path: string, options: Options): Promise<T> {
   const url = new URL(`${BFF_URL}${path}`);
-  url.searchParams.set("locale", options.locale ?? "th");
+  // Part of the URL, so each language is cached apart (one tag expires both).
+  url.searchParams.set("locale", options.locale);
   for (const [key, value] of Object.entries(options.searchParams ?? {})) {
     if (value) url.searchParams.set(key, value);
   }
@@ -52,14 +54,14 @@ async function get<T>(path: string, options: Options = {}): Promise<T> {
 }
 
 export const bff = {
-  home: () => get<ApiHomePage>("/api/home"),
-  discover: () => get<ApiDiscoverPage>("/api/discover"),
-  section: (section: string, params: { chip?: string; page?: string } = {}) =>
-    get<SectionPage>(`/api/sections/${section}`, { searchParams: params }),
-  post: (slug: string, section?: string) =>
-    get<PostDetail>(`/api/posts/${slug}`, { searchParams: { section } }),
-  related: (slug: string) => get<Card[]>(`/api/posts/${slug}/related`),
-  webtoon: (series: string) => get<WebtoonSeries>(`/api/webtoon/${series}`),
+  home: (locale: Locale) => get<ApiHomePage>("/api/home", { locale }),
+  discover: (locale: Locale) => get<ApiDiscoverPage>("/api/discover", { locale }),
+  section: (locale: Locale, section: string, params: { chip?: string; page?: string } = {}) =>
+    get<SectionPage>(`/api/sections/${section}`, { locale, searchParams: params }),
+  post: (locale: Locale, slug: string, section?: string) =>
+    get<PostDetail>(`/api/posts/${slug}`, { locale, searchParams: { section } }),
+  related: (locale: Locale, slug: string) => get<Card[]>(`/api/posts/${slug}/related`, { locale }),
+  webtoon: (locale: Locale, series: string) => get<WebtoonSeries>(`/api/webtoon/${series}`, { locale }),
 };
 
 export type { Card, PostDetail, SectionPage, WebtoonSeries };

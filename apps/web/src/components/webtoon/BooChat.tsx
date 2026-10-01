@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { BooCharacter } from "@/lib/content";
 import { isTouchDevice, teamsLink, type TeamsLink } from "@/lib/teams";
 import { Reveal } from "./Reveal";
+import { useT } from "@/i18n/LocaleProvider";
 
 /** Touch screens, and anything narrower than the desktop layout. */
 const AUTO_QUERY = "(hover: none), (max-width: 1023px)";
@@ -28,6 +29,7 @@ const HINT_MS = 12000;
  * phone or tablet the link goes to the app directly.
  */
 export function BooChat({ characters }: { characters: BooCharacter[] }) {
+  const t = useT();
   const row = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState<string | null>(null);
   const [opening, setOpening] = useState<{ name: string; web: string } | null>(
@@ -109,14 +111,14 @@ export function BooChat({ characters }: { characters: BooCharacter[] }) {
       <p role="status" className="type-body-s min-h-6 text-center text-fg">
         {opening && (
           <>
-            กำลังเปิด Microsoft Teams เพื่อคุยกับ{opening.name} · ไม่มีแอป?{" "}
+            {t.openingTeams(opening.name)}{" "}
             <a
               href={opening.web}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-2 hover:no-underline"
             >
-              เปิดใน Teams บนเว็บ
+              {t.openTeamsWeb}
             </a>
           </>
         )}
@@ -143,6 +145,7 @@ function AvatarTile({
   active: boolean;
   onOpenTeams: (name: string, link: TeamsLink) => void;
 }) {
+  const t = useT();
   const { box } = character.avatar;
   const teams = teamsLink(character.chatHref);
   // The https deep link, not the launcher page: a phone hands it to the app.
@@ -169,7 +172,7 @@ function AvatarTile({
       }}
       aria-label={
         href
-          ? `คุยกับ ${character.name}${teams ? " ใน Microsoft Teams" : external ? " (เปิดในแท็บใหม่)" : ""}`
+          ? t.chatWith(character.name, teams ? "teams" : external ? "newTab" : null)
           : undefined
       }
       data-active={active || undefined}

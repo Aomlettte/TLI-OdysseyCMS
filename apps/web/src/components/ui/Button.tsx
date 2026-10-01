@@ -78,6 +78,10 @@ const styles: Record<Variant, Record<Tone, string>> = {
   },
 };
 
+/** The button look alone, for an element that cannot be one of the components below. */
+export const buttonClass = ({ variant = "solid", tone = "accent", size = "m" }: { variant?: Variant; tone?: Tone; size?: Size } = {}) =>
+  `${base} ${sizes[size]} ${styles[variant][tone]}`;
+
 type ButtonLinkProps = Omit<ComponentProps<typeof Link>, "className" | "children"> & {
   variant?: Variant;
   tone?: Tone;

@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
  * URL is wrong, and `api` turns that into a Next redirect, so a shared link
  * from before a rename still lands on the article.
  */
-export default async function LabPost({ params, searchParams }: PageProps<"/lab/discover/[section]/[slug]">) {
+export default async function LabPost({ params, searchParams }: PageProps<"/[locale]/lab/discover/[section]/[slug]">) {
   const { section, slug } = await params;
   const { locale } = await searchParams;
   const loc = typeof locale === "string" ? locale : undefined;

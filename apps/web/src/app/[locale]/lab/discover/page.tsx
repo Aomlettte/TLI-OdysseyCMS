@@ -3,7 +3,7 @@ import { CardList } from "@/lab/CardList";
 
 export const dynamic = "force-dynamic";
 
-export default async function LabDiscover({ searchParams }: PageProps<"/lab/discover">) {
+export default async function LabDiscover({ searchParams }: PageProps<"/[locale]/lab/discover">) {
   const { locale } = await searchParams;
   const page = await api.discover(typeof locale === "string" ? locale : undefined);
 

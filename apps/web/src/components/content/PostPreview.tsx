@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { PostDetail } from "@odyssey/contract";
 import { detailToPostFull } from "@/lib/content/from-bff";
 import type { PostFull } from "@/lib/content/types";
+import { dictionary, toLocale, type Locale } from "@/i18n";
+import { LocaleProvider, useLocale } from "@/i18n/LocaleProvider";
 import { PostArticle } from "./PostArticle";
 
 /**
@@ -23,11 +25,13 @@ const NO_COVER = { src: "/images/preview-no-cover.svg", alt: "", width: 1058, he
 export function PostPreview({ adminOrigins }: { adminOrigins: string[] }) {
   const [post, setPost] = useState<PostFull | null>(null);
   const [broken, setBroken] = useState(false);
+  // The back office's TH/EN toggle, not the site's cookie.
+  const [locale, setLocale] = useState<Locale>(useLocale());
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (!adminOrigins.includes(event.origin)) return;
-      const data = event.data as { type?: string; post?: unknown } | null;
+      const data = event.data as { type?: string; post?: unknown; locale?: unknown } | null;
       if (data?.type !== PREVIEW_POST) return;
       const parsed = PostDetail.safeParse(data.post);
       if (!parsed.success) {
@@ -35,8 +39,10 @@ export function PostPreview({ adminOrigins }: { adminOrigins: string[] }) {
         setBroken(true);
         return;
       }
+      const next = toLocale(data.locale);
       setBroken(false);
-      setPost(detailToPostFull(parsed.data, [], parsed.data.cover ? undefined : NO_COVER));
+      setLocale(next);
+      setPost(detailToPostFull(parsed.data, [], next, parsed.data.cover ? undefined : NO_COVER));
     };
     window.addEventListener("message", onMessage);
     // The draft goes only to an allowed origin; "ready" carries nothing.
@@ -53,7 +59,7 @@ export function PostPreview({ adminOrigins }: { adminOrigins: string[] }) {
   }, [adminOrigins]);
 
   if (broken) {
-    return <p className="container-page type-body-m py-(--space-72) text-fg-subtle">แสดงตัวอย่างไม่ได้</p>;
+    return <p className="container-page type-body-m py-(--space-72) text-fg-subtle">{dictionary(locale).previewFailed}</p>;
   }
   if (!post) {
     return (
@@ -64,5 +70,9 @@ export function PostPreview({ adminOrigins }: { adminOrigins: string[] }) {
       </div>
     );
   }
-  return <PostArticle post={post} />;
+  return (
+    <LocaleProvider locale={locale}>
+      <PostArticle post={post} />
+    </LocaleProvider>
+  );
 }

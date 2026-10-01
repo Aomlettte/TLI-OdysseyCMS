@@ -83,6 +83,17 @@ Needs Node 22, pnpm, Docker.
   `CDN_BASE_URL` at a real CDN and this stops being on the path.
 - Responses are single-language. Pick with `pickLocale()`, which falls back to
   `th`, so the EN site lists the same posts as the TH one.
+- The site is Thai by default with an EN switch, and the language lives in a
+  `locale` cookie, not the URL: `apps/web/src/proxy.ts` rewrites every page to
+  `app/[locale]/…` (each page prerendered once per language), and `/en/<path>`
+  sets the cookie and redirects to `<path>` — the switch and the shareable
+  link. Pages take the locale from `params`, never `cookies()` (that would make
+  every page dynamic); client components use `useLocale()`/`useT()`, server
+  components `<T k="…" />` or `dictionary(locale)` (`src/i18n`). The design copy
+  is English in both languages on purpose; the dictionary holds only what is
+  Thai on the Thai site. Use `usePagePath()`, not `usePathname()`, which
+  returns `/th/…` while prerendering and breaks hydration. The switch is a
+  plain `<a>`: a prefetch of `/en/…` would flip the language on hover.
 - The BFF validates every response against `@odyssey/contract` before sending.
   If an adapter drifts, it fails there — not in the browser.
 - The BFF's one write is `POST /api/posts/:slug/view` → `ViewCounter`

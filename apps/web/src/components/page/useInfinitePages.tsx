@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loading } from "@/components/ui/Loading";
+import { useLocale, useT } from "@/i18n/LocaleProvider";
 
 /**
  * A section listing that keeps loading as you scroll: the page renders the
@@ -33,6 +34,7 @@ export function useInfinitePages<T>({
   const [loaded, setLoaded] = useState(page);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const busy = useRef(false);
+  const locale = useLocale();
   const done = loaded >= totalPages;
 
   const loadMore = useCallback(async () => {
@@ -40,7 +42,7 @@ export function useInfinitePages<T>({
     busy.current = true;
     setState("loading");
     try {
-      const query = new URLSearchParams({ page: String(loaded + 1), ...(chip ? { chip } : {}) });
+      const query = new URLSearchParams({ page: String(loaded + 1), locale, ...(chip ? { chip } : {}) });
       const response = await fetch(`/api/sections/${section}?${query}`);
       if (!response.ok) throw new Error(String(response.status));
       const next = (await response.json()) as Page;
@@ -55,7 +57,7 @@ export function useInfinitePages<T>({
     } finally {
       busy.current = false;
     }
-  }, [done, loaded, chip, section, pick, keyOf]);
+  }, [done, loaded, chip, section, locale, pick, keyOf]);
 
   return { items, loadMore, state, done };
 }
@@ -71,6 +73,7 @@ export function LoadMore({
   done: boolean;
 }) {
   const sentinel = useRef<HTMLDivElement>(null);
+  const t = useT();
 
   useEffect(() => {
     const element = sentinel.current;
@@ -86,14 +89,14 @@ export function LoadMore({
   if (done) return null;
   return (
     <div ref={sentinel} className="mt-(--space-32) flex min-h-11 justify-center" aria-live="polite">
-      {state === "loading" && <Loading label="กำลังโหลดเนื้อหาเพิ่ม" />}
+      {state === "loading" && <Loading label={t.loadingMore} />}
       {state === "error" && (
         <button
           type="button"
           onClick={loadMore}
           className="type-body-m text-link hover:text-link-hover hover:underline active:text-link-press"
         >
-          โหลดไม่สำเร็จ · ลองอีกครั้ง
+          {t.loadFailed}
         </button>
       )}
     </div>
