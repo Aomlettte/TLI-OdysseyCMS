@@ -400,3 +400,57 @@
     transform: none !important;
   }
 }
+
+/* ------------------------------------------------------ View transitions ---
+   app/template.tsx tags each page; the browser animates between snapshots.
+   Asymmetric on purpose: the old page leaves quickly (150ms) so it does not
+   compete; the new one waits for it, then rises 12px and comes into focus. */
+:root {
+  --vt-exit: 150ms;
+  --vt-enter: 260ms;
+  --vt-move: 420ms;
+  --vt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The header stays a header: only the page's own snapshot moves. */
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(.vt-page-exit) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.vt-page-enter) {
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) var(--vt-ease) both vt-rise;
+}
+::view-transition-old(.vt-page-update) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.vt-page-update) {
+  animation: var(--vt-enter) ease-out both vt-fade;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes vt-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
