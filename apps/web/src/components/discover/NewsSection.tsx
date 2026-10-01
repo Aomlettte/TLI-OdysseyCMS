@@ -20,7 +20,7 @@ export function NewsSection({ news }: { news: DiscoverPage["news"] }) {
             </ButtonLink>
           }
         />
-        <div className="grid gap-(--space-32) lg:grid-cols-[949fr_295fr]">
+        <div data-reveal-group className="grid gap-(--space-32) lg:grid-cols-[949fr_295fr]">
           <PostCard
             post={featured}
             size="featured"

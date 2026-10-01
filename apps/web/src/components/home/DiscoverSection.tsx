@@ -22,6 +22,7 @@ export function DiscoverSection({
       <div className="container-page section-y flex flex-col gap-(--space-32)">
         <ScrollReveal>
           <SectionHeading
+            reveal={false}
             title={discover.title}
             description={discover.description}
           />

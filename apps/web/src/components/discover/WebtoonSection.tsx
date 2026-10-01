@@ -54,7 +54,7 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
           {/* Episodes — list on desktop */}
           <div className="glass hidden w-full flex-col backdrop-blur-xs backdrop-saturate-125 gap-(--space-16) rounded-2xl p-(--space-24) lg:flex">
             <h3 className="type-heading-l text-fg">{webtoon.episodesLabel}</h3>
-            <ul className="flex flex-col gap-(--space-8)">
+            <ul data-reveal-group className="flex flex-col gap-(--space-8)">
               {webtoon.episodes.map((episode) => (
                 <li key={episode.slug}>
                   {/* An episode is read on the reader's site (read_url), in a new tab. */}
@@ -80,7 +80,7 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
         </div>
 
         {/* Episodes — cards on tablet / mobile */}
-        <ul className="scrollbar-none -mx-(--layout-page-padding) flex snap-x snap-mandatory gap-(--space-32) overflow-x-auto px-(--layout-page-padding) scroll-px-(--layout-page-padding) lg:hidden">
+        <ul data-reveal-group className="scrollbar-none -mx-(--layout-page-padding) flex snap-x snap-mandatory gap-(--space-32) overflow-x-auto px-(--layout-page-padding) scroll-px-(--layout-page-padding) lg:hidden">
           {webtoon.episodes.map((episode) => (
             <li key={episode.slug} className="w-[78%] shrink-0 snap-start sm:w-[45%]">
               <EpisodeCard episode={episode} href={episode.href ?? webtoon.href} />

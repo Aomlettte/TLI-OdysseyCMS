@@ -11,7 +11,7 @@ import {
  */
 export default function Loading() {
   return (
-    <div role="status" aria-label="กำลังโหลด">
+    <div role="status" aria-label="กำลังโหลด" className="skeleton-delayed">
       <SubHeaderSkeleton />
       <div className="container-page flex flex-col gap-(--space-32) py-(--space-48) lg:py-(--space-72)">
         <div className="flex flex-col gap-(--space-8)">

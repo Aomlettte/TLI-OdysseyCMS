@@ -17,7 +17,7 @@ export function KnowledgeSection({ knowledge }: { knowledge: DiscoverPage["knowl
             </ButtonLink>
           }
         />
-        <ul className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
+        <ul data-reveal-group className="grid gap-(--space-32) sm:grid-cols-2 lg:grid-cols-3">
           {knowledge.posts.map((post) => (
             <li key={post.slug}>
               <PostCard

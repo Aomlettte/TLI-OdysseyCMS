@@ -43,7 +43,7 @@ export function FrameworkSection({ framework }: { framework: PortfolioPage["fram
         <h2 className="type-heading-xl text-center">{framework.title}</h2>
 
         {/* Figma 623:8067: inset 56px, five 191px columns 52px apart (5*191 + 4*52 = 1163). */}
-        <ul
+        <ul data-reveal-group
           aria-label={framework.title}
           className="scrollbar-none -mx-(--layout-page-padding) flex snap-x snap-mandatory gap-(--space-24) overflow-x-auto px-(--layout-page-padding) scroll-px-(--layout-page-padding) lg:mx-0 lg:grid lg:grid-cols-5 lg:gap-x-[52px] lg:overflow-visible lg:px-14"
         >

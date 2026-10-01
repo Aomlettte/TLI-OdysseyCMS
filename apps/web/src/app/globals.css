@@ -400,3 +400,94 @@
     transform: none !important;
   }
 }
+
+/* ------------------------------------------------------ View transitions ---
+   app/template.tsx tags each page; the browser animates between snapshots.
+   Asymmetric on purpose: the old page leaves quickly (150ms) so it does not
+   compete; the new one waits for it, then rises 12px and comes into focus. */
+:root {
+  --vt-exit: 150ms;
+  --vt-enter: 260ms;
+  --vt-move: 420ms;
+  --vt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The header stays a header: only the page's own snapshot moves. */
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(.vt-page-exit) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.vt-page-enter) {
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) var(--vt-ease) both vt-rise;
+}
+::view-transition-old(.vt-page-update) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.vt-page-update) {
+  animation: var(--vt-enter) ease-out both vt-fade;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes vt-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------- Scroll reveal ---
+   components/motion/RevealObserver: [data-reveal] blocks and the children of
+   [data-reveal-group] rise into place as they scroll in, left to right within
+   a row (--reveal-delay). Hidden only under html.reveal-ready, which a boot
+   script sets before the first paint and never sets for reduced motion.
+   `translate`, not `transform`, so an item's own transform is left alone. */
+.reveal-ready [data-reveal]:not([data-shown]),
+.reveal-ready [data-reveal-group] > :not([data-shown]) {
+  opacity: 0;
+  translate: 0 28px;
+}
+.reveal-ready [data-reveal],
+.reveal-ready [data-reveal-group] > * {
+  transition:
+    opacity 600ms ease-out var(--reveal-delay, 0ms),
+    translate 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+/* Loading skeletons wait 300ms before showing: a page that arrives sooner
+   (most do, from cache) appears directly, with no skeleton flash. */
+.skeleton-delayed {
+  animation: skeleton-appear 200ms ease-out 300ms both;
+}
+@keyframes skeleton-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* PageHeader's band (and anything else tagged vt-still) never moves. */
+::view-transition-group(.vt-still),
+::view-transition-old(.vt-still),
+::view-transition-new(.vt-still) {
+  animation: none;
+}
+::view-transition-old(.vt-still) {
+  display: none;
+}

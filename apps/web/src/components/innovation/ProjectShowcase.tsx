@@ -18,7 +18,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   }
 
   return (
-    <ul className="flex flex-col gap-(--space-48) lg:gap-(--space-96)">
+    <ul data-reveal-group className="flex flex-col gap-(--space-48) lg:gap-(--space-96)">
       {projects.map((project, index) => (
         <li key={project.slug}>
           <ProjectRow project={project} flipped={index % 2 === 1} priority={index === 0} />

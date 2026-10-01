@@ -9,7 +9,7 @@ import { CardGridSkeleton, Skeleton } from "@/components/ui/Skeleton";
  */
 export default function Loading() {
   return (
-    <div role="status" aria-label="กำลังโหลด">
+    <div role="status" aria-label="กำลังโหลด" className="skeleton-delayed">
       <Skeleton className="h-[280px] w-full sm:h-[420px]" />
       <div className="container-page flex flex-col items-center gap-(--space-32) py-(--space-48) lg:py-(--space-72)">
         <div className="flex w-full flex-col items-center gap-(--space-8)">

@@ -28,7 +28,7 @@ export function BooCharacters({ title, characters }: { title: string; characters
   return (
     <section className="flex flex-col gap-(--space-24)">
       <h2 className="font-display text-[36px] leading-[44px] font-bold">{title}</h2>
-      <ul className="grid justify-center gap-(--space-32) sm:justify-start lg:grid-cols-2">
+      <ul data-reveal-group className="grid justify-center gap-(--space-32) sm:justify-start lg:grid-cols-2">
         {characters.map((character) => (
           <li key={character.id} className="group relative isolate h-40 w-60 overflow-hidden rounded-(--ds-sizing-16) border border-(--ds-brand-secondary-sunshine-yellow-t900) bg-(--ds-brand-secondary-crystal-white)">
             {/* Vector art (240×160): sharp at any density, no optimiser. */}

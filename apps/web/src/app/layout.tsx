@@ -3,6 +3,8 @@ import { Sarabun } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { REVEAL_BOOT } from "@/components/motion/reveal-boot";
+import { RevealObserver } from "@/components/motion/RevealObserver";
 import "./globals.css";
 
 const sarabun = Sarabun({
@@ -39,8 +41,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="th" className={`${sarabun.variable} ${dbOzoneX.variable}`}>
+    <html lang="th" className={`${sarabun.variable} ${dbOzoneX.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Before the first paint, so revealed-on-scroll content never flashes (RevealObserver). */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />
+      </head>
       <body id="top" className="flex min-h-dvh flex-col">
+        <RevealObserver />
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

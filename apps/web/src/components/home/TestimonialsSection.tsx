@@ -39,6 +39,7 @@ export function TestimonialsSection({
         <div className="flex flex-col gap-(--space-32)">
           <ScrollReveal>
             <SectionHeading
+              reveal={false}
               title={testimonials.title}
               description={testimonials.description}
             />

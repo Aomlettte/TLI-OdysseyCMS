@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import { pageHeaders, type PageHeaderKey } from "@/config/page-headers";
 
 /**
@@ -31,6 +31,9 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
   const fromBottom = (top: number, height: number) => px(BAND - top - height);
 
   return (
+    // Its own view transition with no animation: the band swaps in place
+    // while the page content below fades and rises (app/template.tsx).
+    <ViewTransition name="page-header" share="vt-still" enter="vt-still" exit="vt-still" default="none">
     <section
       className="relative isolate overflow-hidden bg-[#e4e9ec] [container-type:inline-size]"
       style={
@@ -98,5 +101,6 @@ export function PageHeader({ page }: { page: PageHeaderKey }) {
         </p>
       </div>
     </section>
+    </ViewTransition>
   );
 }
