@@ -4,7 +4,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { useLocale, usePagePath, useT } from "@/i18n/LocaleProvider";
 
 /**
- * TH ⇄ EN. Goes to /en/<this page> (or /th/…), which proxy.ts turns into the
+ * ไทย ⇄ EN. Goes to /en/<this page> (or /th/…), which proxy.ts turns into the
  * language cookie and a redirect back here.
  *
  * A plain <a> with a full page load, on purpose: a Next <Link> would prefetch
@@ -15,6 +15,8 @@ export function LanguageSwitch({ onClick }: { onClick?: () => void }) {
   const locale = useLocale();
   const pathname = usePagePath();
   const other = locale === "th" ? "en" : "th";
+  // Each language named in itself: "EN" on the Thai site, "ไทย" on the English one.
+  const label = other === "th" ? "ไทย" : "EN";
   return (
     <a
       href={`/${other}${pathname === "/" ? "" : pathname}`}
@@ -30,11 +32,11 @@ export function LanguageSwitch({ onClick }: { onClick?: () => void }) {
       }}
       hrefLang={other}
       lang={other}
-      // Starts with the visible "EN"/"TH", so voice control finds it by what it says.
-      aria-label={`${other.toUpperCase()} · ${useT().switchLanguage}`}
+      // Starts with the visible label, so voice control finds it by what it says.
+      aria-label={`${label} · ${useT().switchLanguage}`}
       className={buttonClass({ variant: "outline", size: "l" })}
     >
-      {other.toUpperCase()}
+      {label}
     </a>
   );
 }
