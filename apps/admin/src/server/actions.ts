@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { refreshSite } from "./site";
 import { requireRole, requireUser, type AdminRole } from "./auth";
 import { NO_WRITE, canWrite, denyChange } from "./permissions";
 import { createUser, resetPassword, updateUser, type UserResult } from "./users";
@@ -51,6 +52,12 @@ import { youTubeCover, type YouTubeCoverResult } from "./youtube";
  * What each role may change is `permissions.ts`.
  */
 
+/** A content write landed: refresh this back-office page and the public site's cache. */
+async function changed(path: string): Promise<void> {
+  revalidatePath(path);
+  await refreshSite();
+}
+
 /** The picker's grid: one page, and the total for the pager. */
 export async function mediaPageAction(query: string, page: number, pageSize: number) {
   await requireUser();
@@ -68,7 +75,7 @@ export async function savePostAction(input: PostInput, action: SaveAction): Prom
   if (denied) return { ok: false, errors: { _: denied } };
 
   const result = await savePost(input, action, user.id);
-  if (result.ok) revalidatePath("/posts");
+  if (result.ok) await changed("/posts");
   return result;
 }
 
@@ -83,7 +90,7 @@ export async function youTubeCoverAction(videoUrl: string): Promise<YouTubeCover
   const user = await requireUser();
   if (!canWrite(user.role)) return { ok: false, error: NO_WRITE };
   const result = await youTubeCover(videoUrl, user.id);
-  if (result.ok && !result.reused) revalidatePath("/media");
+  if (result.ok && !result.reused) await changed("/media");
   return result;
 }
 
@@ -92,7 +99,7 @@ export async function tikTokClipAction(url: string): Promise<TikTokClipResult> {
   const user = await requireUser();
   if (!canWrite(user.role)) return { ok: false, error: NO_WRITE };
   const result = await tikTokClip(url, user.id);
-  if (result.ok && !result.reused) revalidatePath("/media");
+  if (result.ok && !result.reused) await changed("/media");
   return result;
 }
 
@@ -101,21 +108,21 @@ export async function deletePostAction(id: string): Promise<void> {
   const denied = await denyChange(user, { publishes: false, table: "post", id });
   if (denied) throw new Error(denied);
   await deletePost(id, user.id);
-  revalidatePath("/posts");
+  await changed("/posts");
 }
 
 export async function updateMediaAltAction(id: string, altTh: string, altEn: string): Promise<void> {
   const user = await requireUser();
   if (!canWrite(user.role)) throw new Error(NO_WRITE);
   await updateMediaAlt(id, altTh, altEn);
-  revalidatePath("/media");
+  await changed("/media");
 }
 
 export async function deleteMediaAction(id: string): Promise<DeleteResult> {
   const user = await requireUser();
   if (!canWrite(user.role)) return { ok: false, usage: [] };
   const result = await deleteMedia(id);
-  if (result.ok) revalidatePath("/media");
+  if (result.ok) await changed("/media");
   return result;
 }
 
@@ -134,27 +141,27 @@ export async function setSlotItemsAction(
   if (denied) return { ok: false, error: denied };
 
   const result = await setSlotItems(slotKey, picks, user.id);
-  if (result.ok) revalidatePath("/slots");
+  if (result.ok) await changed("/slots");
   return result;
 }
 
 export async function saveCategoryAction(input: CategoryInput): Promise<TaxonomyResult> {
   const user = await requireRole("admin");
   const result = await saveCategory(input, user.id);
-  if (result.ok) revalidatePath("/taxonomy");
+  if (result.ok) await changed("/taxonomy");
   return result;
 }
 
 export async function reorderCategoriesAction(ids: string[]): Promise<void> {
   const user = await requireRole("admin");
   await reorderCategories(ids, user.id);
-  revalidatePath("/taxonomy");
+  await changed("/taxonomy");
 }
 
 export async function saveAuthorAction(input: AuthorInput): Promise<TaxonomyResult> {
   const user = await requireRole("admin");
   const result = await saveAuthor(input, user.id);
-  if (result.ok) revalidatePath("/taxonomy");
+  if (result.ok) await changed("/taxonomy");
   return result;
 }
 
@@ -163,7 +170,7 @@ export async function saveEpisodeAction(input: EpisodeInput): Promise<WebtoonRes
   const denied = await denyChange(user, { publishes: input.publish, table: "webtoon_episode", id: input.id });
   if (denied) return { ok: false, error: denied };
   const result = await saveEpisode(input, user.id);
-  if (result.ok) revalidatePath("/webtoon");
+  if (result.ok) await changed("/webtoon");
   return result;
 }
 
@@ -172,7 +179,7 @@ export async function deleteEpisodeAction(id: string): Promise<void> {
   const denied = await denyChange(user, { publishes: false, table: "webtoon_episode", id });
   if (denied) throw new Error(denied);
   await deleteEpisode(id, user.id);
-  revalidatePath("/webtoon");
+  await changed("/webtoon");
 }
 
 export async function saveSeriesAction(input: SeriesInput): Promise<WebtoonResult> {
@@ -180,7 +187,7 @@ export async function saveSeriesAction(input: SeriesInput): Promise<WebtoonResul
   const denied = await denyChange(user, { publishes: input.publish, table: "webtoon_series", id: input.id });
   if (denied) return { ok: false, error: denied };
   const result = await saveSeries(input, user.id);
-  if (result.ok) revalidatePath("/webtoon");
+  if (result.ok) await changed("/webtoon");
   return result;
 }
 
@@ -189,7 +196,7 @@ export async function saveTestimonialAction(input: TestimonialInput): Promise<Te
   const denied = await denyChange(user, { publishes: input.publish, table: "testimonial", id: input.id });
   if (denied) return { ok: false, error: denied };
   const result = await saveTestimonial(input, user.id);
-  if (result.ok) revalidatePath("/testimonials");
+  if (result.ok) await changed("/testimonials");
   return result;
 }
 
@@ -199,7 +206,7 @@ export async function reorderTestimonialsAction(ids: string[]): Promise<void> {
   const denied = await denyChange(user, { publishes: true });
   if (denied) throw new Error(denied);
   await reorderTestimonials(ids, user.id);
-  revalidatePath("/testimonials");
+  await changed("/testimonials");
 }
 
 export async function deleteTestimonialAction(id: string): Promise<void> {
@@ -207,7 +214,7 @@ export async function deleteTestimonialAction(id: string): Promise<void> {
   const denied = await denyChange(user, { publishes: false, table: "testimonial", id });
   if (denied) throw new Error(denied);
   await deleteTestimonial(id, user.id);
-  revalidatePath("/testimonials");
+  await changed("/testimonials");
 }
 
 /** Post history for the history modal on the content list — loaded when it opens. */

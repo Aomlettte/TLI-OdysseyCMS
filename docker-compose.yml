@@ -115,6 +115,8 @@ services:
       BFF_URL: ${BFF_URL:-http://bff:3001}
       MEDIA_ORIGIN: ${MEDIA_ORIGIN:-http://minio:9000/odyssey}
       SITE_URL: ${WEB_BASE_URL:-http://localhost:3000}
+      # The back office posts here after a save to expire the cached BFF data.
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-local-dev-revalidate}
     ports:
       - "${WEB_PORT:-3000}:3000"
 
@@ -137,6 +139,8 @@ services:
       CDN_BASE_URL: ${CDN_BASE_URL:-/media}
       MEDIA_ORIGIN: ${MEDIA_ORIGIN:-http://minio:9000/odyssey}
       WEB_BASE_URL: ${WEB_BASE_URL:-http://localhost:3000}
+      WEB_INTERNAL_URL: http://web:3000
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-local-dev-revalidate}
       ADMIN_EMAIL_DOMAIN: ${ADMIN_EMAIL_DOMAIN:-}
       ADMIN_SESSION_SECRET: ${ADMIN_SESSION_SECRET:?set ADMIN_SESSION_SECRET in .env}
     ports:

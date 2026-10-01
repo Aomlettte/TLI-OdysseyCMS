@@ -20,6 +20,10 @@ const BFF_URL = (process.env["BFF_URL"] ?? "http://localhost:3001").replace(/\/+
 
 type Options = { locale?: string; searchParams?: Record<string, string | undefined> };
 
+/** Every BFF response carries this tag; /api/revalidate expires it. */
+export const CONTENT_TAG = "content";
+const REVALIDATE_SECONDS = 300;
+
 async function get<T>(path: string, options: Options = {}): Promise<T> {
   const url = new URL(`${BFF_URL}${path}`);
   url.searchParams.set("locale", options.locale ?? "th");
@@ -27,9 +31,14 @@ async function get<T>(path: string, options: Options = {}): Promise<T> {
     if (value) url.searchParams.set(key, value);
   }
 
-  // `no-store`, because an editor who presses Publish expects to see it. Moving
-  // to tag-based revalidation later means changing this line and nothing else.
-  const response = await fetch(url, { redirect: "manual", cache: "no-store" });
+  // Cached and tagged: the back office calls /api/revalidate after every save,
+  // which expires CONTENT_TAG, so an editor still sees a change on the next
+  // request. REVALIDATE_SECONDS is the safety net — and what makes a scheduled
+  // post appear, since nothing is saved when its time comes.
+  const response = await fetch(url, {
+    redirect: "manual",
+    next: { tags: [CONTENT_TAG], revalidate: REVALIDATE_SECONDS },
+  });
 
   if (response.status === 301) {
     const location = response.headers.get("location");

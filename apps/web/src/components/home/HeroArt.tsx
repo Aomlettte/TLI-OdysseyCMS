@@ -41,18 +41,22 @@ function Img({
   src,
   className = "",
   style,
+  priority = false,
 }: {
   src: string;
   className?: string;
   style?: CSSProperties;
+  /** The largest layer (the moon) is the page's LCP: fetch it first. */
+  priority?: boolean;
 }) {
-  // Decorative layers: empty alt, not optimised individually (SVG / pre-sized PNG).
+  // Decorative layers: empty alt, not optimised individually (SVG / pre-sized WebP).
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
       alt=""
       draggable={false}
+      {...(priority ? { fetchPriority: "high" as const } : {})}
       className={`absolute block max-w-none ${className}`}
       style={style}
     />
@@ -178,7 +182,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
 
       <Cloudy>
         <MaskedCloud
-          src={`${H}/cloud-a.png`}
+          src={`${H}/cloud-a.webp`}
           mask={`${H}/cloud-a-mask.svg`}
           box={{ left: 833, top: 164, width: 261, height: 95 }}
           maskPos={[-29.275, -10.079]}
@@ -190,7 +194,8 @@ export function HeroArt({ className = "" }: { className?: string }) {
       <ParallaxLayer depth={DEPTH.back}>
         <Reveal from="bottom" delay={DELAY.back}>
           <Img
-            src={`${H}/moon.png`}
+            src={`${H}/moon.webp`}
+            priority
             className="object-fill"
             style={boxStyle({
               left: 333.35,
@@ -204,7 +209,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
 
       <Cloudy>
         <Img
-          src={`${H}/cloud-b.png`}
+          src={`${H}/cloud-b.webp`}
           className="object-fill"
           style={boxStyle({ left: 804, top: 287, width: 566.17, height: 185 })}
         />
@@ -212,7 +217,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
 
       <Front>
         <Img
-          src={`${H}/person-right.png`}
+          src={`${H}/person-right.webp`}
           className="object-cover"
           style={boxStyle({ left: 636, top: 142, width: 471, height: 588 })}
         />
@@ -220,7 +225,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
 
       <Cloudy>
         <MaskedCloud
-          src={`${H}/cloud-c.png`}
+          src={`${H}/cloud-c.webp`}
           mask={`${H}/cloud-c-mask.svg`}
           box={{ left: 132.86, top: 133.08, width: 523.94, height: 211.73 }}
           maskPos={[-18.855, -16.077]}
@@ -239,7 +244,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
 
       <Front>
         <Img
-          src={`${H}/person-left.png`}
+          src={`${H}/person-left.webp`}
           className="object-cover"
           style={boxStyle({ left: 384, top: 80, width: 452, height: 633 })}
         />

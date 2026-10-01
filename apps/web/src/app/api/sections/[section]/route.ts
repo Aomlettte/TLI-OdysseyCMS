@@ -7,7 +7,7 @@ import { getSectionPage } from "@/lib/content";
  * page itself; this only ever serves page 2 onwards, so the BFF address stays
  * on the server.
  */
-export const dynamic = "force-dynamic";
+
 
 export async function GET(request: Request, { params }: { params: Promise<{ section: string }> }) {
   const { section } = await params;

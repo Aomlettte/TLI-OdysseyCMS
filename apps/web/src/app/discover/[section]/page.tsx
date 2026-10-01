@@ -16,8 +16,6 @@ import { InfinitePostGrid } from "@/components/page/InfinitePostGrid";
  * not-found page.
  */
 
-// An editor pressing Publish expects to see it; nothing here is prerendered.
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

@@ -8,8 +8,6 @@ export const metadata: Metadata = {
   description: "The Boo Buddies — Webtoon, AI Companion และตัวละครทั้งหก",
 };
 
-// Episodes are published from the back office; nothing here is prerendered.
-export const dynamic = "force-dynamic";
 
 /** Figma 834:28665 — the Webtoon "See More" lands here. */
 export default async function BooBuddiesPage() {

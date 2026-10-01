@@ -23,12 +23,12 @@ export function JourneyCta({ journey }: { journey: HomePage["journey"] }) {
           className="absolute top-[77%] left-[79.1%] hidden w-[30.5%] max-w-none -translate-1/2 -rotate-[17.13deg] md:block"
         />
         <img
-          src={`${S}/cta-orb.png`}
+          src={`${S}/cta-orb.webp`}
           alt=""
           className="absolute top-[86.5%] left-[11.5%] hidden w-[102px] -translate-1/2 -rotate-[17.95deg] md:block"
         />
         <img
-          src={`${S}/cta-walker.png`}
+          src={`${S}/cta-walker.webp`}
           alt=""
           className="absolute top-[16.9%] left-[79.1%] hidden h-[65.8%] w-auto md:block"
         />

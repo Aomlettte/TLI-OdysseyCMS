@@ -176,6 +176,14 @@ Needs Node 22, pnpm, Docker.
   `sin1`, next to the Neon database in Singapore. Vercel's default is `iad1`
   (US East); with the functions there every query crossed the Pacific and a
   page took 1–3 s instead of 0.2–0.8 s. Keep them in the database's region.
+- The site caches every BFF response (`apps/web/src/lib/content/bff.ts`, tag
+  `content`, 5-minute safety net). Every content write in the back office goes
+  through `changed()` in `server/actions.ts`, which calls the site's
+  `/api/revalidate` (`server/site.ts`, guarded by `REVALIDATE_SECRET`) — a new
+  write path that skips it leaves the site stale for up to five minutes. A
+  scheduled post appears within those five minutes of its time, since nothing
+  is saved when it comes. Listings load nine at a time and append on scroll
+  (`components/page/useInfinitePages.tsx` via the site's `/api/sections`).
 - `app/loading.tsx` (web) and `app/(admin)/loading.tsx` show a loading bar /
   skeleton the moment a link is clicked; every page reads data per request,
   so without them a click looks like it did nothing until the server answers.
@@ -213,9 +221,6 @@ Nothing else changes — no route, no component.
   in `src/lib/content/`. They have no table behind them, so there is nothing to
   read them from. The Portfolios grid itself is the `portfolio` section, read
   through the BFF like `/innovation`.
-- Every page is `dynamic = "force-dynamic"` and every BFF call is `no-store`, so
-  an editor sees a change immediately. Tag-based revalidation would be faster
-  and is a change to `apps/web/src/lib/content/bff.ts` alone.
 - Figma art-direction fields (`focus`, `crop`, `avatarShape`, `avatarTone`,
   `avatarBox`) have no column in the schema. They are presentation, so they
   stay in the frontend unless someone decides editors must control them —

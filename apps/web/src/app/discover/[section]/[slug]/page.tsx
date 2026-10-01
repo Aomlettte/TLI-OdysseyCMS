@@ -13,8 +13,6 @@ import { ViewBeacon } from "@/components/content/ViewBeacon";
  * back office and this changes.
  */
 
-// The site shows what is published *now*; nothing here is prerendered.
-export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
