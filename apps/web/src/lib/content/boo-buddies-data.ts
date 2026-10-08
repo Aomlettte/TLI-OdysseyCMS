@@ -25,6 +25,9 @@ export const booBuddies: BooBuddiesChrome = {
     name: "The Boo Buddies",
     text: "is a learning platform that combines Webtoon storytelling, an AI Companion, and Employee Insights to transform complex topics into engaging, easy-to-understand experiences that employees can apply in their everyday work.",
     cta: "Join the Boo buddies Community",
+    // The community chat in Microsoft Teams; a phone hands the link to the app.
+    ctaHref:
+      "https://teams.microsoft.com/l/message/19:eac80f58-95a9-4153-9d46-990e703947c4_f72ba367-6892-4d8b-b39f-59333a33502f@unq.gbl.spaces/1791425268713?context=%7B%22contextType%22%3A%22chat%22%7D",
     qrAlt: "The Boo Buddies บนมือถือ — อ่านบนมือถือ ง่ายกว่านะ สแกน QR Code เล้ยยย!",
   },
   whoTitle: "Who's in The Boo Buddies",
