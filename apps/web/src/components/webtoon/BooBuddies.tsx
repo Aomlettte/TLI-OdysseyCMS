@@ -103,11 +103,19 @@ export function BooBuddies({ page }: { page: BooBuddiesPage }) {
                 <span className="font-display text-[30px] leading-[36px] font-bold">{page.about.name}</span>{" "}
                 {page.about.text}
               </p>
-              {page.homeUrl && (
-                <ButtonLink href={page.homeUrl} variant="solid" tone="invert" arrow target="_blank" rel="noopener noreferrer">
-                  {page.about.cta}
-                </ButtonLink>
-              )}
+              <ButtonLink
+                href={page.about.ctaHref}
+                variant="solid"
+                tone="invert"
+                arrow
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {page.about.cta}
+                <span className="sr-only">
+                  <T k="newTab" />
+                </span>
+              </ButtonLink>
             </div>
           </section>
 

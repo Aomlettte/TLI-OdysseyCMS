@@ -307,7 +307,7 @@ export type BooCharacter = {
 /** The design-only half of the page: copy and characters. */
 export type BooBuddiesChrome = {
   chat: { title: string; description: string };
-  about: { name: string; text: string; cta: string; qrAlt: string };
+  about: { name: string; text: string; cta: string; ctaHref: string; qrAlt: string };
   whoTitle: string;
   chatOrder: string[];
   characters: BooCharacter[];
@@ -317,7 +317,7 @@ export type BooEpisode = { number: number; title: string; readUrl: string; isNew
 
 export type BooBuddiesPage = BooBuddiesChrome & {
   title: string;
-  /** Where "Join the community" and the QR banner go (series.home_url). */
+  /** Where the QR banner goes (series.home_url). */
   homeUrl: string | null;
   /** Newest first, as the BFF sends them. */
   episodes: BooEpisode[];
