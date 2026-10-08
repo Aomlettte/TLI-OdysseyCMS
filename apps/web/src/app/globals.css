@@ -501,9 +501,27 @@
 .reveal-ready [data-reveal="mask"]:not([data-shown]) > * {
   translate: 0 105%;
 }
+/* "letters": each child slides in from the right, one after another (the
+   stacked "The Stories / Behind / Our Success" lettering on Discover).
+   transform, so the children keep their own translate. */
+.reveal-ready [data-reveal="letters"]:not([data-shown]) {
+  opacity: 1;
+  translate: none;
+}
+.reveal-ready [data-reveal="letters"] > * {
+  transition:
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 600ms ease-out;
+}
+.reveal-ready [data-reveal="letters"] > :nth-child(2) { transition-delay: 120ms; }
+.reveal-ready [data-reveal="letters"] > :nth-child(3) { transition-delay: 240ms; }
+.reveal-ready [data-reveal="letters"]:not([data-shown]) > * {
+  opacity: 0;
+  transform: translateX(72px);
+}
 
-/* ---------------------------------------------------------- Our DNA motion ---
-   components/dna/DnaSections. Entrances ride the scroll reveal above; what
+/* ---------------------------------------------------------- Page motion ---
+   components/dna/DnaSections and components/discover/*. Entrances ride the scroll reveal above; what
    follows is the page's own: pictures settling, parallax tied to the scroll
    (animation-timeline: view(), ignored where unsupported — the page is simply
    still there), and two small loops. All of it off for reduced motion. */
@@ -538,7 +556,7 @@
     animation-timeline: auto, view();
     animation-range: normal, exit;
   }
-  .dna-parallax {
+  .motion-parallax {
     scale: 1.12;
     animation: dna-drift linear both;
     animation-timeline: view();
@@ -552,9 +570,36 @@
   li:nth-child(3) .dna-sparkle {
     animation-delay: -2.2s;
   }
-  .dna-float {
-    animation: dna-float 6s ease-in-out infinite;
+  .motion-float {
+    animation: motion-float 6s ease-in-out infinite;
   }
+  /* Shared with other pages: a slow breath (play buttons), clouds drifting,
+     a small wiggle every few seconds (the "New!" tag). transform only, so a
+     hover's scale and a Tailwind translate keep working. */
+  .motion-pulse {
+    animation: motion-pulse 2.4s ease-in-out infinite;
+  }
+  .motion-cloud {
+    animation: motion-cloud 18s ease-in-out infinite alternate;
+  }
+  .motion-wiggle {
+    animation: motion-wiggle 3.6s ease-in-out infinite;
+    transform-origin: 50% 80%;
+  }
+}
+@keyframes motion-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(255 255 255 / 0)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 14px rgb(255 255 255 / 0.55)); }
+}
+@keyframes motion-cloud {
+  from { transform: translateX(-24px); }
+  to { transform: translateX(24px); }
+}
+@keyframes motion-wiggle {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(-8deg); }
+  90% { transform: rotate(7deg); }
+  94% { transform: rotate(-4deg); }
 }
 @keyframes dna-settle {
   from { scale: 1.2; }
@@ -572,7 +617,7 @@
   0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
   50% { transform: scale(0.72) rotate(45deg); opacity: 0.7; }
 }
-@keyframes dna-float {
+@keyframes motion-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-8px); }
 }

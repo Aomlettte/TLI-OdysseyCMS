@@ -24,10 +24,10 @@ export function VlogSection({ vlog }: { vlog: DiscoverPage["vlog"] }) {
         src="/images/discover/vlog-bg.svg"
         alt=""
         aria-hidden
-        className="absolute top-0 left-1/2 -z-10 h-full w-[max(100%,1440px)] max-w-none -translate-x-1/2 object-cover"
+        className="motion-parallax absolute top-0 left-1/2 -z-10 h-full w-[max(100%,1440px)] max-w-none -translate-x-1/2 object-cover"
       />
       <div className="container-page section-y flex flex-col gap-(--space-32)">
-        <div className="flex flex-col items-center gap-(--space-2) text-center text-highlight">
+        <div data-reveal className="flex flex-col items-center gap-(--space-2) text-center text-highlight">
           <h2 className="type-heading-xl">{vlog.title}</h2>
           <p className="type-description-strong max-w-[640px] text-balance lg:max-w-none lg:text-nowrap">
             {vlog.description}
@@ -39,6 +39,7 @@ export function VlogSection({ vlog }: { vlog: DiscoverPage["vlog"] }) {
           <div className="relative">
             <ul
               ref={ref}
+              data-reveal-group
               aria-label={vlog.title}
               tabIndex={0}
               className="scrollbar-none -mx-(--layout-page-padding) flex snap-x snap-mandatory gap-(--space-32) overflow-x-auto px-(--layout-page-padding) scroll-px-(--layout-page-padding) lg:mx-0 lg:scroll-px-0 lg:px-0"

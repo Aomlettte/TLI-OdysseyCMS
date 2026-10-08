@@ -24,12 +24,18 @@ export function StorySection({ story }: { story: DiscoverPage["story"] }) {
       */}
       <div
         aria-hidden
-        className="absolute inset-y-0 right-0 -z-10 hidden bg-[#e9edfa] lg:block"
+        className="absolute inset-y-0 right-0 -z-10 hidden overflow-hidden bg-[#e9edfa] lg:block"
         style={{
           left: "calc(var(--layout-page-padding) + (100% - 2 * var(--layout-page-padding) - 64px) * 622 / 1212 + 32px)",
         }}
       >
-        <Image src="/images/discover/story-bg.webp" alt="" fill sizes="50vw" className="object-fill opacity-65" />
+        <Image
+          src="/images/discover/story-bg.webp"
+          alt=""
+          fill
+          sizes="50vw"
+          className="motion-parallax object-fill opacity-65"
+        />
         {/* Figma 499:7448 — 183.91deg wash from the top of the panel. */}
         <div
           className="absolute inset-0"
@@ -72,7 +78,7 @@ export function StorySection({ story }: { story: DiscoverPage["story"] }) {
                 src="/images/discover/play-button.svg"
                 alt=""
                 aria-hidden
-                className="absolute top-[41%] left-[45%] w-[9.6%] transition-transform group-hover:scale-110"
+                className="motion-pulse absolute top-[41%] left-[45%] w-[9.6%] transition-[scale] group-hover:scale-110"
               />
             </Link>
             <PostText
@@ -113,6 +119,7 @@ export function StorySection({ story }: { story: DiscoverPage["story"] }) {
             {/* Figma 510:7795 — stacked lettering, desktop only */}
             <div
               aria-hidden
+              data-reveal="letters"
               className="relative hidden h-[428px] w-[223px] shrink-0 font-display leading-[43.856px] font-bold whitespace-nowrap lg:block"
             >
               <span className="absolute top-[22px] left-[6.74px] -translate-y-1/2 text-[48px] text-fg-invert">
