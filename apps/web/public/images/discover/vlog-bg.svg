@@ -1,13 +1,12 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1440" height="784" viewBox="0 0 1440 784" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="Content Vlog bg" clip-path="url(#clip0_0_1812)">
-<rect width="1440" height="784" fill="#1E52FF"/>
 <path id="Vector 993" opacity="0.2" d="M1554.34 455C1530.94 530.027 1460.05 706.262 1309 636.825C1120.19 550.029 1030.8 404.763 739 579.826C447.203 754.888 293.5 708.794 135.5 636.825C-86.7024 535.612 -167.795 655.962 -186 713.826" stroke="url(#paint0_linear_0_1812)" stroke-width="50"/>
 </g>
 <defs>
 <linearGradient id="paint0_linear_0_1812" x1="1554.34" y1="540.448" x2="-113.736" y2="540.448" gradientUnits="userSpaceOnUse">
-<stop stop-color="#164BFF"/>
+<stop stop-color="white" stop-opacity="0"/>
 <stop offset="0.485577" stop-color="white"/>
-<stop offset="1" stop-color="#1E52FF"/>
+<stop offset="1" stop-color="white" stop-opacity="0"/>
 </linearGradient>
 <clipPath id="clip0_0_1812">
 <rect width="1440" height="784" fill="white"/>

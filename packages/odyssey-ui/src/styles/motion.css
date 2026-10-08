@@ -1,0 +1,247 @@
+/*
+ * @odyssey/ui — motion. The site's motion language, on top of the design
+ * system: page transitions (View Transitions), the scroll reveal and its
+ * variants (RevealObserver), and the page effects (motion-*, dna-*). Order
+ * matters — the reveal variants win over the base rule by coming after it.
+ * Everything here is switched off for prefers-reduced-motion.
+ */
+
+/* ------------------------------------------------------ View transitions ---
+   app/[locale]/template.tsx tags each page; the browser animates between snapshots.
+   Asymmetric on purpose: the old page leaves quickly (150ms) so it does not
+   compete; the new one waits for it, then rises 12px and comes into focus. */
+:root {
+  --vt-exit: 150ms;
+  --vt-enter: 260ms;
+  --vt-move: 420ms;
+  --vt-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* The header stays a header: only the page's own snapshot moves. */
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(.vt-page-exit) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.vt-page-enter) {
+  animation:
+    var(--vt-enter) ease-out var(--vt-exit) both vt-fade,
+    var(--vt-move) var(--vt-ease) both vt-rise;
+}
+::view-transition-old(.vt-page-update) {
+  animation: var(--vt-exit) ease-in both vt-fade reverse;
+}
+::view-transition-new(.vt-page-update) {
+  animation: var(--vt-enter) ease-out both vt-fade;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes vt-rise {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------------------------------------------------------- Scroll reveal ---
+   @odyssey/ui/motion RevealObserver: [data-reveal] blocks and the children of
+   [data-reveal-group] rise into place as they scroll in, left to right within
+   a row (--reveal-delay). Hidden only under html.reveal-ready, which a boot
+   script sets before the first paint and never sets for reduced motion.
+   `translate`, not `transform`, so an item's own transform is left alone. */
+.reveal-ready [data-reveal]:not([data-shown]),
+.reveal-ready [data-reveal-group] > :not([data-shown]) {
+  opacity: 0;
+  translate: 0 28px;
+}
+.reveal-ready [data-reveal],
+.reveal-ready [data-reveal-group] > * {
+  transition:
+    opacity 600ms ease-out var(--reveal-delay, 0ms),
+    translate 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+
+/* Variants: data-reveal="left" | "right" slide in sideways; "wipe" uncovers
+   left to right; "mask" lifts its child out of its own box (a line of a
+   headline rising from behind a floor). Both move the child, not the element
+   the observer watches: a clipped or shifted-out target never intersects. */
+.reveal-ready [data-reveal="left"]:not([data-shown]) {
+  translate: -48px 0;
+}
+.reveal-ready [data-reveal="right"]:not([data-shown]) {
+  translate: 48px 0;
+}
+.reveal-ready [data-reveal="wipe"]:not([data-shown]),
+.reveal-ready [data-reveal="mask"]:not([data-shown]) {
+  opacity: 1;
+  translate: none;
+}
+.reveal-ready [data-reveal="wipe"] > * {
+  transition: clip-path 1100ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal="wipe"]:not([data-shown]) > * {
+  clip-path: inset(0 100% 0 0);
+}
+.reveal-ready [data-reveal="mask"] > * {
+  display: block;
+  transition: translate 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal="mask"]:not([data-shown]) > * {
+  translate: 0 105%;
+}
+/* "letters": each child slides in from the right, one after another (the
+   stacked "The Stories / Behind / Our Success" lettering on Discover).
+   transform, so the children keep their own translate. */
+.reveal-ready [data-reveal="letters"]:not([data-shown]) {
+  opacity: 1;
+  translate: none;
+}
+.reveal-ready [data-reveal="letters"] > * {
+  transition:
+    transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 600ms ease-out;
+}
+.reveal-ready [data-reveal="letters"] > :nth-child(2) { transition-delay: 120ms; }
+.reveal-ready [data-reveal="letters"] > :nth-child(3) { transition-delay: 240ms; }
+.reveal-ready [data-reveal="letters"]:not([data-shown]) > * {
+  opacity: 0;
+  transform: translateX(72px);
+}
+
+/* ---------------------------------------------------------- Page motion ---
+   components/dna/DnaSections and components/discover/*. Entrances ride the scroll reveal above; what
+   follows is the page's own: pictures settling, parallax tied to the scroll
+   (animation-timeline: view(), ignored where unsupported — the page is simply
+   still there), and two small loops. All of it off for reduced motion. */
+.dna-zoom {
+  transition: scale 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--reveal-delay, 0ms);
+}
+.reveal-ready [data-reveal-group] > :not([data-shown]) .dna-zoom {
+  scale: 1.12;
+}
+.dna-pop {
+  transition:
+    transform 800ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--reveal-delay, 0ms) + 200ms),
+    opacity 400ms ease-out calc(var(--reveal-delay, 0ms) + 200ms);
+}
+.reveal-ready [data-reveal-group] > :not([data-shown]) .dna-pop {
+  opacity: 0;
+  transform: rotate(-120deg) scale(0.4);
+}
+/* VISION's highlighted words light up after the sentence has risen. */
+.dna-mark {
+  transition: color 900ms ease 600ms;
+}
+.reveal-ready [data-reveal]:not([data-shown]) .dna-mark {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dna-hero-photo {
+    animation:
+      dna-settle 2400ms cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      dna-drift-down linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, exit;
+  }
+  .motion-parallax {
+    scale: 1.12;
+    animation: dna-drift linear both;
+    animation-timeline: view();
+  }
+  .dna-sparkle {
+    animation: dna-twinkle 3.2s ease-in-out infinite;
+  }
+  li:nth-child(2) .dna-sparkle {
+    animation-delay: -1.1s;
+  }
+  li:nth-child(3) .dna-sparkle {
+    animation-delay: -2.2s;
+  }
+  .motion-float {
+    animation: motion-float 6s ease-in-out infinite;
+  }
+  /* Shared with other pages: a slow breath (play buttons), clouds drifting,
+     a small wiggle every few seconds (the "New!" tag). transform only, so a
+     hover's scale and a Tailwind translate keep working. */
+  .motion-pulse {
+    animation: motion-pulse 2.4s ease-in-out infinite;
+  }
+  .motion-cloud {
+    animation: motion-cloud 18s ease-in-out infinite alternate;
+  }
+  .motion-wiggle {
+    animation: motion-wiggle 3.6s ease-in-out infinite;
+    transform-origin: 50% 80%;
+  }
+}
+@keyframes motion-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgb(255 255 255 / 0)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 14px rgb(255 255 255 / 0.55)); }
+}
+@keyframes motion-cloud {
+  from { transform: translateX(-24px); }
+  to { transform: translateX(24px); }
+}
+@keyframes motion-wiggle {
+  0%, 82%, 100% { transform: rotate(0deg); }
+  86% { transform: rotate(-8deg); }
+  90% { transform: rotate(7deg); }
+  94% { transform: rotate(-4deg); }
+}
+@keyframes dna-settle {
+  from { scale: 1.2; }
+  to { scale: 1.1; }
+}
+@keyframes dna-drift-down {
+  from { transform: translateY(0); }
+  to { transform: translateY(4%); }
+}
+@keyframes dna-drift {
+  from { transform: translateY(-4%); }
+  to { transform: translateY(4%); }
+}
+@keyframes dna-twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  50% { transform: scale(0.72) rotate(45deg); opacity: 0.7; }
+}
+@keyframes motion-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Loading skeletons wait 300ms before showing: a page that arrives sooner
+   (most do, from cache) appears directly, with no skeleton flash. */
+.skeleton-delayed {
+  animation: skeleton-appear 200ms ease-out 300ms both;
+}
+@keyframes skeleton-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* PageHeader's band (and anything else tagged vt-still) never moves. */
+::view-transition-group(.vt-still),
+::view-transition-old(.vt-still),
+::view-transition-new(.vt-still) {
+  animation: none;
+}
+::view-transition-old(.vt-still) {
+  display: none;
+}

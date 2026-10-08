@@ -1,7 +1,7 @@
 import type { DiscoverPage } from "@/lib/content";
 import { PostCard } from "@/components/content/PostCard";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionHeading } from "@odyssey/ui";
 
 /** Figma 218:13346 — "News & Update": one featured post + two stacked cards. */
 export function NewsSection({ news }: { news: DiscoverPage["news"] }) {

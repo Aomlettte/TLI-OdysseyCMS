@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import type { Pillar } from "@/lib/content";
 import { CarouselDots } from "@/components/ui/CarouselDots";
-import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { ScrollReveal } from "@odyssey/ui/motion";
 
 const AUTOPLAY_MS = 6000;
 

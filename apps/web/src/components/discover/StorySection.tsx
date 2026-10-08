@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatDate, type DiscoverPage } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionHeading } from "@odyssey/ui";
 
 /**
  * Figma 499:7728 "Story In Thai Life Insurance".

@@ -35,6 +35,9 @@ replace `apps/admin` wholesale, not plug into it.
 data-model/                schema, seed, reference queries, rule tests (29)
 packages/contract/         zod schemas + types of every API response
 packages/content-source/   ContentReader interface + adapters + contract tests
+packages/odyssey-ui/       @odyssey/ui — the Odyssey layer on the design system:
+                           brand modes + tokens, glass/text-outline, motion
+                           (reveal, parallax, transitions), NewTag, SectionHeading
 apps/bff/                  Hono API (read only, plus one write: the view counter)
 apps/web/                  Next.js — the site. src/lib/content/ maps the
                            contract onto the Figma components; /lab/* is the
@@ -179,6 +182,23 @@ Needs Node 22, pnpm, Docker.
   turns on `ds/primary-odyssey.css`, which the build derives by swapping the
   scale, so every component token follows. `proxy.ts` must let `/brand/*`
   through, or the login page has no logo.
+- Odyssey's own look lives in `packages/odyssey-ui` (`@odyssey/ui`), not in
+  the app's DS files: `--odyssey-*` tokens, the `glass`/`text-outline`
+  utilities, all motion CSS and components, `NewTag`, `SectionHeading`,
+  `cutCornerPolygon`. Two brand modes, one line: `BRAND_MODE` in
+  `apps/web/src/config/brand.ts`. The page (Nebula hero and bands, Aurora
+  highlights) is Odyssey in **both**; the mode switches only the DS
+  components — buttons, icon/link buttons, carousel indicator, chips,
+  breadcrumb, focus ring (Figma `*_TLI` / `*_Odyssey` sheets). `"default"`
+  = the DS as is (Ocean Depths, white on dark); `"odyssey"` sets
+  `data-brand` + `data-primary="odyssey"`: Nebula on light surfaces
+  (`ds/primary-odyssey.css`), Aurora on dark (the `-invert` component tokens,
+  overridden in `@odyssey/ui` tokens.css). Components therefore must use the
+  `--ds-*` component tokens, `-invert` on dark surfaces, or they will not
+  switch. Use `bg-brand`, `text-highlight` or `var(--odyssey-*)` for page
+  colour — never `--ds-color-odyssey-based-*` or a hex in a component.
+  `globals.css` must `@source` the package, or Tailwind silently drops the
+  classes its components use.
 - The token export holds one mode per collection and picked the wrong ones;
   `design-tokens/modes.json` (theme_global light, text_control scale_m, read
   from the Figma library) overrides them. Odyssey = theme_global light.

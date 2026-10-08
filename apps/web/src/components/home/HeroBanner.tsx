@@ -1,8 +1,8 @@
 import type { HomePage } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { ParallaxLayer, ParallaxScene } from "@/components/motion/Parallax";
-import { Reveal } from "@/components/motion/Reveal";
+import { ParallaxLayer, ParallaxScene } from "@odyssey/ui/motion";
+import { Reveal } from "@odyssey/ui/motion";
 
 /** Copy moves with the foreground (see DEPTH in HeroArt). */
 const COPY_DEPTH = -0.12;
@@ -20,7 +20,7 @@ export function HeroBanner({ hero }: { hero: HomePage["hero"] }) {
       as="section"
       aria-label="Introduction"
       className="relative isolate overflow-hidden text-fg-invert xl:h-[clamp(650px,50.7vw,730px)]"
-      style={{ background: "var(--gradient-hero)" }}
+      style={{ background: "var(--odyssey-gradient-hero)" }}
     >
       <ParallaxLayer
         depth={COPY_DEPTH}

@@ -3,8 +3,10 @@ import { Sarabun } from "next/font/google";
 import localFont from "next/font/local";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
-import { REVEAL_BOOT } from "@/components/motion/reveal-boot";
-import { RevealObserver } from "@/components/motion/RevealObserver";
+import { REVEAL_BOOT } from "@odyssey/ui/reveal-boot";
+import { RevealObserver } from "@odyssey/ui/motion";
+import { brandAttribute } from "@odyssey/ui";
+import { BRAND_MODE } from "@/config/brand";
 import { LOCALES, toLocale } from "@/i18n";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
 import "../globals.css";
@@ -50,7 +52,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
   const locale = toLocale((await params).locale);
   return (
-    <html lang={locale} className={`${sarabun.variable} ${dbOzoneX.variable}`} suppressHydrationWarning>
+    <html lang={locale} {...brandAttribute(BRAND_MODE)} className={`${sarabun.variable} ${dbOzoneX.variable}`} suppressHydrationWarning>
       <head>
         {/* Before the first paint, so revealed-on-scroll content never flashes (RevealObserver). */}
         <script dangerouslySetInnerHTML={{ __html: REVEAL_BOOT }} />

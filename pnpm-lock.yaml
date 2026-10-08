@@ -115,6 +115,9 @@ importers:
       '@odyssey/contract':
         specifier: workspace:*
         version: link:../../packages/contract
+      '@odyssey/ui':
+        specifier: workspace:*
+        version: link:../../packages/odyssey-ui
       motion:
         specifier: ^13.4.0
         version: 13.4.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -184,6 +187,22 @@ importers:
         specifier: ^3.24.1
         version: 3.25.76
     devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+
+  packages/odyssey-ui:
+    dependencies:
+      motion:
+        specifier: ^13.4.0
+        version: 13.4.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      react:
+        specifier: ^19
+        version: 19.2.8
+    devDependencies:
+      '@types/react':
+        specifier: ^19
+        version: 19.3.0
       typescript:
         specifier: ^5.7.2
         version: 5.9.3

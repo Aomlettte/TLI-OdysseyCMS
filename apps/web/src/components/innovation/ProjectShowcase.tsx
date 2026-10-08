@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { formatDate, postHref } from "@/lib/content/categories";
 import type { Project } from "@/lib/content/types";
-import { cutCornerPolygon } from "@/lib/cut-corner";
+import { cutCornerPolygon } from "@odyssey/ui";
 import { ButtonLink } from "@/components/ui/Button";
 import { T } from "@/i18n/LocaleProvider";
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { BooBuddiesPage, BooCharacter } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
+import { NewTag } from "@odyssey/ui";
 import { T } from "@/i18n/LocaleProvider";
 import { BooCharacters } from "./BooCharacters";
 import { BooChat } from "./BooChat";
@@ -69,7 +70,7 @@ export function BooBuddies({ page }: { page: BooBuddiesPage }) {
                         <T k="newTab" />
                       </span>
                     </span>
-                    {episode.isNew && <NewTag />}
+                    {episode.isNew && <NewTag size="l" />}
                   </a>
                 </li>
               ))}
@@ -125,14 +126,5 @@ export function BooBuddies({ page }: { page: BooBuddiesPage }) {
         </div>
       </div>
     </div>
-  );
-}
-
-/** Figma Tag_New — Odyssey aurora with nebula text, heading_s. */
-function NewTag() {
-  return (
-    <span className="shrink-0 rounded-(--ds-sizing-24) bg-(--ds-color-odyssey-based-aurora) px-(--space-12) py-(--space-2) font-display text-[26px] leading-[32px] font-bold text-(--ds-color-odyssey-based-nebula)">
-      New!
-    </span>
   );
 }

@@ -4,13 +4,13 @@ import type { HomePage } from "@/lib/content";
 import { TestimonialCard } from "@/components/content/TestimonialCard";
 import { CarouselDots } from "@/components/ui/CarouselDots";
 import { useCarousel } from "@/components/ui/useCarousel";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionHeading } from "@odyssey/ui";
 import { JourneyCta } from "./JourneyCta";
 import {
   ScrollReveal,
   Stagger,
   StaggerItem,
-} from "@/components/motion/ScrollReveal";
+} from "@odyssey/ui/motion";
 
 /**
  * Figma: Content testimonials Section — horizontally scrolling cards with

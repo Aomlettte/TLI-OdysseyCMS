@@ -26,7 +26,7 @@ export function ProjectCard({ project }: { project: Project }) {
             : { objectPosition: project.cover.focus }
         }
       />
-      <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--gradient-card-scrim)" }} />
+      <div aria-hidden className="absolute inset-0 -z-10" style={{ background: "var(--odyssey-gradient-card-scrim)" }} />
       <h3 className="type-heading-2xl">
         <Link href={project.href ?? `/innovation#${project.slug}`} className="after:absolute after:inset-0">
           {project.name}

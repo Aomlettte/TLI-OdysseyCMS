@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatDate } from "@/lib/content/categories";
 import type { PostFull } from "@/lib/content/types";
-import { cutCornerPolygon } from "@/lib/cut-corner";
+import { cutCornerPolygon } from "@odyssey/ui";
 import { PostBody } from "@/components/content/PostBody";
 import { PostCard } from "@/components/content/PostCard";
 import { PostGallery } from "@/components/content/PostGallery";

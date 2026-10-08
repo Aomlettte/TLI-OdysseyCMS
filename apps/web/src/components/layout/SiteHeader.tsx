@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { employeeLink, mainNav } from "@/config/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal } from "@odyssey/ui/motion";
 import { usePagePath } from "@/i18n/LocaleProvider";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { Logo } from "./Logo";
