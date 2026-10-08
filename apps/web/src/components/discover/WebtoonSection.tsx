@@ -19,7 +19,7 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
         src="/images/BooBG.svg"
         alt=""
         aria-hidden
-        className="pointer-events-none absolute bottom-0 left-1/2 -z-10 w-[max(100%,1440px)] max-w-none -translate-x-1/2"
+        className="motion-cloud pointer-events-none absolute bottom-0 left-1/2 -z-10 w-[max(calc(100%+48px),1488px)] max-w-none -translate-x-1/2"
       />
 
       <div className="container-page section-y flex flex-col gap-(--space-32) pb-[calc(var(--layout-section-padding-y)+24px)]">
@@ -35,12 +35,15 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
 
         <div className="flex flex-col items-center gap-(--space-32) lg:flex-row lg:items-center lg:gap-(--space-48)">
           {/* Artwork + tagline */}
-          <div className="flex w-[352px] max-w-full shrink-0 flex-col items-center gap-(--space-8) text-center text-[#123a8c]">
+          <div
+            data-reveal="left"
+            className="flex w-[352px] max-w-full shrink-0 flex-col items-center gap-(--space-8) text-center text-[#123a8c]"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/discover/webtoon-universe.svg"
               alt="The Boo Buddies"
-              className="h-[136px] w-[188px] object-contain"
+              className="motion-float h-[136px] w-[188px] object-contain"
             />
             <p className="type-heading-l">{webtoon.tagline.lead}</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -52,7 +55,7 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
           </div>
 
           {/* Episodes — list on desktop */}
-          <div className="glass hidden w-full flex-col backdrop-blur-xs backdrop-saturate-125 gap-(--space-16) rounded-2xl p-(--space-24) lg:flex">
+          <div data-reveal="right" className="glass hidden w-full flex-col backdrop-blur-xs backdrop-saturate-125 gap-(--space-16) rounded-2xl p-(--space-24) lg:flex">
             <h3 className="type-heading-l text-fg">{webtoon.episodesLabel}</h3>
             <ul data-reveal-group className="flex flex-col gap-(--space-8)">
               {webtoon.episodes.map((episode) => (
@@ -95,7 +98,7 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
 function NewTag() {
   return (
     // Figma Tag_New: Odyssey aurora with nebula text.
-    <span className="type-heading-s shrink-0 rounded-m bg-(--ds-color-odyssey-based-aurora) px-3 py-0.5 text-(--ds-color-odyssey-based-nebula)">
+    <span className="motion-wiggle type-heading-s shrink-0 rounded-m bg-(--ds-color-odyssey-based-aurora) px-3 py-0.5 text-(--ds-color-odyssey-based-nebula)">
       New!
     </span>
   );

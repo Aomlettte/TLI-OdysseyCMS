@@ -45,7 +45,7 @@ export function DnaVision({ vision }: { vision: DnaPage["vision"] }) {
           src="/images/sections/vision-bg.webp"
           alt=""
           aria-hidden
-          className="dna-parallax absolute inset-0 -z-10 size-full object-cover object-bottom"
+          className="motion-parallax absolute inset-0 -z-10 size-full object-cover object-bottom"
         />
       </picture>
       <div className="container-page section-y flex flex-col items-center gap-(--space-24) text-center">
@@ -142,7 +142,7 @@ export function DnaBrand({ brand }: { brand: DnaPage["brand"] }) {
             className="absolute inset-0 -z-10 size-full object-fill"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/dna/logo-art.svg" alt="Odyssey" className="dna-float h-[108px] w-[140px] object-contain" />
+          <img src="/images/dna/logo-art.svg" alt="Odyssey" className="motion-float h-[108px] w-[140px] object-contain" />
           <div className="flex flex-col gap-(--space-8)">
             <h2 className="type-statement-sm text-fg">{brand.title}</h2>
             <div className="type-body-l flex flex-col text-fg">
@@ -166,7 +166,7 @@ export function DnaTeam({ team }: { team: DnaPage["team"] }) {
         src="/images/dna/team-bg.svg"
         alt=""
         aria-hidden
-        className="dna-parallax absolute top-0 left-1/2 -z-10 h-[520px] w-[max(100%,1440px)] max-w-none -translate-x-1/2"
+        className="motion-parallax absolute top-0 left-1/2 -z-10 h-[520px] w-[max(100%,1440px)] max-w-none -translate-x-1/2"
       />
       <div className="container-page section-y flex flex-col gap-(--space-32)">
         <h2 className="type-heading-2xl text-center text-[40px] leading-[1.1] md:text-[64px] lg:text-[96px] lg:leading-[80px]">
