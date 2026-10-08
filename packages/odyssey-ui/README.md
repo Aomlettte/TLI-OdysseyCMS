@@ -23,18 +23,22 @@ One line in the app picks the mode (`apps/web/src/config/brand.ts`):
 export const BRAND_MODE: BrandMode = "odyssey"; // or "default"
 ```
 
-The layout spreads `brandAttribute(BRAND_MODE)` on `<html>`, which sets (or
-leaves out) `data-brand="odyssey"`. Only colour changes:
+The layout spreads `brandAttribute(BRAND_MODE)` on `<html>`. The page is
+Odyssey in both modes — `--odyssey-primary` (Nebula, brand surfaces and hero),
+`--odyssey-highlight` (Aurora), the gradients. What switches is the design
+system's components only (Figma "Odyssey Website", the `*_TLI` / `*_Odyssey`
+component sheets):
 
-| Token | `default` (the design system) | `odyssey` |
+| Component | `default` | `odyssey` |
 |---|---|---|
-| `--odyssey-primary` (brand surfaces, hero) | `--ds-color-accent-action-bg-based` (Ocean Depths) | `--ds-color-odyssey-based-nebula` |
-| `--odyssey-primary-deep` / `-mid` / `-fade` (hero gradient) | Ocean Depths s300 / s100 / s200 | `#081ee8` / `#1031f0` / `#0a24eb` (Figma, not in the DS) |
-| `--odyssey-highlight` (highlighted words, "New!") | Skyline Blue t700 | `--ds-color-odyssey-based-aurora` |
+| Primary / secondary / icon / link button, chip, breadcrumb, carousel (light surface) | DS as is: Ocean Depths | Nebula — `data-primary="odyssey"` turns on the generated `ds/primary-odyssey.css` |
+| Same, `-invert` (dark surface) | DS as is: white | Aurora 000 / s100 hover / s200 press, Aurora 8% / 10% fill on hover / press — component tokens overridden in `tokens.css` |
+| Focus ring | DS light blue / Skyline t950 | Nebula t200 / Aurora t700 |
+| Carousel resting dots | DS grey ring | brand colour at 50% |
 
-Buttons, links, chips, carousel and focus ring are design-system components:
-they use `--ds-*` component tokens with the DS's own hover / press / focus /
-disabled states in both modes, and this package never redefines them.
+Disabled states stay the DS grey in both. A component only follows the mode
+if it uses the `--ds-*` component tokens (and their `-invert` side on dark
+surfaces); the app must import `ds/primary-odyssey.css`.
 
 ## Using it
 
@@ -58,12 +62,11 @@ icons or links stays in the app.
 
 ## Not from the design system
 
-- The hero gradient's deep/mid/fade blues in the Odyssey mode (Figma
-  Hero_banner fill).
+- The hero gradient's deep/mid/fade blues (Figma Hero_banner fill).
 - The Journey CTA gradient (`#a6cdff → #e5f5fc`) and the glass fill
   (`#fffcee` at 45%) — the same in both modes.
-- The default-mode highlight: the DS has no counterpart to Aurora, so a light
-  Skyline Blue tint that reads on the Ocean Depths surfaces stands in.
+- The Odyssey-mode hover / press fills on dark surfaces (Aurora at 8% / 10%)
+  and the 50% carousel dot ring: Figma values, no DS token.
 - Artwork with the brand colours baked in (logo art, hero letters, the DNA
   icons) keeps them in both modes. The band backgrounds (Vlog, Testimonials,
   the Vlog page header) were made colour-neutral so the band's own

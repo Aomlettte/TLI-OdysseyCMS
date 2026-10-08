@@ -1,13 +1,14 @@
 import type { BrandMode } from "@odyssey/ui";
 
 /**
- * The site's brand mode — the one line to change:
+ * The site's brand mode — the one line to change. The page (Nebula hero and
+ * bands, Aurora highlights, gradients) is Odyssey in both; only the design
+ * system's components switch (buttons, icon buttons, links, carousel
+ * indicator, chips, breadcrumb, focus ring):
  *
- *   "odyssey"  Odyssey Nebula + Aurora on brand surfaces, gradients and
- *              highlights (the Odyssey website as designed)
- *   "default"  the TLI design system's own primary in their place
+ *   "odyssey"  Nebula on light surfaces, Aurora on dark ones
+ *   "default"  the TLI design system as it is: Ocean Depths, white on dark
  *
- * Only colour changes; layout, effects and motion stay. Buttons and links
- * use the design system's action colour in both. See @odyssey/ui tokens.css.
+ * Figma "Odyssey Website", the *_TLI / *_Odyssey component sheets.
  */
 export const BRAND_MODE: BrandMode = "odyssey";

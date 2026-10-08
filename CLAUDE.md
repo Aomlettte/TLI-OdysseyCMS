@@ -186,12 +186,17 @@ Needs Node 22, pnpm, Docker.
   the app's DS files: `--odyssey-*` tokens, the `glass`/`text-outline`
   utilities, all motion CSS and components, `NewTag`, `SectionHeading`,
   `cutCornerPolygon`. Two brand modes, one line: `BRAND_MODE` in
-  `apps/web/src/config/brand.ts` (`"odyssey"` → `<html data-brand="odyssey">`,
-  Nebula/Aurora; `"default"` → the DS primary). Only colour switches. Use
-  `bg-brand`, `text-highlight` or `var(--odyssey-*)` — never
-  `--ds-color-odyssey-based-*` or a hex in a component, and keep brand
-  colours out of band background SVGs, or that part stops following the
-  mode. Buttons and other DS components keep `--ds-*` states in both modes.
+  `apps/web/src/config/brand.ts`. The page (Nebula hero and bands, Aurora
+  highlights) is Odyssey in **both**; the mode switches only the DS
+  components — buttons, icon/link buttons, carousel indicator, chips,
+  breadcrumb, focus ring (Figma `*_TLI` / `*_Odyssey` sheets). `"default"`
+  = the DS as is (Ocean Depths, white on dark); `"odyssey"` sets
+  `data-brand` + `data-primary="odyssey"`: Nebula on light surfaces
+  (`ds/primary-odyssey.css`), Aurora on dark (the `-invert` component tokens,
+  overridden in `@odyssey/ui` tokens.css). Components therefore must use the
+  `--ds-*` component tokens, `-invert` on dark surfaces, or they will not
+  switch. Use `bg-brand`, `text-highlight` or `var(--odyssey-*)` for page
+  colour — never `--ds-color-odyssey-based-*` or a hex in a component.
   `globals.css` must `@source` the package, or Tailwind silently drops the
   classes its components use.
 - The token export holds one mode per collection and picked the wrong ones;

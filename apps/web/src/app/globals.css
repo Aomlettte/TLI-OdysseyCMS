@@ -4,6 +4,8 @@
    ../styles/ds/components.css pulls in all 105 if a page ever needs them. */
 @import "../styles/ds/foundation.css";
 @import "../styles/ds/theme.css";
+/* Odyssey brand mode: the components' Ocean Depths → Nebula (data-primary="odyssey"). */
+@import "../styles/ds/primary-odyssey.css";
 @import "../styles/ds/components/primary-button.css";
 @import "../styles/ds/components/secondary-button.css";
 @import "../styles/ds/components/carousel.css";
@@ -57,7 +59,7 @@
   --color-breadcrumb-active: var(--ds-breadcrumb-color-item-active-text-color);
   --color-breadcrumb-separator: var(--ds-breadcrumb-color-separator-default-icon-color);
 
-  /* Brand surfaces (Testimonials, Vlog): the brand mode's primary
+  /* Brand surfaces (Testimonials, Vlog): Odyssey Nebula in both brand modes
      (@odyssey/ui tokens.css). Not an action colour. */
   --color-brand: var(--odyssey-primary);
 

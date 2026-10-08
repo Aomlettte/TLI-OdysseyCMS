@@ -1,38 +1,100 @@
 /*
  * @odyssey/ui — tokens. The Odyssey layer on top of the TLI design system
- * (apps/web/src/styles/ds, generated, never edited). Two brand modes:
+ * (apps/web/src/styles/ds, generated, never edited).
  *
- *   default                      the design system as it is: its primary
- *                                (Ocean Depths) carries brand surfaces,
- *                                gradients and highlights
- *   <html data-brand="odyssey">  Odyssey Nebula + Aurora (the Odyssey site)
+ * The page itself is Odyssey in every mode: Nebula brand surfaces and hero,
+ * Aurora highlights, the gradients below. What the brand mode switches is the
+ * design-system components only — primary / secondary / icon / link button,
+ * carousel indicator, chip, breadcrumb, focus ring (Figma "Odyssey Website",
+ * the *_TLI and *_Odyssey component sheets):
  *
- * The switch is one line in the app (apps/web/src/config/brand.ts). Only
- * colour changes between the modes; shapes, effects and motion do not.
- * Buttons, links and chips keep the design system's accent_action tokens and
- * their hover / press / focus / disabled states in both modes.
+ *   default                      the design system as it is: Ocean Depths on
+ *                                light surfaces, white on dark ones
+ *   <html data-brand="odyssey"   Nebula on light surfaces (ds/primary-odyssey.css,
+ *         data-primary="odyssey">  the generated Ocean Depths → Nebula swap),
+ *                                Aurora on dark ones (the block below)
  *
+ * The switch is one line in the app (apps/web/src/config/brand.ts).
  * Where the design system has no equivalent, the value is a literal, listed
  * in packages/odyssey-ui/README.md.
  */
 
 :root {
-  /* Brand surfaces (Vlog band, testimonials, hero): the DS primary. */
-  --odyssey-primary: var(--ds-color-accent-action-bg-based);
-  --odyssey-primary-deep: var(--ds-brand-primary-ocean-depths-s300);
-  --odyssey-primary-mid: var(--ds-brand-primary-ocean-depths-s100);
-  --odyssey-primary-fade: var(--ds-brand-primary-ocean-depths-s200);
-  /* Highlighted words and the "New!" tag. Sits on brand surfaces, so a
-     light tint, not the DS accent text (which is too close to them). */
-  --odyssey-highlight: var(--ds-brand-primary-skyline-blue-t700);
-}
-
-:root[data-brand="odyssey"] {
+  /* Brand surfaces (Vlog band, testimonials, hero) and highlights: Odyssey
+     in both modes. */
   --odyssey-primary: var(--ds-color-odyssey-based-nebula);
   --odyssey-primary-deep: #081ee8; /* Figma Hero_banner fill, not in the DS */
   --odyssey-primary-mid: #1031f0;
   --odyssey-primary-fade: #0a24eb;
   --odyssey-highlight: var(--ds-color-odyssey-based-aurora);
+}
+
+/* Odyssey components. Light surfaces come from ds/primary-odyssey.css
+   (data-primary="odyssey"); this block adds what that swap cannot:
+   - the focus ring, which the DS draws in a custom light blue (Figma: Nebula t200)
+   - the `-invert` side of every component, Aurora instead of white. Set on the
+     component tokens, not on the semantic `accent-action-*-invert` ones: those
+     also colour the primary button's label (white on Nebula), which stays.
+     Figma *_dark_Odyssey: default 000, hover s100, press s200, focus ring
+     t700; the fill keeps the DS white 5% at rest and takes an Aurora tint on
+     hover (8%) and press (10%). Disabled stays the DS grey. */
+:root[data-brand="odyssey"] {
+  --odyssey-on-dark: var(--ds-brand-primary-odyssey-aurora-000);
+  --odyssey-on-dark-hover: var(--ds-brand-primary-odyssey-aurora-s100);
+  --odyssey-on-dark-press: var(--ds-brand-primary-odyssey-aurora-s200);
+  --odyssey-on-dark-hover-bg: color-mix(in srgb, var(--ds-brand-primary-odyssey-aurora-000) 8%, transparent);
+  --odyssey-on-dark-press-bg: color-mix(in srgb, var(--ds-brand-primary-odyssey-aurora-000) 10%, transparent);
+
+  --ds-color-accessibility-focus-ring-primary: var(--ds-brand-primary-odyssey-nebula-t200);
+  --ds-color-accessibility-focus-ring-invert: var(--ds-brand-primary-odyssey-aurora-t700);
+
+  --ds-secondary-button-color-default-border-color-invert: var(--odyssey-on-dark);
+  --ds-secondary-button-color-default-text-color-invert: var(--odyssey-on-dark);
+  --ds-secondary-button-color-default-icon-color-invert: var(--odyssey-on-dark);
+  --ds-secondary-button-color-on-focus-border-color-invert: var(--odyssey-on-dark);
+  --ds-secondary-button-color-on-focus-text-color-invert: var(--odyssey-on-dark);
+  --ds-secondary-button-color-on-focus-icon-color-invert: var(--odyssey-on-dark);
+  --ds-secondary-button-color-on-hover-border-color-invert: var(--odyssey-on-dark-hover);
+  --ds-secondary-button-color-on-hover-text-color-invert: var(--odyssey-on-dark-hover);
+  --ds-secondary-button-color-on-hover-icon-color-invert: var(--odyssey-on-dark-hover);
+  --ds-secondary-button-color-on-hover-bg-color-invert: var(--odyssey-on-dark-hover-bg);
+  --ds-secondary-button-color-on-press-border-color-invert: var(--odyssey-on-dark-press);
+  --ds-secondary-button-color-on-press-text-color-invert: var(--odyssey-on-dark-press);
+  --ds-secondary-button-color-on-press-icon-color-invert: var(--odyssey-on-dark-press);
+  --ds-secondary-button-color-on-press-bg-color-invert: var(--odyssey-on-dark-press-bg);
+
+  --ds-icon-button-color-outline-default-border-color-invert: var(--odyssey-on-dark);
+  --ds-icon-button-color-outline-default-icon-color-invert: var(--odyssey-on-dark);
+  --ds-icon-button-color-outline-on-focus-border-color-invert: var(--odyssey-on-dark);
+  --ds-icon-button-color-outline-on-focus-icon-color-invert: var(--odyssey-on-dark);
+  --ds-icon-button-color-outline-on-hover-border-color-invert: var(--odyssey-on-dark-hover);
+  --ds-icon-button-color-outline-on-hover-icon-color-invert: var(--odyssey-on-dark-hover);
+  --ds-icon-button-color-outline-on-hover-bg-color-invert: var(--odyssey-on-dark-hover-bg);
+  --ds-icon-button-color-outline-on-press-border-color-invert: var(--odyssey-on-dark-press);
+  --ds-icon-button-color-outline-on-press-icon-color-invert: var(--odyssey-on-dark-press);
+  --ds-icon-button-color-outline-on-press-bg-color-invert: var(--odyssey-on-dark-press-bg);
+  --ds-icon-button-color-ghost-default-icon-color-invert: var(--odyssey-on-dark);
+  --ds-icon-button-color-ghost-on-focus-icon-color-invert: var(--odyssey-on-dark);
+  --ds-icon-button-color-ghost-on-hover-icon-color-invert: var(--odyssey-on-dark-hover);
+  --ds-icon-button-color-ghost-on-hover-bg-color-invert: var(--odyssey-on-dark-hover-bg);
+  --ds-icon-button-color-ghost-on-press-icon-color-invert: var(--odyssey-on-dark-press);
+  --ds-icon-button-color-ghost-on-press-bg-color-invert: var(--odyssey-on-dark-press-bg);
+
+  --ds-link-button-color-default-text-color-invert: var(--odyssey-on-dark);
+  --ds-link-button-color-default-icon-color-invert: var(--odyssey-on-dark);
+  --ds-link-button-color-on-focus-text-color-invert: var(--odyssey-on-dark);
+  --ds-link-button-color-on-focus-icon-color-invert: var(--odyssey-on-dark);
+  --ds-link-button-color-on-hover-text-color-invert: var(--odyssey-on-dark-hover);
+  --ds-link-button-color-on-hover-icon-color-invert: var(--odyssey-on-dark-hover);
+  --ds-link-button-color-on-press-text-color-invert: var(--odyssey-on-dark-press);
+  --ds-link-button-color-on-press-icon-color-invert: var(--odyssey-on-dark-press);
+
+  /* Carousel indicator: the active pill is the brand colour; the resting dots
+     are rings of it at 50% (the DS draws them in a neutral grey). */
+  --ds-carousel-indicator-color-active-bg-color-invert: var(--odyssey-on-dark);
+  --ds-carousel-indicator-color-active-bg-color-invert-on-hover: var(--odyssey-on-dark-hover);
+  --ds-carousel-indicator-color-default-border-color: color-mix(in srgb, var(--ds-brand-primary-odyssey-nebula-000) 50%, transparent);
+  --ds-carousel-indicator-color-default-border-color-invert: color-mix(in srgb, var(--odyssey-on-dark) 50%, transparent);
 }
 
 :root {
