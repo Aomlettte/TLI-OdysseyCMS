@@ -1,0 +1,77 @@
+/*
+ * @odyssey/ui — tokens. The Odyssey layer on top of the TLI design system
+ * (apps/web/src/styles/ds, generated, never edited). Two brand modes:
+ *
+ *   default                      the design system as it is: its primary
+ *                                (Ocean Depths) carries brand surfaces,
+ *                                gradients and highlights
+ *   <html data-brand="odyssey">  Odyssey Nebula + Aurora (the Odyssey site)
+ *
+ * The switch is one line in the app (apps/web/src/config/brand.ts). Only
+ * colour changes between the modes; shapes, effects and motion do not.
+ * Buttons, links and chips keep the design system's accent_action tokens and
+ * their hover / press / focus / disabled states in both modes.
+ *
+ * Where the design system has no equivalent, the value is a literal, listed
+ * in packages/odyssey-ui/README.md.
+ */
+
+:root {
+  /* Brand surfaces (Vlog band, testimonials, hero): the DS primary. */
+  --odyssey-primary: var(--ds-color-accent-action-bg-based);
+  --odyssey-primary-deep: var(--ds-brand-primary-ocean-depths-s300);
+  --odyssey-primary-mid: var(--ds-brand-primary-ocean-depths-s100);
+  --odyssey-primary-fade: var(--ds-brand-primary-ocean-depths-s200);
+  /* Highlighted words and the "New!" tag. Sits on brand surfaces, so a
+     light tint, not the DS accent text (which is too close to them). */
+  --odyssey-highlight: var(--ds-brand-primary-skyline-blue-t700);
+}
+
+:root[data-brand="odyssey"] {
+  --odyssey-primary: var(--ds-color-odyssey-based-nebula);
+  --odyssey-primary-deep: #081ee8; /* Figma Hero_banner fill, not in the DS */
+  --odyssey-primary-mid: #1031f0;
+  --odyssey-primary-fade: #0a24eb;
+  --odyssey-highlight: var(--ds-color-odyssey-based-aurora);
+}
+
+:root {
+  /* Hero / CTA gradients (Figma: Hero_banner fill, Content journey section fill) */
+  --odyssey-gradient-hero: linear-gradient(228.8deg, var(--odyssey-primary) 14.24%, var(--odyssey-primary-deep) 101.09%);
+  --odyssey-gradient-hero-fade: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--odyssey-primary) 0%, transparent) 15.8%,
+    color-mix(in srgb, var(--odyssey-primary-mid) 80%, transparent) 64.7%,
+    var(--odyssey-primary-fade) 80%
+  );
+  --odyssey-gradient-journey: linear-gradient(173.45deg, #a6cdff 3.27%, #c6e1fd 10.29%, #e5f5fc 39.83%);
+  --odyssey-gradient-card-scrim: linear-gradient(to bottom, transparent 49.6%, #000 100%);
+  /* Portfolio framework card: primary → highlight wash, both at 30%. */
+  --odyssey-gradient-framework: linear-gradient(
+    336.84deg,
+    color-mix(in srgb, var(--odyssey-primary) 30%, transparent) 63.88%,
+    color-mix(in srgb, var(--odyssey-highlight) 30%, transparent) 100%
+  );
+
+  /* Figma "Glass" */
+  --odyssey-glass-bg: color-mix(in srgb, #fffcee 45%, transparent);
+  --odyssey-glass-border: rgb(255 255 255 / 0.55);
+  --odyssey-glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 8px 24px rgb(0 0 0 / 0.06);
+
+  /* Cut bottom-right corner on post images (Figma ≈16% of card width) */
+  --card-cut-l: 48px;
+  --card-cut-s: 40px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --card-cut-l: 96px;
+    --card-cut-s: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --card-cut-l: 150px;
+  }
+}

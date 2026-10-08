@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { cutCornerPolygon } from "@/lib/cut-corner";
+import { cutCornerPolygon } from "@odyssey/ui";
 import type { PortfolioPage, PortfolioStep } from "@/lib/content/types";
 import { InfinitePortfolioList } from "./InfinitePortfolioList";
 
@@ -87,8 +87,7 @@ function StepBadge({ step }: { step: PortfolioStep }) {
         className="absolute inset-0 backdrop-blur-md"
         style={{
           clipPath: cutCornerPolygon("30px", "bottom-right", 12),
-          backgroundImage:
-            "linear-gradient(336.84deg, rgb(30 82 255 / 0.3) 63.88%, rgb(11 255 141 / 0.3) 100%)",
+          backgroundImage: "var(--odyssey-gradient-framework)",
         }}
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -104,7 +103,7 @@ function StepBadge({ step }: { step: PortfolioStep }) {
       >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1e52ff" />
+            <stop offset="0" style={{ stopColor: "var(--odyssey-primary)" }} />
             <stop offset="1" stopColor="#ffffff" />
           </linearGradient>
         </defs>

@@ -2,7 +2,8 @@ import Image from "next/image";
 import { formatDate, type DiscoverPage, type WebtoonEpisode } from "@/lib/content";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { NewTag } from "@odyssey/ui";
+import { SectionHeading } from "@odyssey/ui";
 
 /**
  * Webtoon The Boo Buddies — sits on the BooBG.svg sky graphic.
@@ -74,7 +75,7 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
                     <span className="font-display min-w-0 truncate text-[26px] leading-[32px] text-fg">
                       {episode.number !== undefined ? episode.title : episode.excerpt}
                     </span>
-                    {episode.isNew && <NewTag />}
+                    {episode.isNew && <NewTag wiggle />}
                   </a>
                 </li>
               ))}
@@ -92,15 +93,6 @@ export function WebtoonSection({ webtoon }: { webtoon: DiscoverPage["webtoon"] }
         </ul>
       </div>
     </section>
-  );
-}
-
-function NewTag() {
-  return (
-    // Figma Tag_New: Odyssey aurora with nebula text.
-    <span className="motion-wiggle type-heading-s shrink-0 rounded-m bg-(--ds-color-odyssey-based-aurora) px-3 py-0.5 text-(--ds-color-odyssey-based-nebula)">
-      New!
-    </span>
   );
 }
 
@@ -124,7 +116,7 @@ function EpisodeCard({ episode, href }: { episode: WebtoonEpisode; href: string 
           <a href={href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
             {episode.label}
           </a>
-          {episode.isNew && <NewTag />}
+          {episode.isNew && <NewTag wiggle />}
         </h4>
         <p className="type-body-m line-clamp-2 text-fg-muted">{episode.excerpt}</p>
       </div>

@@ -1,0 +1,22 @@
+/*
+ * @odyssey/ui — utilities. Odyssey-only surface treatments; the colours they
+ * use follow the brand mode (tokens.css).
+ */
+
+/*
+ * Figma "Glass" effect: translucent fill + light edge. Pair it with Tailwind's
+ * backdrop utilities for the frost — e.g. `glass backdrop-blur-xl`. (Writing
+ * backdrop-filter here does not survive the CSS build: only the -webkit-
+ * prefixed copy is emitted, which Chrome ignores.)
+ */
+@utility glass {
+  background-color: var(--odyssey-glass-bg);
+  border: 1px solid var(--odyssey-glass-border);
+  box-shadow: var(--odyssey-glass-shadow);
+}
+
+/* Outlined display text (Figma: white stroke behind the glyphs). */
+@utility text-outline {
+  -webkit-text-stroke: 0.14em var(--color-surface);
+  paint-order: stroke fill;
+}

@@ -7,7 +7,7 @@ export function JourneyCta({ journey }: { journey: HomePage["journey"] }) {
   return (
     <div
       className="relative isolate flex min-h-[260px] items-center justify-center overflow-hidden rounded-m px-6 py-12"
-      style={{ background: "var(--gradient-journey)" }}
+      style={{ background: "var(--odyssey-gradient-journey)" }}
     >
       {/* Decorations — positions from Figma (card 1276×260), scaled by % */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { ParallaxLayer } from "@/components/motion/Parallax";
-import { Reveal } from "@/components/motion/Reveal";
+import { ParallaxLayer } from "@odyssey/ui/motion";
+import { Reveal } from "@odyssey/ui/motion";
 
 /*
  * Figma: Hero_banner artwork (moon, people, clouds, "ODYSSEY" letters).
@@ -263,7 +263,7 @@ export function HeroArt({ className = "" }: { className?: string }) {
           would end mid-screen; HeroBanner masks the artwork out instead. */}
       <div
         className="absolute bottom-0 left-1/2 hidden w-screen -translate-x-1/2 xl:block"
-        style={{ height: px(270), background: "var(--gradient-hero-fade)" }}
+        style={{ height: px(270), background: "var(--odyssey-gradient-hero-fade)" }}
       />
 
       <Front>

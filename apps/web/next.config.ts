@@ -7,7 +7,7 @@ const workspaceRoot = path.join(__dirname, "..", "..");
 const nextConfig: NextConfig = {
   turbopack: { root: workspaceRoot },
   // Workspace packages ship TypeScript source, so Next compiles them itself.
-  transpilePackages: ["@odyssey/contract", "@odyssey/content-source"],
+  transpilePackages: ["@odyssey/contract", "@odyssey/content-source", "@odyssey/ui"],
   // 90 for photography-heavy cards (Next 16 only allows listed values).
   images: { qualities: [75, 90] },
 

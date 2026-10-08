@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { categoryLabel, formatDate, postHref } from "@/lib/content/categories";
 import type { Post } from "@/lib/content/types";
-import { cutCornerPolygon } from "@/lib/cut-corner";
+import { cutCornerPolygon } from "@odyssey/ui";
 import { T } from "@/i18n/LocaleProvider";
 
 /**

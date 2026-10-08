@@ -24,10 +24,7 @@
   /* ---------------------------------------------------------------- */
   /* 1. Primitives                                                     */
   /* ---------------------------------------------------------------- */
-  --odyssey-primary: var(--ds-color-odyssey-based-nebula);
-  --odyssey-primary-deep: #081ee8;
-  --odyssey-primary-fade: #0a24eb;
-  --odyssey-secondary: var(--ds-color-odyssey-based-aurora);
+  /* Odyssey colours, gradients, glass and the card cut: @odyssey/ui tokens.css. */
 
   --brand-primary-ocean-depths-s950: var(--ds-brand-primary-ocean-depths-s950);
   --brand-primary-ocean-depths-t600: var(--ds-brand-primary-ocean-depths-t600);
@@ -54,17 +51,6 @@
   /*    Semantic colors + radii live in src/app/globals.css (@theme) so */
   /*    Tailwind generates utilities for them (text-fg, bg-accent ...). */
   /* ---------------------------------------------------------------- */
-
-  /* Hero / CTA gradients (Figma: Hero_banner fill, Content journey section fill) */
-  --gradient-hero: linear-gradient(228.8deg, var(--odyssey-primary) 14.24%, var(--odyssey-primary-deep) 101.09%);
-  --gradient-hero-fade: linear-gradient(
-    to bottom,
-    rgb(30 82 255 / 0) 15.8%,
-    rgb(16 49 240 / 0.8) 64.7%,
-    var(--odyssey-primary-fade) 80%
-  );
-  --gradient-journey: linear-gradient(173.45deg, #a6cdff 3.27%, #c6e1fd 10.29%, #e5f5fc 39.83%);
-  --gradient-card-scrim: linear-gradient(to bottom, rgb(30 82 255 / 0) 49.6%, #000 100%);
 
   /* Spacing scale (Figma number variables: 2, 16, 24, 32, 48) */
   --space-2: var(--ds-sizing-2);
@@ -150,10 +136,6 @@
   --carousel-dot-active-width: var(--ds-carousel-indicator-sizing-active-width);
   --carousel-gap: var(--ds-carousel-indicator-sizing-gap);
 
-  /* Cut bottom-right corner on post images (Figma ≈16% of card width) */
-  --card-cut-l: 48px;
-  --card-cut-s: 40px;
-
   --testimonial-card-width: 260px;
   --testimonial-avatar-size: 200px;
 }
@@ -180,8 +162,6 @@
     --statement-line: 50px;
     --statement-sm-size: 36px;
     --statement-sm-line: 44px;
-    --card-cut-l: 96px;
-    --card-cut-s: 48px;
     --testimonial-card-width: 295px;
     --testimonial-avatar-size: 240px;
   }
@@ -193,7 +173,6 @@
     --layout-page-padding: 82px;
     --layout-section-padding-y: 72px;
     --layout-nav-height: 80px;
-    --card-cut-l: 150px;
     --heading-2xl-size: 60px;
     --heading-2xl-line: 72px;
     --heading-xl-size: 48px;

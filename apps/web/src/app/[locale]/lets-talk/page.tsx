@@ -32,7 +32,7 @@ export default async function LetsTalkPage() {
           <div className="grid w-full gap-(--space-48) lg:grid-cols-[minmax(0,622px)_minmax(0,404px)] lg:items-start lg:justify-between">
             {/* Intro */}
             <div className="flex flex-col gap-(--space-12)">
-              <h3 className="type-heading-l text-(--ds-color-odyssey-based-nebula)">{page.lead.title}</h3>
+              <h3 className="type-heading-l text-brand">{page.lead.title}</h3>
               <p className="type-body-m text-fg-muted">{page.lead.body}</p>
             </div>
 

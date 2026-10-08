@@ -1,12 +1,12 @@
 import type { HomePage } from "@/lib/content";
 import { ProjectCard } from "@/components/content/ProjectCard";
 import { ButtonLink } from "@/components/ui/Button";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionHeading } from "@odyssey/ui";
 import {
   ScrollReveal,
   Stagger,
   StaggerItem,
-} from "@/components/motion/ScrollReveal";
+} from "@odyssey/ui/motion";
 
 /** Figma: Content Inno projects section — 3 cards; stacked top to bottom on a phone. */
 export function InnovationSection({
