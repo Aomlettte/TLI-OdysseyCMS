@@ -35,6 +35,7 @@ component sheets):
 | Same, `-invert` (dark surface) | DS as is: white | Aurora 000 / s100 hover / s200 press, Aurora 8% / 10% fill on hover / press — component tokens overridden in `tokens.css` |
 | Focus ring | DS light blue / Skyline t950 | Nebula t200 / Aurora t700 |
 | Carousel resting dots | DS grey ring | brand colour at 50% |
+| Nav active-item star | DS neutral grey | Nebula |
 
 Disabled states stay the DS grey in both. A component only follows the mode
 if it uses the `--ds-*` component tokens (and their `-invert` side on dark
