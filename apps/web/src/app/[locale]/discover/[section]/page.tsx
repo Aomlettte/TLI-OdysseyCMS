@@ -122,11 +122,12 @@ function ChipLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`type-body-s rounded-full border px-(--space-16) py-(--space-8) transition-colors ${
-        // Design system chip_selectable: default / on_hover / selected.
+      className={`inline-flex min-h-(--ds-chip-selectable-sizing-size-s-default-min-height) items-center rounded-circle border-(length:--ds-chip-selectable-sizing-size-s-default-border-width) px-(--ds-chip-selectable-sizing-size-s-default-padding-left) py-(--ds-chip-selectable-sizing-size-s-default-padding-top) font-display text-[18px] leading-[22px] font-medium transition-[background-color,border-color,color] [--focus-ring:var(--ds-chip-selectable-color-on-focus-border-color)] ${
+        // Design system chip_selectable, size S (label_s_strong 18/22): default /
+        // on_hover (the "-2" set: a tint, the label stays grey) / selected.
         active
-          ? "border-transparent bg-(--ds-chip-selectable-color-selected-bg-color) text-(--ds-chip-selectable-color-selected-text-color)"
-          : "border-(--ds-chip-selectable-color-default-border-color) bg-(--ds-chip-selectable-color-default-bg-color) text-(--ds-chip-selectable-color-default-text-color) hover:border-transparent hover:bg-(--ds-chip-selectable-color-on-hover-bg-color) hover:text-(--ds-chip-selectable-color-on-hover-text-color)"
+          ? "border-transparent bg-(--ds-chip-selectable-color-selected-bg-color) text-(--ds-chip-selectable-color-selected-text-color) shadow-[0_var(--ds-chip-selectable-shadow-selected-lv2-position-y)_var(--ds-chip-selectable-shadow-selected-lv2-blur)_var(--ds-chip-selectable-shadow-selected-lv2-color),0_var(--ds-chip-selectable-shadow-selected-lv1-position-y)_var(--ds-chip-selectable-shadow-selected-lv1-blur)_var(--ds-chip-selectable-shadow-selected-lv1-color)]"
+          : "border-(--ds-chip-selectable-color-default-border-color) bg-(--ds-chip-selectable-color-default-bg-color) text-(--ds-chip-selectable-color-default-text-color) hover:border-(--ds-chip-selectable-color-on-hover-border-color-2) hover:bg-(--ds-chip-selectable-color-on-hover-bg-color-2) hover:text-(--ds-chip-selectable-color-on-hover-text-color-2)"
       }`}
     >
       {children}

@@ -93,6 +93,18 @@
      draws it in the neutral icon grey. Hover already follows the swap. */
   --ds-nav-menu-item-color-default-icon-color: var(--ds-brand-primary-odyssey-nebula-000);
 
+  /* Breadcrumb stays the design system's Ocean Depths in both modes (Figma
+     "bg header level2", 645:11825): default 000, hover s100, current s200. */
+  --ds-breadcrumb-color-item-default-text-color: var(--ds-brand-primary-ocean-depths-000);
+  --ds-breadcrumb-color-item-default-icon-color: var(--ds-brand-primary-ocean-depths-000);
+  --ds-breadcrumb-color-item-on-hover-text-color: var(--ds-brand-primary-ocean-depths-s100);
+  --ds-breadcrumb-color-item-on-hover-icon-color: var(--ds-brand-primary-ocean-depths-000);
+  --ds-breadcrumb-color-item-active-text-color: var(--ds-brand-primary-ocean-depths-s200);
+  --ds-breadcrumb-color-item-active-icon-color: var(--ds-brand-primary-ocean-depths-s200);
+
+  /* Chip: Figma chip_Odyssey rings a focused chip in Nebula t400. */
+  --ds-chip-selectable-color-on-focus-border-color: var(--ds-brand-primary-odyssey-nebula-t400);
+
   /* Carousel indicator: the active pill is the brand colour; the resting dots
      are rings of it at 50% (the DS draws them in a neutral grey). */
   --ds-carousel-indicator-color-active-bg-color-invert: var(--odyssey-on-dark);
