@@ -66,7 +66,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-(--space-8)">
             <div className="hidden items-center gap-(--space-8) sm:flex">
-              {/* Figma nav_button_group: secondary + primary, size L. */}
+              {/* Figma Navigation: two primary buttons, size L. */}
               <LanguageSwitch />
               <ButtonLink href={employeeLink.href} size="l" arrow>
                 {employeeLink.label}

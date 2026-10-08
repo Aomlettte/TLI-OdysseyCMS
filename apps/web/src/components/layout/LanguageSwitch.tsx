@@ -34,7 +34,7 @@ export function LanguageSwitch({ onClick }: { onClick?: () => void }) {
       lang={other}
       // Starts with the visible label, so voice control finds it by what it says.
       aria-label={`${label} · ${useT().switchLanguage}`}
-      className={buttonClass({ variant: "outline", size: "l" })}
+      className={buttonClass({ size: "l" })}
     >
       {label}
     </a>
