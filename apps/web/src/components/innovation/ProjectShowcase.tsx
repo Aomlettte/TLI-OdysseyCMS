@@ -19,7 +19,7 @@ export function ProjectShowcase({ projects }: { projects: Project[] }) {
   }
 
   return (
-    <ul data-reveal-group className="flex flex-col gap-(--space-48) lg:gap-(--space-96)">
+    <ul data-reveal-group className="flex flex-col [container-type:inline-size] gap-(--space-48) lg:gap-(--space-96)">
       {projects.map((project, index) => (
         <li key={project.slug}>
           <ProjectRow project={project} flipped={index % 2 === 1} priority={index === 0} />
@@ -45,12 +45,18 @@ function ProjectRow({
       // The photo keeps the wide column whichever side it is on, so the ratio
       // has to travel with it — `order` alone would hand the wide column to the
       // card on every other row. Below `lg` the two stack and neither applies.
-      className={`group grid scroll-mt-[calc(var(--layout-nav-height)+16px)] gap-(--space-8) lg:items-stretch ${
-        flipped ? "lg:grid-cols-[428fr_840fr]" : "lg:grid-cols-[840fr_428fr]"
+      // On `lg` the row, not the photo, holds the 1276:559 shape: its height is
+      // at least 559/1276 of the list's width (cqw, the <ul> is the container)
+      // and grows when the write-up needs more; the photo fills its column at
+      // the row's height. A photo with its own aspect-ratio would take its
+      // width from the stretched height and push past its column into the card.
+      // minmax(0, …) keeps a long word in the card from widening its track.
+      className={`group grid scroll-mt-[calc(var(--layout-nav-height)+16px)] gap-(--space-8) lg:grid-rows-[minmax(calc(100cqw*559/1276),auto)] lg:items-stretch ${
+        flipped ? "lg:grid-cols-[minmax(0,428fr)_minmax(0,840fr)]" : "lg:grid-cols-[minmax(0,840fr)_minmax(0,428fr)]"
       }`}
     >
       <div
-        className={`relative aspect-[840/559] overflow-hidden rounded-m bg-surface-inverse ${
+        className={`relative aspect-[840/559] overflow-hidden rounded-m bg-surface-inverse lg:aspect-auto ${
           flipped ? "lg:order-2" : "lg:order-1"
         }`}
       >
