@@ -24,6 +24,7 @@ replace `apps/admin` wholesale, not plug into it.
 
 | File | Why |
 |---|---|
+| `docs/HANDOFF.md` | The developer guide: architecture, run, deploy, common jobs |
 | `data-model/AGENTS.md` | **Rules you may not break.** Read before touching anything data-related. |
 | `data-model/DATA_MODEL.md` | Model, which page uses what, slug redirects (§6.1), decisions (§10) |
 | `data-model/schema.sql` | **Source of truth.** Do not edit — ask first. |

@@ -10,6 +10,7 @@ FROM base AS deps
 COPY pnpm-workspace.yaml pnpm-lock.yaml package.json .npmrc ./
 COPY packages/contract/package.json packages/contract/
 COPY packages/content-source/package.json packages/content-source/
+COPY packages/odyssey-ui/package.json packages/odyssey-ui/
 COPY apps/bff/package.json apps/bff/
 COPY apps/web/package.json apps/web/
 COPY apps/admin/package.json apps/admin/
